@@ -2,7 +2,7 @@
 
 using System.Diagnostics;
 
-namespace AndanteTribe.DiscordClient;
+namespace AndanteTribe.Api.Discord;
 
 internal sealed class PooledTimeoutSource : IDisposable
 {
@@ -21,14 +21,14 @@ internal sealed class PooledTimeoutSource : IDisposable
             if (timeout == Timeout.InfiniteTimeSpan)
             {
                 _deadline = Timeout.Infinite;
-                _timer?.Change(Timeout.Infinite, Timeout.Infinite);
+                _ = (_timer?.Change(Timeout.Infinite, Timeout.Infinite));
                 return;
             }
 
             _timer ??= CreateTimer();
             var milliseconds = (long)timeout.TotalMilliseconds;
             _deadline = NowMilliseconds + milliseconds;
-            _timer.Change(milliseconds, Timeout.Infinite);
+            _ = _timer.Change(milliseconds, Timeout.Infinite);
         }
     }
 
@@ -59,7 +59,7 @@ internal sealed class PooledTimeoutSource : IDisposable
             var remaining = _deadline - NowMilliseconds;
             if (remaining > 0)
             {
-                _timer!.Change(remaining, Timeout.Infinite);
+                _ = _timer!.Change(remaining, Timeout.Infinite);
                 return;
             }
 
@@ -95,7 +95,7 @@ internal sealed class PooledTimeoutSource : IDisposable
             }
 
             _deadline = Timeout.Infinite;
-            _timer?.Change(Timeout.Infinite, Timeout.Infinite);
+            _ = (_timer?.Change(Timeout.Infinite, Timeout.Infinite));
             return true;
         }
     }

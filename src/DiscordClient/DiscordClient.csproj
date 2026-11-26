@@ -5,7 +5,7 @@
         <LangVersion>preview</LangVersion>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
-        <RootNamespace>AndanteTribe.DiscordClient</RootNamespace>
+        <RootNamespace>AndanteTribe.Api.Discord</RootNamespace>
         <OutputType>Library</OutputType>
         <Version>0.1.0</Version>
         <GenerateDocumentationFile>true</GenerateDocumentationFile>

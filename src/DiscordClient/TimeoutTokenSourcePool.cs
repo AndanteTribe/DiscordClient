@@ -3,14 +3,14 @@ using System.Runtime.CompilerServices;
 #if NET6_0_OR_GREATER
 using TimeoutSource = System.Threading.CancellationTokenSource;
 #else
-using TimeoutSource = AndanteTribe.DiscordClient.PooledTimeoutSource;
+using TimeoutSource = AndanteTribe.Api.Discord.PooledTimeoutSource;
 #endif
 
-namespace AndanteTribe.DiscordClient;
+namespace AndanteTribe.Api.Discord;
 
 internal static class TimeoutTokenSourcePool
 {
-    private static readonly ConcurrentBag<TimeoutSource> s_sources = new();
+    private static readonly ConcurrentBag<TimeoutSource> s_sources = [];
 
     public static TimeoutSource Rent()
         => s_sources.TryTake(out var source) ? source : new TimeoutSource();

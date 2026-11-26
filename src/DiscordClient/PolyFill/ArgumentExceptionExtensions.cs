@@ -3,7 +3,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
 
-namespace AndanteTribe.DiscordClient;
+namespace AndanteTribe.Api.Discord;
 
 internal static class ArgumentExceptionExtensions
 {

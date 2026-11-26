@@ -1,7 +1,7 @@
 using System.Net;
 using System.Runtime.CompilerServices;
 
-namespace AndanteTribe.DiscordClient;
+namespace AndanteTribe.Api.Discord;
 
 internal static class HttpResponseMessageExtensions
 {
@@ -12,7 +12,7 @@ internal static class HttpResponseMessageExtensions
             HttpStatusCode.RequestTimeout
             or HttpStatusCode.Conflict
             or HttpStatusCode.TooManyRequests
-            or >= (HttpStatusCode)500 and <= (HttpStatusCode)599;
+            or (>= (HttpStatusCode)500 and <= (HttpStatusCode)599);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
