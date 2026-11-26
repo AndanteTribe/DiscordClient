@@ -23,7 +23,7 @@ internal static class HttpResponseMessageExtensions
             return TimeSpan.Zero;
         }
 
-        var delay = retryAfter.Delta ?? retryAfter.Date - response.Headers.Date ?? TimeSpan.Zero;
+        var delay = retryAfter.Delta ?? retryAfter.Date - (response.Headers.Date ?? DateTimeOffset.UtcNow) ?? TimeSpan.Zero;
         return delay > TimeSpan.Zero ? delay : TimeSpan.Zero;
     }
 }
