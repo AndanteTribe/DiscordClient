@@ -1,0 +1,20 @@
+/// <summary>
+/// {{description}}{{^description}}{{datatypeWithEnum}}{{^datatypeWithEnum}}{{classname}}{{/datatypeWithEnum}}{{/description}}
+/// </summary>
+{{#isString}}
+[JsonConverter(typeof(JsonStringEnumConverter<{{datatypeWithEnum}}{{^datatypeWithEnum}}{{classname}}{{/datatypeWithEnum}}>))]
+{{/isString}}
+public enum {{datatypeWithEnum}}{{^datatypeWithEnum}}{{classname}}{{/datatypeWithEnum}}{{#isLong}} : long{{/isLong}}
+{
+    {{#allowableValues}}
+    {{#enumVars}}
+    /// <summary>
+    /// {{name}} ({{value}}).
+    /// </summary>
+    {{#isString}}
+    [JsonStringEnumMemberName("{{{value}}}")]
+    {{/isString}}
+    {{name}}{{^isString}} = {{{value}}}{{/isString}}{{^-last}},{{/-last}}
+    {{/enumVars}}
+    {{/allowableValues}}
+}
