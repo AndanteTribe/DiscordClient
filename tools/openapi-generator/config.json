@@ -1,0 +1,37 @@
+{
+  "generatorName": "csharp",
+  "library": "generichost",
+  "templateDir": "tools/openapi-generator/templates",
+  "additionalProperties": {
+    "packageName": "AndanteTribe.DiscordClient",
+    "clientClassName": "DiscordClient",
+    "modelPackage": "Model",
+    "targetFramework": "net10.0",
+    "hideGenerationTimestamp": true,
+    "nullableReferenceTypes": true,
+    "useSourceGeneration": true,
+    "useDateTimeOffset": true,
+    "useDateTimeForDate": true,
+    "optionalMethodArgument": true,
+    "legacyDiscriminatorBehavior": false
+  },
+  "typeMappings": {
+    "URI": "Uri"
+  },
+  "globalProperties": {
+    "apis": "",
+    "models": "",
+    "apiDocs": "false",
+    "modelDocs": "false",
+    "apiTests": "false",
+    "modelTests": "false",
+    "supportingFiles": "DiscordClientJsonSerializerContext.cs"
+  },
+  "files": {
+    "JsonSerializerContext.mustache": {
+      "templateType": "SupportingFiles",
+      "folder": "src/AndanteTribe.DiscordClient",
+      "destinationFilename": "DiscordClientJsonSerializerContext.cs"
+    }
+  }
+}
