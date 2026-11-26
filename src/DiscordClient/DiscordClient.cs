@@ -118,6 +118,7 @@ public partial class DiscordClient : IDisposable
         {
             if (retryDelay > TimeSpan.Zero && !IsDisposed)
             {
+                // For performance, disposal intentionally does not interrupt this delay.
                 await Task.Delay(retryDelay, cancellationToken).ConfigureAwait(false);
             }
             if (IsDisposed)
