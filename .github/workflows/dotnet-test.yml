@@ -1,0 +1,53 @@
+name: dotnet-test
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'DiscordClient.slnx'
+      - '.github/workflows/dotnet-test.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'DiscordClient.slnx'
+      - '.github/workflows/dotnet-test.yml'
+  workflow_dispatch: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      # ghasec-ignore: unpinned-action
+      - uses: AndanteTribe/Actions/actions/checkout@main # zizmor: ignore[unpinned-uses] organization-managed action reference is intentionally tracked on @main
+        with:
+          fetch-depth: 0
+      # ghasec-ignore: unpinned-action
+      - uses: AndanteTribe/Actions/actions/setup-dotnet@main # zizmor: ignore[unpinned-uses] organization-managed action reference is intentionally tracked on @main
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+      - run: dotnet restore DiscordClient.slnx
+      - run: dotnet build DiscordClient.slnx --configuration Release --no-restore
+      - run: dotnet test DiscordClient.slnx --configuration Release --no-build --verbosity normal --collect:"XPlat Code Coverage" --results-directory TestResults
+      - name: Run ReportGenerator
+        run: |
+          dotnet tool install --global dotnet-reportgenerator-globaltool
+          reportgenerator -reports:"TestResults/**/coverage.cobertura.xml" -targetdir:"report" -reporttypes:"Html;MarkdownSummary"
+          cat report/Summary.md >> "$GITHUB_STEP_SUMMARY"
+      # ghasec-ignore: unpinned-action
+      - uses: AndanteTribe/Actions/actions/upload-artifact@main # zizmor: ignore[unpinned-uses] organization-managed action reference is intentionally tracked on @main
+        with:
+          name: coverage-report
+          path: report/

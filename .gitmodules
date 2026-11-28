@@ -1,0 +1,4 @@
+[submodule "tools/discord-api-spec"]
+	path = tools/discord-api-spec
+	url = https://github.com/discord/discord-api-spec.git
+	branch = main

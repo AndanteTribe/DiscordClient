@@ -1,0 +1,55 @@
+name: Generate Discord client
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - 'tools/openapi-generator/Dockerfile'
+      - 'tools/discord-api-spec'
+
+permissions:
+  contents: read
+
+concurrency: generate-discord-client-${{ github.ref }}
+
+jobs:
+  generate:
+    if: github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      # ghasec-ignore: unpinned-action
+      - uses: AndanteTribe/Actions/actions/checkout@main # zizmor: ignore[unpinned-uses] organization-managed action reference is intentionally tracked on @main
+        with:
+          fetch-depth: 0
+          submodules: true
+
+      # ghasec-ignore: unpinned-action
+      - uses: AndanteTribe/Actions/actions/setup-dotnet@main # zizmor: ignore[unpinned-uses] organization-managed action reference is intentionally tracked on @main
+        with:
+          dotnet-version: '11.0.x'
+
+      - name: Generate client and contract tests
+        run: |
+          mkdir -p artifacts/openapi
+          GENERATOR_IMAGE=$(awk '$1 == "FROM" {print $2}' tools/openapi-generator/Dockerfile)
+          export GENERATOR_IMAGE
+          cat > "$RUNNER_TEMP/openapi-generator-cli" <<'EOF'
+          #!/bin/bash
+          exec docker run --rm --user "$(id -u):$(id -g)" \
+            --volume "$GITHUB_WORKSPACE:$GITHUB_WORKSPACE" \
+            --volume "$GITHUB_WORKSPACE/tools/discord-api-spec:$GITHUB_WORKSPACE/tools/discord-api-spec:ro" \
+            --workdir "$PWD" "$GENERATOR_IMAGE" "$@"
+          EOF
+          chmod +x "$RUNNER_TEMP/openapi-generator-cli"
+          export PATH="$RUNNER_TEMP:$PATH"
+          dotnet run --file .github/workflows/scripts/Generator.cs -- generate --spec "$GITHUB_WORKSPACE/tools/discord-api-spec/specs/openapi.json"
+
+      - name: Create or update the generation pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          dotnet run --no-build --file .github/workflows/scripts/Generator.cs -- pull-request
+          --repository "$GITHUB_REPOSITORY" --base-branch "$GITHUB_REF_NAME"

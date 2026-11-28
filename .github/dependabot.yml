@@ -1,0 +1,35 @@
+version: 2
+updates:
+  - package-ecosystem: docker
+    directory: /tools/openapi-generator
+    schedule:
+      interval: weekly
+      day: monday
+
+  - package-ecosystem: gitsubmodule
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+
+  - package-ecosystem: nuget
+    directories:
+      - /src/DiscordClient
+      - /tests/DiscordClient.Tests
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      nuget:
+        patterns:
+          - '*'
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      github-actions:
+        patterns:
+          - '*'
