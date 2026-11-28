@@ -150,14 +150,21 @@ public partial class DiscordClient : IDisposable
                     {
                         Debug.WriteLine($"Failed to dispose the request after HTTP {(int)response.StatusCode}: {ex}");
                     }
+                    catch
+                    {
+                        response?.Dispose();
+                        throw;
+                    }
                 }
 
                 if (i > 1 && response.IsRetryStatusCode())
                 {
-                    retryDelay = response.GetRetryDelay();
+                    using (response)
+                    {
+                        retryDelay = response.GetRetryDelay();
+                    }
                     continue;
                 }
-                response.EnsureSuccessStatusCode();
                 return response;
             }
             catch (OperationCanceledException e) when (timeoutTokenSource.IsCancellationRequested)
@@ -167,13 +174,6 @@ public partial class DiscordClient : IDisposable
                     throw new OperationCanceledException(e.Message, e, cancellationToken);
                 }
                 throw new TimeoutException($"The request was canceled due to the configured Timeout of {Timeout.TotalSeconds} seconds elapsing.", e);
-            }
-            finally
-            {
-                if (response is { IsSuccessStatusCode: false })
-                {
-                    response.Dispose();
-                }
             }
         }
 
