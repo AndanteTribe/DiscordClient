@@ -56,7 +56,7 @@ internal static class UnionJsonExtensions
 
     private static bool TryGetPropertyCore<T>(scoped in Utf8JsonReader reader, scoped ReadOnlySpan<byte> propertyName, JsonSerializerOptions options, out T? value)
     {
-        var propertyReader = reader.FindProperty(propertyName, options);
+        var propertyReader = reader.FindProperty(propertyName);
         if (propertyReader.TokenType == JsonTokenType.None)
         {
             value = default;
@@ -75,15 +75,15 @@ internal static class UnionJsonExtensions
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    internal static Utf8JsonReader FindProperty(this scoped in Utf8JsonReader reader, scoped ReadOnlySpan<byte> propertyName, JsonSerializerOptions options)
+    internal static Utf8JsonReader FindProperty(this scoped in Utf8JsonReader reader, scoped ReadOnlySpan<byte> propertyName)
     {
         if (reader.TokenType != JsonTokenType.StartObject)
         {
             return default;
         }
-        return FindPropertyCore(reader, propertyName, options);
+        return FindPropertyCore(reader, propertyName);
 
-        static Utf8JsonReader FindPropertyCore(Utf8JsonReader reader, scoped ReadOnlySpan<byte> propertyName, JsonSerializerOptions options)
+        static Utf8JsonReader FindPropertyCore(Utf8JsonReader reader, scoped ReadOnlySpan<byte> propertyName)
         {
             var propertyReader = default(Utf8JsonReader);
             while (reader.Read() && reader.TokenType == JsonTokenType.PropertyName)
