@@ -77,8 +77,7 @@ public partial class DiscordClient : IWebhooksApi
                 separator = '&';
             }
             uri = route.ToString();
-        }
-        using var response = await SendCoreAsync(HttpMethod.Delete, uri, cancellationToken).ConfigureAwait(false);
+        }        using var response = await SendCoreAsync(HttpMethod.Delete, uri, cancellationToken).ConfigureAwait(false);
     }
 
     async ValueTask IWebhooksApi.DeleteWebhookAsync(string webhookIdRaw, CancellationToken cancellationToken)
@@ -89,8 +88,7 @@ public partial class DiscordClient : IWebhooksApi
             var webhook_id = Uri.EscapeDataString(webhookIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/webhooks/{webhook_id}");
             uri = route.ToString();
-        }
-        using var response = await SendCoreAsync(HttpMethod.Delete, uri, cancellationToken).ConfigureAwait(false);
+        }        using var response = await SendCoreAsync(HttpMethod.Delete, uri, cancellationToken).ConfigureAwait(false);
     }
 
     async ValueTask IWebhooksApi.DeleteWebhookByTokenAsync(string webhookIdRaw, string webhookTokenRaw, CancellationToken cancellationToken)
@@ -102,8 +100,7 @@ public partial class DiscordClient : IWebhooksApi
             var webhook_token = Uri.EscapeDataString(webhookTokenRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/webhooks/{webhook_id}/{webhook_token}");
             uri = route.ToString();
-        }
-        using var response = await SendCoreAsync(HttpMethod.Delete, uri, cancellationToken).ConfigureAwait(false);
+        }        using var response = await SendCoreAsync(HttpMethod.Delete, uri, cancellationToken).ConfigureAwait(false);
     }
 
     async ValueTask IWebhooksApi.DeleteWebhookMessageAsync(string webhookIdRaw, string webhookTokenRaw, string messageIdRaw, string? threadId, CancellationToken cancellationToken)
@@ -124,8 +121,7 @@ public partial class DiscordClient : IWebhooksApi
                 separator = '&';
             }
             uri = route.ToString();
-        }
-        using var response = await SendCoreAsync(HttpMethod.Delete, uri, cancellationToken).ConfigureAwait(false);
+        }        using var response = await SendCoreAsync(HttpMethod.Delete, uri, cancellationToken).ConfigureAwait(false);
     }
 
     async ValueTask IWebhooksApi.ExecuteGithubCompatibleWebhookAsync(string webhookIdRaw, string webhookTokenRaw, GithubWebhook githubWebhook, bool? wait, string? threadId, CancellationToken cancellationToken)
@@ -152,8 +148,7 @@ public partial class DiscordClient : IWebhooksApi
                 separator = '&';
             }
             uri = route.ToString();
-        }
-        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<GithubWebhook>();
+        }        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<GithubWebhook>();
         using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(githubWebhook, requestTypeInfo));
         requestContent.Headers.Add("Content-Type", "application/json");
         using var response = await SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
@@ -183,8 +178,7 @@ public partial class DiscordClient : IWebhooksApi
                 separator = '&';
             }
             uri = route.ToString();
-        }
-        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<SlackWebhook>();
+        }        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<SlackWebhook>();
         using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(slackWebhook, requestTypeInfo));
         requestContent.Headers.Add("Content-Type", "application/json");
         using var response = await SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
@@ -234,8 +228,7 @@ public partial class DiscordClient : IWebhooksApi
                 separator = '&';
             }
             uri = route.ToString();
-        }
-        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<ExecuteWebhookRequest>();
+        }        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<ExecuteWebhookRequest>();
         using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(executeWebhookRequest, requestTypeInfo));
         requestContent.Headers.Add("Content-Type", "application/json");
         using var response = await SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
@@ -265,8 +258,7 @@ public partial class DiscordClient : IWebhooksApi
                 separator = '&';
             }
             uri = route.ToString();
-        }
-        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+        }        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
         var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
         var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<MessageResponse>();
         return (await JsonSerializer.DeserializeAsync<MessageResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
@@ -280,8 +272,7 @@ public partial class DiscordClient : IWebhooksApi
             var webhook_id = Uri.EscapeDataString(webhookIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/webhooks/{webhook_id}");
             uri = route.ToString();
-        }
-        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+        }        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
         var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
         var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<ListChannelWebhooks200ResponseInner>();
         return (await JsonSerializer.DeserializeAsync<ListChannelWebhooks200ResponseInner>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
@@ -296,8 +287,7 @@ public partial class DiscordClient : IWebhooksApi
             var webhook_token = Uri.EscapeDataString(webhookTokenRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/webhooks/{webhook_id}/{webhook_token}");
             uri = route.ToString();
-        }
-        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+        }        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
         var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
         var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<ListChannelWebhooks200ResponseInner>();
         return (await JsonSerializer.DeserializeAsync<ListChannelWebhooks200ResponseInner>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
@@ -321,8 +311,7 @@ public partial class DiscordClient : IWebhooksApi
                 separator = '&';
             }
             uri = route.ToString();
-        }
-        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+        }        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
         var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
         var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<MessageResponse>();
         return (await JsonSerializer.DeserializeAsync<MessageResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
@@ -352,8 +341,7 @@ public partial class DiscordClient : IWebhooksApi
                 separator = '&';
             }
             uri = route.ToString();
-        }
-        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<IncomingWebhookUpdateRequestPartial>();
+        }        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<IncomingWebhookUpdateRequestPartial>();
         using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(incomingWebhookUpdateRequestPartial, requestTypeInfo));
         requestContent.Headers.Add("Content-Type", "application/json");
         using var response = await SendCoreAsync(HttpMethod.Patch, uri, requestContent, cancellationToken).ConfigureAwait(false);
@@ -370,8 +358,7 @@ public partial class DiscordClient : IWebhooksApi
             var webhook_id = Uri.EscapeDataString(webhookIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/webhooks/{webhook_id}");
             uri = route.ToString();
-        }
-        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<UpdateWebhookRequest>();
+        }        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<UpdateWebhookRequest>();
         using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(updateWebhookRequest, requestTypeInfo));
         requestContent.Headers.Add("Content-Type", "application/json");
         using var response = await SendCoreAsync(HttpMethod.Patch, uri, requestContent, cancellationToken).ConfigureAwait(false);
@@ -389,8 +376,7 @@ public partial class DiscordClient : IWebhooksApi
             var webhook_token = Uri.EscapeDataString(webhookTokenRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/webhooks/{webhook_id}/{webhook_token}");
             uri = route.ToString();
-        }
-        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<UpdateWebhookByTokenRequest>();
+        }        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<UpdateWebhookByTokenRequest>();
         using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(updateWebhookByTokenRequest, requestTypeInfo));
         requestContent.Headers.Add("Content-Type", "application/json");
         using var response = await SendCoreAsync(HttpMethod.Patch, uri, requestContent, cancellationToken).ConfigureAwait(false);
@@ -424,8 +410,7 @@ public partial class DiscordClient : IWebhooksApi
                 separator = '&';
             }
             uri = route.ToString();
-        }
-        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<IncomingWebhookUpdateRequestPartial>();
+        }        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<IncomingWebhookUpdateRequestPartial>();
         using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(incomingWebhookUpdateRequestPartial, requestTypeInfo));
         requestContent.Headers.Add("Content-Type", "application/json");
         using var response = await SendCoreAsync(HttpMethod.Patch, uri, requestContent, cancellationToken).ConfigureAwait(false);

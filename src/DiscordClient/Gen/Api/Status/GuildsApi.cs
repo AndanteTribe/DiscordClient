@@ -232,8 +232,7 @@ public partial class DiscordClient : IGuildsApi
                 }
             }
             uri = route.ToString();
-        }
-        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+        }        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
         var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
         var options = DiscordClientJsonSerializerContext.Default.Options;
         return (int)response.StatusCode switch

@@ -49,13 +49,11 @@ public partial union GuildSearchResult(GuildSearchResponse, SearchIndexNotReadyR
             switch (value.Value)
             {
                 case GuildSearchResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<GuildSearchResponse>());
-    break;
-
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<GuildSearchResponse>());
+                    break;
                 case SearchIndexNotReadyResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<SearchIndexNotReadyResponse>());
-    break;
-
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<SearchIndexNotReadyResponse>());
+                    break;
                 case null:
                     writer.WriteNullValue();
                     break;
@@ -109,13 +107,11 @@ public partial union ThreadSearchResult(SearchIndexNotReadyResponse, ThreadSearc
             switch (value.Value)
             {
                 case ThreadSearchResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ThreadSearchResponse>());
-    break;
-
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ThreadSearchResponse>());
+                    break;
                 case SearchIndexNotReadyResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<SearchIndexNotReadyResponse>());
-    break;
-
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<SearchIndexNotReadyResponse>());
+                    break;
                 case null:
                     writer.WriteNullValue();
                     break;

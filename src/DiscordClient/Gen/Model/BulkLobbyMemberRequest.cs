@@ -48,7 +48,6 @@ public partial record BulkLobbyMemberRequest
         /// </summary>
         NUMBER_1 = 1
         }
-
     /// <summary>
     /// Flags
     /// </summary>

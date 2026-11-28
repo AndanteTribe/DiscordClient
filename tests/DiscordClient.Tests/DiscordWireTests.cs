@@ -33,7 +33,7 @@ public class DiscordWireTests
     }
 
     [Theory]
-    [InlineData("""{"content":"hello"}""", "Multiple")]
+    [InlineData(/*lang=json,strict*/ """{"content":"hello"}""", "Multiple")]
     [InlineData("42", "No")]
     public void UntaggedUnionRequiresOneMatchingCase(string json, string reason)
     {
@@ -58,16 +58,16 @@ public class DiscordWireTests
     {
         var request = new ExecuteWebhookRequest(new DerivedWebhookRequest("local") { Username = "news" });
         var json = JsonSerializer.Serialize(request, DiscordClientJsonSerializerContext.Default.ExecuteWebhookRequest);
-        Assert.Equal("""{"username":"news"}""", json);
+        Assert.Equal(/*lang=json,strict*/ """{"username":"news"}""", json);
     }
 
     [Theory]
-    [InlineData("""{"max_age":0}""", 0)]
-    [InlineData("""{"max_age":2592001}""", 2592001)]
-    [InlineData("""{"max_age":5184000}""", 5184000)]
-    [InlineData("""{"max_age":60,"unique":true}""", 60)]
-    [InlineData("""{"max_age":null,"unique":true}""", null)]
-    [InlineData("""{"unique":true}""", null)]
+    [InlineData(/*lang=json,strict*/ """{"max_age":0}""", 0)]
+    [InlineData(/*lang=json,strict*/ """{"max_age":2592001}""", 2592001)]
+    [InlineData(/*lang=json,strict*/ """{"max_age":5184000}""", 5184000)]
+    [InlineData(/*lang=json,strict*/ """{"max_age":60,"unique":true}""", 60)]
+    [InlineData(/*lang=json,strict*/ """{"max_age":null,"unique":true}""", null)]
+    [InlineData(/*lang=json,strict*/ """{"unique":true}""", null)]
     public void GuildInviteMatchesByAgeOrGuildProperty(string json, int? expectedAge)
     {
         var invite = JsonSerializer.Deserialize(json, DiscordClientJsonSerializerContext.Default.CreateChannelInviteRequest);
@@ -75,12 +75,12 @@ public class DiscordWireTests
     }
 
     [Theory]
-    [InlineData("""{"max_age":1}""", "Multiple")]
-    [InlineData("""{"max_age":2592000}""", "Multiple")]
-    [InlineData("""{"max_age":null}""", "Multiple")]
+    [InlineData(/*lang=json,strict*/ """{"max_age":1}""", "Multiple")]
+    [InlineData(/*lang=json,strict*/ """{"max_age":2592000}""", "Multiple")]
+    [InlineData(/*lang=json,strict*/ """{"max_age":null}""", "Multiple")]
     [InlineData("{}", "Multiple")]
-    [InlineData("""{"max_age":-1}""", "No")]
-    [InlineData("""{"max_age":5184001,"unique":true}""", "No")]
+    [InlineData(/*lang=json,strict*/ """{"max_age":-1}""", "No")]
+    [InlineData(/*lang=json,strict*/ """{"max_age":5184001,"unique":true}""", "No")]
     public void InviteRejectsAmbiguousOrOutOfRangeAge(string json, string reason)
     {
         var contract = DiscordClientJsonSerializerContext.Default.CreateChannelInviteRequest;
@@ -89,9 +89,9 @@ public class DiscordWireTests
     }
 
     [Theory]
-    [InlineData("""{"entity_type":2}""", typeof(VoiceScheduledEventPatchRequestPartial))]
-    [InlineData("""{"entity_metadata":{"location":"Hall"}}""", typeof(ExternalScheduledEventPatchRequestPartial))]
-    [InlineData("""{"entity_type":null,"entity_metadata":{"location":"Hall"}}""", typeof(ExternalScheduledEventPatchRequestPartial))]
+    [InlineData(/*lang=json,strict*/ """{"entity_type":2}""", typeof(VoiceScheduledEventPatchRequestPartial))]
+    [InlineData(/*lang=json,strict*/ """{"entity_metadata":{"location":"Hall"}}""", typeof(ExternalScheduledEventPatchRequestPartial))]
+    [InlineData(/*lang=json,strict*/ """{"entity_type":null,"entity_metadata":{"location":"Hall"}}""", typeof(ExternalScheduledEventPatchRequestPartial))]
     public void ScheduledEventUsesTagOrMetadata(string json, Type expected)
     {
         var value = JsonSerializer.Deserialize(json, DiscordClientJsonSerializerContext.Default.UpdateGuildScheduledEventRequest);
@@ -104,12 +104,12 @@ public class DiscordWireTests
         var context = DiscordClientJsonSerializerContext.Default;
         var json = """{"extra":{"entity_type":2},"entity_metadata":{"location":"Hall"}}""";
         var result = JsonSerializer.Deserialize(json, context.UpdateGuildScheduledEventRequest);
-        Assert.IsType<ExternalScheduledEventPatchRequestPartial>(result.Value);
+        _ = Assert.IsType<ExternalScheduledEventPatchRequestPartial>(result.Value);
 
         var webhook = JsonSerializer.Deserialize("""{"user\u006eame":"news"}""", context.ExecuteWebhookRequest);
         Assert.Equal("news", Assert.IsType<IncomingWebhookRequestPartial>(webhook.Value).Username);
-        Assert.Throws<JsonException>(() => JsonSerializer.Deserialize("""{"USERNAME":"news"}""", context.ExecuteWebhookRequest));
-        Assert.Throws<JsonException>(() => JsonSerializer.Deserialize("""{"extra":{"username":"news"}}""", context.ExecuteWebhookRequest));
+        _ = Assert.Throws<JsonException>(() => JsonSerializer.Deserialize("""{"USERNAME":"news"}""", context.ExecuteWebhookRequest));
+        _ = Assert.Throws<JsonException>(() => JsonSerializer.Deserialize("""{"extra":{"username":"news"}}""", context.ExecuteWebhookRequest));
     }
 
     [Fact]
@@ -117,23 +117,23 @@ public class DiscordWireTests
     {
         var contract = DiscordClientJsonSerializerContext.Default.UpdateAutoModerationRuleRequest;
         var value = JsonSerializer.Deserialize("""{"trigger_metadata":{"mention_total_limit":5}}""", contract);
-        Assert.IsType<MentionSpamUpsertRequestPartial>(value.Value);
+        _ = Assert.IsType<MentionSpamUpsertRequestPartial>(value.Value);
         // Both the keyword and user-profile schemas declare keyword_filter.
-        Assert.Throws<JsonException>(() => JsonSerializer.Deserialize("""{"trigger_metadata":{"keyword_filter":["spam"]}}""", contract));
+        _ = Assert.Throws<JsonException>(() => JsonSerializer.Deserialize("""{"trigger_metadata":{"keyword_filter":["spam"]}}""", contract));
     }
 
     [Theory]
-    [InlineData("""{"choices":[{"name":"one","value":"1"}]}""", typeof(InteractionApplicationCommandAutocompleteCallbackStringData))]
-    [InlineData("""{"choices":[{"name":"one","value":1},{"name":"half","value":0.5}]}""", typeof(InteractionApplicationCommandAutocompleteCallbackNumberData))]
-    [InlineData("""{"choices":[{"name":"one","value":1}]}""", null)]
-    [InlineData("""{"choices":[{"name":"one","value":"1"},{"name":"half","value":0.5}]}""", null)]
-    [InlineData("""{"choices":[]}""", null)]
+    [InlineData(/*lang=json,strict*/ """{"choices":[{"name":"one","value":"1"}]}""", typeof(InteractionApplicationCommandAutocompleteCallbackStringData))]
+    [InlineData(/*lang=json,strict*/ """{"choices":[{"name":"one","value":1},{"name":"half","value":0.5}]}""", typeof(InteractionApplicationCommandAutocompleteCallbackNumberData))]
+    [InlineData(/*lang=json,strict*/ """{"choices":[{"name":"one","value":1}]}""", null)]
+    [InlineData(/*lang=json,strict*/ """{"choices":[{"name":"one","value":"1"},{"name":"half","value":0.5}]}""", null)]
+    [InlineData(/*lang=json,strict*/ """{"choices":[]}""", null)]
     public void AutocompleteRequiresOneChoiceTypeForTheWholeArray(string json, Type? expected)
     {
         var contract = DiscordClientJsonSerializerContext.Default.ApplicationCommandAutocompleteCallbackRequestData;
         if (expected == null)
         {
-            Assert.Throws<JsonException>(() => JsonSerializer.Deserialize(json, contract));
+            _ = Assert.Throws<JsonException>(() => JsonSerializer.Deserialize(json, contract));
         }
         else
         {
@@ -164,7 +164,7 @@ public class DiscordWireTests
     [Fact]
     public void UntaggedUnionConsumesOnlyTheMatchingValue()
     {
-        var reader = new Utf8JsonReader("""[{"name":{"_errors":[]}},42]"""u8);
+        var reader = new Utf8JsonReader(/*lang=json,strict*/ """[{"name":{"_errors":[]}},42]"""u8);
         Assert.True(reader.Read()); // array
         Assert.True(reader.Read()); // first element
         var errors = JsonSerializer.Deserialize(ref reader, DiscordClientJsonSerializerContext.Default.ErrorDetails);
@@ -180,8 +180,8 @@ public class DiscordWireTests
     {
         const string json = """{"_errors":[],"field":{"_errors":[]}}""";
         var context = DiscordClientJsonSerializerContext.Default;
-        Assert.Throws<JsonException>(() => JsonSerializer.Deserialize(json, context.InnerErrors));
-        Assert.Throws<JsonException>(() => JsonSerializer.Deserialize(json, context.ErrorDetails));
+        _ = Assert.Throws<JsonException>(() => JsonSerializer.Deserialize(json, context.InnerErrors));
+        _ = Assert.Throws<JsonException>(() => JsonSerializer.Deserialize(json, context.ErrorDetails));
 
         // Only InnerErrors is closed; an Error in its array may have additional fields.
         var leaf = JsonSerializer.Deserialize("""{"_errors":[{"code":42,"message":"invalid","extra":true}]}""", context.ErrorDetails);
@@ -219,19 +219,19 @@ public class DiscordWireTests
         Assert.True(update.Description.HasValue);
         Assert.Null(update.Description.Value);
         Assert.True(update.PremiumProgressBarEnabled.HasValue);
-        await Assert.ThrowsAsync<HttpRequestException>(async () => await client.GuildsApi.UpdateGuildAsync("1", update));
+        _ = await Assert.ThrowsAsync<HttpRequestException>(async () => await client.GuildsApi.UpdateGuildAsync("1", update));
     }
 
     [Fact]
     public async Task NoContentOperationExposesDiscordErrorDetails()
     {
-        const string json = """{"code":50035,"message":"Invalid Form Body","errors":{"name":{"_errors":[{"code":42,"message":"Invalid name"}]}}}""";
+        const string json = /*lang=json,strict*/ """{"code":50035,"message":"Invalid Form Body","errors":{"name":{"_errors":[{"code":42,"message":"Invalid name"}]}}}""";
         using var client = new Client(new Handler(_ => Task.FromResult(JsonResponse(HttpStatusCode.BadRequest, json))));
 
         var error = await Assert.ThrowsAsync<DiscordApiException>(async () => await client.ChannelsApi.DeleteMessageAsync("1", "2"));
         Assert.Equal(HttpStatusCode.BadRequest, error.StatusCode);
         using var response = new HttpResponseMessage(HttpStatusCode.BadRequest);
-        var httpError = Assert.Throws<HttpRequestException>(() => response.EnsureSuccessStatusCode());
+        var httpError = Assert.Throws<HttpRequestException>(response.EnsureSuccessStatusCode);
         Assert.Equal(httpError.Message, error.Message);
         Assert.Equal(50035, error.Error.Code);
         Assert.Equal("Invalid Form Body", error.Error.Message);
@@ -241,7 +241,7 @@ public class DiscordWireTests
 
     [Theory]
     [InlineData("<html>Forbidden</html>")]
-    [InlineData("""{"message":"Missing code"}""")]
+    [InlineData(/*lang=json,strict*/ """{"message":"Missing code"}""")]
     public async Task UnrecognizedErrorBodyPreservesHttpFailure(string body)
     {
         using var client = new Client(new Handler(_ => Task.FromResult(JsonResponse(HttpStatusCode.Forbidden, body))));
@@ -254,7 +254,7 @@ public class DiscordWireTests
     {
         var context = DiscordClientJsonSerializerContext.Default.EditLobbyRequest;
         Assert.Equal("{}", JsonSerializer.Serialize(new EditLobbyRequest(), context));
-        Assert.Equal("""{"name":null}""", JsonSerializer.Serialize(new EditLobbyRequest { Name = null }, context));
+        Assert.Equal(/*lang=json,strict*/ """{"name":null}""", JsonSerializer.Serialize(new EditLobbyRequest { Name = null }, context));
     }
 
     [Theory]
@@ -286,10 +286,10 @@ public class DiscordWireTests
     }
 
     [Theory]
-    [InlineData("""{"type":42}""", "42")]
+    [InlineData(/*lang=json,strict*/ """{"type":42}""", "42")]
     [InlineData("{}", "Missing")]
-    [InlineData("""{"type":"1"}""", "Int32")]
-    [InlineData("""{"type":null}""", "Int32")]
+    [InlineData(/*lang=json,strict*/ """{"type":"1"}""", "Int32")]
+    [InlineData(/*lang=json,strict*/ """{"type":null}""", "Int32")]
     public async Task WebhookRejectsInvalidOrMissingType(string json, string reason)
     {
         using var client = new Client(new Handler(_ => Task.FromResult(JsonResponse(HttpStatusCode.OK, json))));
@@ -302,7 +302,8 @@ public class DiscordWireTests
     public async Task InviteListDistinguishesKnownTypeAndNull()
     {
         using var client = new Client(new Handler(_ => Task.FromResult(JsonResponse(HttpStatusCode.OK,
-            """[{"type":2,"code":"friend","expires_at":null,"channel":null},null]"""))));
+            /*lang=json,strict*/
+                                 """[{"type":2,"code":"friend","expires_at":null,"channel":null},null]"""))));
         var invites = await client.ChannelsApi.ListChannelInvitesAsync("1");
         Assert.Collection(invites!,
             invite => Assert.Equal("friend", Assert.IsType<FriendInviteResponse>(invite.Value).Code),
@@ -317,7 +318,8 @@ public class DiscordWireTests
             Assert.Equal("?sort_by=timestamp&content=two%20words&author_id=1&author_id=2&author_type=-bot&author_type=-37&pinned=false",
                 request.RequestUri!.Query);
             return Task.FromResult(JsonResponse(HttpStatusCode.Accepted,
-                """{"message":"indexing","code":110000,"documents_indexed":4,"retry_after":2}"""));
+                /*lang=json,strict*/
+                                     """{"message":"indexing","code":110000,"documents_indexed":4,"retry_after":2}"""));
         }));
         var result = await client.GuildsApi.GuildSearchAsync("1", sortBy: SortingMode.Timestamp,
             content: "two words", authorId: ["1", "2"], authorType: [AuthorType.NoBot, (AuthorType)(-37)], pinned: false);
@@ -333,10 +335,10 @@ public class DiscordWireTests
             queries.Add(request.RequestUri!.Query);
             return Task.FromResult(JsonResponse(HttpStatusCode.OK, "[]"));
         }));
-        await client.ApplicationsApi.GetEntitlementsAsync("1", skuIds: "1,2");
-        await client.ApplicationsApi.GetEntitlementsAsync("1", skuIds: new List<string> { "1/2", null! }, limit: 0);
-        await client.ApplicationsApi.GetEntitlementsAsync("1", skuIds: new List<string>());
-        await client.ApplicationsApi.GetEntitlementsAsync("1", skuIds: default(GetEntitlementsSkuIdsParameter));
+        _ = await client.ApplicationsApi.GetEntitlementsAsync("1", skuIds: "1,2");
+        _ = await client.ApplicationsApi.GetEntitlementsAsync("1", skuIds: new List<string> { "1/2", null! }, limit: 0);
+        _ = await client.ApplicationsApi.GetEntitlementsAsync("1", skuIds: new List<string>());
+        _ = await client.ApplicationsApi.GetEntitlementsAsync("1", skuIds: default(GetEntitlementsSkuIdsParameter));
         Assert.Equal(new[] { "?sku_ids=1%2C2", "?sku_ids=1%2F2&sku_ids=&limit=0", "", "" }, queries);
     }
 
@@ -348,7 +350,7 @@ public class DiscordWireTests
             Assert.Equal("?before=2026-01-02T03%3A04%3A05.0000000%2B05%3A30", request.RequestUri!.Query);
             return Task.FromResult(new HttpResponseMessage(HttpStatusCode.BadRequest));
         }));
-        await Assert.ThrowsAsync<HttpRequestException>(async () => await client.ChannelsApi.ListPinsAsync(
+        _ = await Assert.ThrowsAsync<HttpRequestException>(async () => await client.ChannelsApi.ListPinsAsync(
             "1", before: new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.FromMinutes(330))));
     }
 
@@ -356,7 +358,8 @@ public class DiscordWireTests
     public async Task ThreadSearchReturnsIndexingStatus()
     {
         using var client = new Client(new Handler(_ => Task.FromResult(JsonResponse(HttpStatusCode.Accepted,
-            """{"message":"indexing","code":110000,"documents_indexed":4,"retry_after":2}"""))));
+            /*lang=json,strict*/
+                                 """{"message":"indexing","code":110000,"documents_indexed":4,"retry_after":2}"""))));
         var result = await client.ChannelsApi.ThreadSearchAsync("1");
         Assert.Equal(2, Assert.IsType<SearchIndexNotReadyResponse>(result.Value).RetryAfter);
     }
@@ -402,7 +405,7 @@ public class DiscordWireTests
         {
             Content = new StringContent(body, Encoding.UTF8, mediaType)
         })));
-        await Assert.ThrowsAsync<JsonException>(async () =>
+        _ = await Assert.ThrowsAsync<JsonException>(async () =>
             await client.WebhooksApi.ExecuteSlackCompatibleWebhookAsync("2", "sample", new SlackWebhook { Text = "hello" }));
     }
 
@@ -421,7 +424,7 @@ public class DiscordWireTests
         Assert.Null(result);
         Assert.Equal(2, attempts.Count);
         Assert.Equal(attempts[0], attempts[1]);
-        Assert.Equal("""{"content":"hello"}""", Encoding.UTF8.GetString(attempts[0]));
+        Assert.Equal(/*lang=json,strict*/ """{"content":"hello"}""", Encoding.UTF8.GetString(attempts[0]));
     }
 
     [Theory]
@@ -429,7 +432,7 @@ public class DiscordWireTests
     [InlineData(HttpStatusCode.NoContent, null)]
     public async Task WebhookFileUploadWithWaitFalseUsesResponseStatus(HttpStatusCode status, string? expectedId)
     {
-        const string message = """
+        const string message = /*lang=json,strict*/ """
             {
               "id":"42","channel_id":"1","webhook_id":"2","type":0,"content":"hello",
               "author":{"id":"2","username":"hook","avatar":null,"discriminator":"0000",
@@ -445,15 +448,19 @@ public class DiscordWireTests
             Assert.Equal("?wait=false", request.RequestUri!.Query);
             var form = Assert.IsType<MultipartFormDataContent>(request.Content);
             var file = Assert.Single(form, part => part.Headers.ContentDisposition!.Name!.Trim('"') == "files[0]");
-            Assert.Equal(new byte[] { 42 }, await file.ReadAsByteArrayAsync());
+            Assert.Equal("*"u8.ToArray(), await file.ReadAsByteArrayAsync());
             return status == HttpStatusCode.OK ? JsonResponse(status, message) : new HttpResponseMessage(status);
         }));
         var result = await client.WebhooksApi.ExecuteWebhookAsync("2", "sample", [new FileParameter([42], "sample.bin")],
             new IncomingWebhookRequestPartial { Content = "hello" }, wait: false);
         if (expectedId is null)
+        {
             Assert.Null(result);
+        }
         else
+        {
             Assert.Equal(expectedId, Assert.IsType<MessageResponse>(result).Id);
+        }
     }
 
     [Fact]
@@ -468,14 +475,14 @@ public class DiscordWireTests
             Assert.Equal(new byte[] { 0, 255 }, await file.ReadAsByteArrayAsync());
             return new HttpResponseMessage(HttpStatusCode.BadRequest);
         }));
-        await Assert.ThrowsAsync<HttpRequestException>(async () => await client.GuildsApi.CreateGuildStickerAsync(
+        _ = await Assert.ThrowsAsync<HttpRequestException>(async () => await client.GuildsApi.CreateGuildStickerAsync(
             "1", "sticker", "tag", new FileParameter([0, 255], "sample.png", "image/png")));
     }
 
     [Fact]
     public async Task InviteReplaysFileWithDefaultHeaders()
     {
-        byte[] bytes = "user_id\n123\n"u8.ToArray();
+        var bytes = "user_id\n123\n"u8.ToArray();
         var upload = new FileParameter(bytes);
         Assert.Same(bytes, upload.Content);
         var attempts = new List<byte[]>();

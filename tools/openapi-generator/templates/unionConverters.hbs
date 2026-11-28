@@ -173,7 +173,7 @@ public partial union {{m.classname}}
             switch (value.Value)
             {
                 {{~#each cases as |candidate|}}
-                {{> unionWriteCase candidate=candidate}}
+{{> unionWriteCase candidate=candidate}}
                 {{~/each}}
                 case null:
                     writer.WriteNullValue();

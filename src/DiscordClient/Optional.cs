@@ -30,7 +30,7 @@ public readonly record struct Optional<T>
 internal sealed class OptionalJsonConverter<T> : JsonConverter<Optional<T>>
 {
     public override Optional<T> Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
-        new(JsonSerializer.Deserialize<T>(ref reader, options.GetTypeInfo<T>())!);
+        new(JsonSerializer.Deserialize(ref reader, options.GetTypeInfo<T>())!);
 
     public override void Write(Utf8JsonWriter writer, Optional<T> value, JsonSerializerOptions options) =>
         JsonSerializer.Serialize(writer, value.Value, options.GetTypeInfo<T>());
