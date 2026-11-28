@@ -37,28 +37,28 @@ public partial union ActionRowComponentForMessageRequestComponentsInner
             switch (value.Value)
             {
                 case ButtonComponentForMessageRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ButtonComponentForMessageRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ButtonComponentForMessageRequest>());
+                    break;
 
                 case ChannelSelectComponentForMessageRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ChannelSelectComponentForMessageRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ChannelSelectComponentForMessageRequest>());
+                    break;
 
                 case MentionableSelectComponentForMessageRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MentionableSelectComponentForMessageRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MentionableSelectComponentForMessageRequest>());
+                    break;
 
                 case RoleSelectComponentForMessageRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<RoleSelectComponentForMessageRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<RoleSelectComponentForMessageRequest>());
+                    break;
 
                 case StringSelectComponentForMessageRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<StringSelectComponentForMessageRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<StringSelectComponentForMessageRequest>());
+                    break;
 
                 case UserSelectComponentForMessageRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<UserSelectComponentForMessageRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<UserSelectComponentForMessageRequest>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -103,32 +103,32 @@ public partial union ActionRowComponentResponseComponentsInner
             switch (value.Value)
             {
                 case ButtonComponentResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ButtonComponentResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ButtonComponentResponse>());
+                    break;
 
                 case ChannelSelectComponentResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ChannelSelectComponentResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ChannelSelectComponentResponse>());
+                    break;
 
                 case MentionableSelectComponentResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MentionableSelectComponentResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MentionableSelectComponentResponse>());
+                    break;
 
                 case RoleSelectComponentResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<RoleSelectComponentResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<RoleSelectComponentResponse>());
+                    break;
 
                 case StringSelectComponentResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<StringSelectComponentResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<StringSelectComponentResponse>());
+                    break;
 
                 case TextInputComponentResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<TextInputComponentResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<TextInputComponentResponse>());
+                    break;
 
                 case UserSelectComponentResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<UserSelectComponentResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<UserSelectComponentResponse>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -168,12 +168,12 @@ public partial union AddGroupDmUser201Response
             switch (value.Value)
             {
                 case PrivateChannelResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<PrivateChannelResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<PrivateChannelResponse>());
+                    break;
 
                 case PrivateGroupChannelResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<PrivateGroupChannelResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<PrivateGroupChannelResponse>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -267,16 +267,16 @@ public partial union ApplicationCommandAutocompleteCallbackRequestData
             switch (value.Value)
             {
                 case InteractionApplicationCommandAutocompleteCallbackIntegerData item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<InteractionApplicationCommandAutocompleteCallbackIntegerData>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<InteractionApplicationCommandAutocompleteCallbackIntegerData>());
+                    break;
 
                 case InteractionApplicationCommandAutocompleteCallbackNumberData item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<InteractionApplicationCommandAutocompleteCallbackNumberData>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<InteractionApplicationCommandAutocompleteCallbackNumberData>());
+                    break;
 
                 case InteractionApplicationCommandAutocompleteCallbackStringData item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<InteractionApplicationCommandAutocompleteCallbackStringData>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<InteractionApplicationCommandAutocompleteCallbackStringData>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -325,48 +325,48 @@ public partial union ApplicationCommandCreateRequestOptionsInner
             switch (value.Value)
             {
                 case ApplicationCommandAttachmentOption item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandAttachmentOption>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandAttachmentOption>());
+                    break;
 
                 case ApplicationCommandBooleanOption item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandBooleanOption>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandBooleanOption>());
+                    break;
 
                 case ApplicationCommandChannelOption item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandChannelOption>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandChannelOption>());
+                    break;
 
                 case ApplicationCommandIntegerOption item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandIntegerOption>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandIntegerOption>());
+                    break;
 
                 case ApplicationCommandMentionableOption item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandMentionableOption>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandMentionableOption>());
+                    break;
 
                 case ApplicationCommandNumberOption item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandNumberOption>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandNumberOption>());
+                    break;
 
                 case ApplicationCommandRoleOption item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandRoleOption>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandRoleOption>());
+                    break;
 
                 case ApplicationCommandStringOption item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandStringOption>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandStringOption>());
+                    break;
 
                 case ApplicationCommandSubcommandGroupOption item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandSubcommandGroupOption>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandSubcommandGroupOption>());
+                    break;
 
                 case ApplicationCommandSubcommandOption item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandSubcommandOption>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandSubcommandOption>());
+                    break;
 
                 case ApplicationCommandUserOption item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandUserOption>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandUserOption>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -415,48 +415,48 @@ public partial union ApplicationCommandResponseOptionsInner
             switch (value.Value)
             {
                 case ApplicationCommandAttachmentOptionResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandAttachmentOptionResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandAttachmentOptionResponse>());
+                    break;
 
                 case ApplicationCommandBooleanOptionResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandBooleanOptionResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandBooleanOptionResponse>());
+                    break;
 
                 case ApplicationCommandChannelOptionResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandChannelOptionResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandChannelOptionResponse>());
+                    break;
 
                 case ApplicationCommandIntegerOptionResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandIntegerOptionResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandIntegerOptionResponse>());
+                    break;
 
                 case ApplicationCommandMentionableOptionResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandMentionableOptionResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandMentionableOptionResponse>());
+                    break;
 
                 case ApplicationCommandNumberOptionResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandNumberOptionResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandNumberOptionResponse>());
+                    break;
 
                 case ApplicationCommandRoleOptionResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandRoleOptionResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandRoleOptionResponse>());
+                    break;
 
                 case ApplicationCommandStringOptionResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandStringOptionResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandStringOptionResponse>());
+                    break;
 
                 case ApplicationCommandSubcommandGroupOptionResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandSubcommandGroupOptionResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandSubcommandGroupOptionResponse>());
+                    break;
 
                 case ApplicationCommandSubcommandOptionResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandSubcommandOptionResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandSubcommandOptionResponse>());
+                    break;
 
                 case ApplicationCommandUserOptionResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandUserOptionResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandUserOptionResponse>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -503,40 +503,40 @@ public partial union ApplicationCommandSubcommandOptionOptionsInner
             switch (value.Value)
             {
                 case ApplicationCommandAttachmentOption item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandAttachmentOption>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandAttachmentOption>());
+                    break;
 
                 case ApplicationCommandBooleanOption item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandBooleanOption>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandBooleanOption>());
+                    break;
 
                 case ApplicationCommandChannelOption item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandChannelOption>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandChannelOption>());
+                    break;
 
                 case ApplicationCommandIntegerOption item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandIntegerOption>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandIntegerOption>());
+                    break;
 
                 case ApplicationCommandMentionableOption item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandMentionableOption>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandMentionableOption>());
+                    break;
 
                 case ApplicationCommandNumberOption item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandNumberOption>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandNumberOption>());
+                    break;
 
                 case ApplicationCommandRoleOption item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandRoleOption>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandRoleOption>());
+                    break;
 
                 case ApplicationCommandStringOption item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandStringOption>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandStringOption>());
+                    break;
 
                 case ApplicationCommandUserOption item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandUserOption>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandUserOption>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -583,40 +583,40 @@ public partial union ApplicationCommandSubcommandOptionResponseOptionsInner
             switch (value.Value)
             {
                 case ApplicationCommandAttachmentOptionResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandAttachmentOptionResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandAttachmentOptionResponse>());
+                    break;
 
                 case ApplicationCommandBooleanOptionResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandBooleanOptionResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandBooleanOptionResponse>());
+                    break;
 
                 case ApplicationCommandChannelOptionResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandChannelOptionResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandChannelOptionResponse>());
+                    break;
 
                 case ApplicationCommandIntegerOptionResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandIntegerOptionResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandIntegerOptionResponse>());
+                    break;
 
                 case ApplicationCommandMentionableOptionResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandMentionableOptionResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandMentionableOptionResponse>());
+                    break;
 
                 case ApplicationCommandNumberOptionResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandNumberOptionResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandNumberOptionResponse>());
+                    break;
 
                 case ApplicationCommandRoleOptionResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandRoleOptionResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandRoleOptionResponse>());
+                    break;
 
                 case ApplicationCommandStringOptionResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandStringOptionResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandStringOptionResponse>());
+                    break;
 
                 case ApplicationCommandUserOptionResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandUserOptionResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandUserOptionResponse>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -661,32 +661,32 @@ public partial union BaseCreateMessageCreateRequestComponentsInner
             switch (value.Value)
             {
                 case ActionRowComponentForMessageRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ActionRowComponentForMessageRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ActionRowComponentForMessageRequest>());
+                    break;
 
                 case ContainerComponentForMessageRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ContainerComponentForMessageRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ContainerComponentForMessageRequest>());
+                    break;
 
                 case FileComponentForMessageRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<FileComponentForMessageRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<FileComponentForMessageRequest>());
+                    break;
 
                 case MediaGalleryComponentForMessageRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MediaGalleryComponentForMessageRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MediaGalleryComponentForMessageRequest>());
+                    break;
 
                 case SectionComponentForMessageRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<SectionComponentForMessageRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<SectionComponentForMessageRequest>());
+                    break;
 
                 case SeparatorComponentForMessageRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<SeparatorComponentForMessageRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<SeparatorComponentForMessageRequest>());
+                    break;
 
                 case TextDisplayComponentForMessageRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<TextDisplayComponentForMessageRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<TextDisplayComponentForMessageRequest>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -731,32 +731,32 @@ public partial union BasicMessageResponseComponentsInner
             switch (value.Value)
             {
                 case ActionRowComponentResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ActionRowComponentResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ActionRowComponentResponse>());
+                    break;
 
                 case ContainerComponentResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ContainerComponentResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ContainerComponentResponse>());
+                    break;
 
                 case FileComponentResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<FileComponentResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<FileComponentResponse>());
+                    break;
 
                 case MediaGalleryComponentResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MediaGalleryComponentResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MediaGalleryComponentResponse>());
+                    break;
 
                 case SectionComponentResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<SectionComponentResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<SectionComponentResponse>());
+                    break;
 
                 case SeparatorComponentResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<SeparatorComponentResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<SeparatorComponentResponse>());
+                    break;
 
                 case TextDisplayComponentResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<TextDisplayComponentResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<TextDisplayComponentResponse>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -797,16 +797,16 @@ public partial union BasicMessageResponseInteractionMetadata
             switch (value.Value)
             {
                 case ApplicationCommandInteractionMetadataResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandInteractionMetadataResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandInteractionMetadataResponse>());
+                    break;
 
                 case MessageComponentInteractionMetadataResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MessageComponentInteractionMetadataResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MessageComponentInteractionMetadataResponse>());
+                    break;
 
                 case ModalSubmitInteractionMetadataResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ModalSubmitInteractionMetadataResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ModalSubmitInteractionMetadataResponse>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -845,12 +845,12 @@ public partial union BasicMessageResponseNonce
             switch (value.Value)
             {
                 case long item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<long>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<long>());
+                    break;
 
                 case string item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<string>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<string>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -894,28 +894,28 @@ public partial union ContainerComponentForMessageRequestComponentsInner
             switch (value.Value)
             {
                 case ActionRowComponentForMessageRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ActionRowComponentForMessageRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ActionRowComponentForMessageRequest>());
+                    break;
 
                 case FileComponentForMessageRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<FileComponentForMessageRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<FileComponentForMessageRequest>());
+                    break;
 
                 case MediaGalleryComponentForMessageRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MediaGalleryComponentForMessageRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MediaGalleryComponentForMessageRequest>());
+                    break;
 
                 case SectionComponentForMessageRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<SectionComponentForMessageRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<SectionComponentForMessageRequest>());
+                    break;
 
                 case SeparatorComponentForMessageRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<SeparatorComponentForMessageRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<SeparatorComponentForMessageRequest>());
+                    break;
 
                 case TextDisplayComponentForMessageRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<TextDisplayComponentForMessageRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<TextDisplayComponentForMessageRequest>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -959,28 +959,28 @@ public partial union ContainerComponentResponseComponentsInner
             switch (value.Value)
             {
                 case ActionRowComponentResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ActionRowComponentResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ActionRowComponentResponse>());
+                    break;
 
                 case FileComponentResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<FileComponentResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<FileComponentResponse>());
+                    break;
 
                 case MediaGalleryComponentResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MediaGalleryComponentResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MediaGalleryComponentResponse>());
+                    break;
 
                 case SectionComponentResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<SectionComponentResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<SectionComponentResponse>());
+                    break;
 
                 case SeparatorComponentResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<SeparatorComponentResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<SeparatorComponentResponse>());
+                    break;
 
                 case TextDisplayComponentResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<TextDisplayComponentResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<TextDisplayComponentResponse>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -1023,24 +1023,24 @@ public partial union CreateAutoModerationRule200Response
             switch (value.Value)
             {
                 case DefaultKeywordRuleResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<DefaultKeywordRuleResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<DefaultKeywordRuleResponse>());
+                    break;
 
                 case KeywordRuleResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<KeywordRuleResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<KeywordRuleResponse>());
+                    break;
 
                 case MLSpamRuleResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MLSpamRuleResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MLSpamRuleResponse>());
+                    break;
 
                 case MentionSpamRuleResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MentionSpamRuleResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MentionSpamRuleResponse>());
+                    break;
 
                 case UserProfileRuleResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<UserProfileRuleResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<UserProfileRuleResponse>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -1083,24 +1083,24 @@ public partial union CreateAutoModerationRuleRequest
             switch (value.Value)
             {
                 case DefaultKeywordListUpsertRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<DefaultKeywordListUpsertRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<DefaultKeywordListUpsertRequest>());
+                    break;
 
                 case KeywordUpsertRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<KeywordUpsertRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<KeywordUpsertRequest>());
+                    break;
 
                 case MLSpamUpsertRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MLSpamUpsertRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MLSpamUpsertRequest>());
+                    break;
 
                 case MentionSpamUpsertRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MentionSpamUpsertRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MentionSpamUpsertRequest>());
+                    break;
 
                 case UserProfileUpsertRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<UserProfileUpsertRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<UserProfileUpsertRequest>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -1141,16 +1141,16 @@ public partial union CreateChannelInvite200Response
             switch (value.Value)
             {
                 case FriendInviteResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<FriendInviteResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<FriendInviteResponse>());
+                    break;
 
                 case GroupDMInviteResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<GroupDMInviteResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<GroupDMInviteResponse>());
+                    break;
 
                 case GuildInviteResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<GuildInviteResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<GuildInviteResponse>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -1255,12 +1255,12 @@ public partial union CreateChannelInviteRequest
             switch (value.Value)
             {
                 case CreateGroupDMInviteRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<CreateGroupDMInviteRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<CreateGroupDMInviteRequest>());
+                    break;
 
                 case CreateGuildInviteRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<CreateGuildInviteRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<CreateGuildInviteRequest>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -1301,16 +1301,16 @@ public partial union CreateGuildScheduledEventRequest
             switch (value.Value)
             {
                 case ExternalScheduledEventCreateRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ExternalScheduledEventCreateRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ExternalScheduledEventCreateRequest>());
+                    break;
 
                 case StageScheduledEventCreateRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<StageScheduledEventCreateRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<StageScheduledEventCreateRequest>());
+                    break;
 
                 case VoiceScheduledEventCreateRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<VoiceScheduledEventCreateRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<VoiceScheduledEventCreateRequest>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -1357,32 +1357,32 @@ public partial union CreateInteractionResponseRequest
             switch (value.Value)
             {
                 case ApplicationCommandAutocompleteCallbackRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandAutocompleteCallbackRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandAutocompleteCallbackRequest>());
+                    break;
 
                 case CreateMessageInteractionCallbackRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<CreateMessageInteractionCallbackRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<CreateMessageInteractionCallbackRequest>());
+                    break;
 
                 case LaunchActivityInteractionCallbackRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<LaunchActivityInteractionCallbackRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<LaunchActivityInteractionCallbackRequest>());
+                    break;
 
                 case ModalInteractionCallbackRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ModalInteractionCallbackRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ModalInteractionCallbackRequest>());
+                    break;
 
                 case PongInteractionCallbackRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<PongInteractionCallbackRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<PongInteractionCallbackRequest>());
+                    break;
 
                 case SocialLayerSKUPurchaseEligibilityInteractionCallbackRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<SocialLayerSKUPurchaseEligibilityInteractionCallbackRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<SocialLayerSKUPurchaseEligibilityInteractionCallbackRequest>());
+                    break;
 
                 case UpdateMessageInteractionCallbackRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<UpdateMessageInteractionCallbackRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<UpdateMessageInteractionCallbackRequest>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -1492,12 +1492,12 @@ public partial union CreateThreadRequest
             switch (value.Value)
             {
                 case CreateForumThreadRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<CreateForumThreadRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<CreateForumThreadRequest>());
+                    break;
 
                 case CreateTextThreadWithoutMessageRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<CreateTextThreadWithoutMessageRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<CreateTextThreadWithoutMessageRequest>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -1539,20 +1539,20 @@ public partial union DefaultKeywordListUpsertRequestActionsInner
             switch (value.Value)
             {
                 case BlockMessageAction item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<BlockMessageAction>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<BlockMessageAction>());
+                    break;
 
                 case FlagToChannelAction item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<FlagToChannelAction>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<FlagToChannelAction>());
+                    break;
 
                 case QuarantineUserAction item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<QuarantineUserAction>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<QuarantineUserAction>());
+                    break;
 
                 case UserCommunicationDisabledAction item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<UserCommunicationDisabledAction>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<UserCommunicationDisabledAction>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -1594,20 +1594,20 @@ public partial union DefaultKeywordRuleResponseActionsInner
             switch (value.Value)
             {
                 case BlockMessageActionResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<BlockMessageActionResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<BlockMessageActionResponse>());
+                    break;
 
                 case FlagToChannelActionResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<FlagToChannelActionResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<FlagToChannelActionResponse>());
+                    break;
 
                 case QuarantineUserActionResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<QuarantineUserActionResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<QuarantineUserActionResponse>());
+                    break;
 
                 case UserCommunicationDisabledActionResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<UserCommunicationDisabledActionResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<UserCommunicationDisabledActionResponse>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -1647,12 +1647,12 @@ public partial union EmbeddedActivityInstanceLocation
             switch (value.Value)
             {
                 case GuildChannelLocation item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<GuildChannelLocation>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<GuildChannelLocation>());
+                    break;
 
                 case PrivateChannelLocation item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<PrivateChannelLocation>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<PrivateChannelLocation>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -1696,12 +1696,12 @@ public partial union ErrorDetails
             switch (value.Value)
             {
                 case Dictionary<string, ErrorDetails> item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<Dictionary<string, ErrorDetails>>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<Dictionary<string, ErrorDetails>>());
+                    break;
 
                 case InnerErrors item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<InnerErrors>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<InnerErrors>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -1801,12 +1801,12 @@ public partial union ExecuteWebhookRequest
             switch (value.Value)
             {
                 case IncomingWebhookRequestPartial item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<IncomingWebhookRequestPartial>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<IncomingWebhookRequestPartial>());
+                    break;
 
                 case IncomingWebhookUpdateRequestPartial item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<IncomingWebhookUpdateRequestPartial>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<IncomingWebhookUpdateRequestPartial>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -1856,20 +1856,20 @@ public partial union GetChannel200Response
             switch (value.Value)
             {
                 case GuildChannelResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<GuildChannelResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<GuildChannelResponse>());
+                    break;
 
                 case PrivateChannelResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<PrivateChannelResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<PrivateChannelResponse>());
+                    break;
 
                 case PrivateGroupChannelResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<PrivateGroupChannelResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<PrivateGroupChannelResponse>());
+                    break;
 
                 case ThreadResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ThreadResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ThreadResponse>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -1908,12 +1908,12 @@ public partial union GetEntitlementsSkuIdsParameter
             switch (value.Value)
             {
                 case List<string> item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<List<string>>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<List<string>>());
+                    break;
 
                 case string item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<string>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<string>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -1953,12 +1953,12 @@ public partial union GetSticker200Response
             switch (value.Value)
             {
                 case GuildStickerResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<GuildStickerResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<GuildStickerResponse>());
+                    break;
 
                 case StandardStickerResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<StandardStickerResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<StandardStickerResponse>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -2000,16 +2000,16 @@ public partial union GuildAuditLogResponseIntegrationsInner
             switch (value.Value)
             {
                 case PartialDiscordIntegrationResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<PartialDiscordIntegrationResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<PartialDiscordIntegrationResponse>());
+                    break;
 
                 case PartialExternalConnectionIntegrationResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<PartialExternalConnectionIntegrationResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<PartialExternalConnectionIntegrationResponse>());
+                    break;
 
                 case PartialGuildSubscriptionIntegrationResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<PartialGuildSubscriptionIntegrationResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<PartialGuildSubscriptionIntegrationResponse>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -2051,20 +2051,20 @@ public partial union GuildJoinRequestResponseFormResponsesInner
             switch (value.Value)
             {
                 case MultipleChoiceFormFieldResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MultipleChoiceFormFieldResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MultipleChoiceFormFieldResponse>());
+                    break;
 
                 case ParagraphFormFieldResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ParagraphFormFieldResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ParagraphFormFieldResponse>());
+                    break;
 
                 case TermsFormFieldResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<TermsFormFieldResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<TermsFormFieldResponse>());
+                    break;
 
                 case TextInputFormFieldResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<TextInputFormFieldResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<TextInputFormFieldResponse>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -2105,16 +2105,16 @@ public partial union InteractionCallbackResponseResource
             switch (value.Value)
             {
                 case CreateMessageInteractionCallbackResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<CreateMessageInteractionCallbackResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<CreateMessageInteractionCallbackResponse>());
+                    break;
 
                 case LaunchActivityInteractionCallbackResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<LaunchActivityInteractionCallbackResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<LaunchActivityInteractionCallbackResponse>());
+                    break;
 
                 case UpdateMessageInteractionCallbackResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<UpdateMessageInteractionCallbackResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<UpdateMessageInteractionCallbackResponse>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -2162,44 +2162,44 @@ public partial union LabelComponentForModalRequestComponent
             switch (value.Value)
             {
                 case ChannelSelectComponentForModalRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ChannelSelectComponentForModalRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ChannelSelectComponentForModalRequest>());
+                    break;
 
                 case CheckboxComponentForModalRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<CheckboxComponentForModalRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<CheckboxComponentForModalRequest>());
+                    break;
 
                 case CheckboxGroupComponentForModalRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<CheckboxGroupComponentForModalRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<CheckboxGroupComponentForModalRequest>());
+                    break;
 
                 case FileUploadComponentForModalRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<FileUploadComponentForModalRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<FileUploadComponentForModalRequest>());
+                    break;
 
                 case MentionableSelectComponentForModalRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MentionableSelectComponentForModalRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MentionableSelectComponentForModalRequest>());
+                    break;
 
                 case RadioGroupComponentForModalRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<RadioGroupComponentForModalRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<RadioGroupComponentForModalRequest>());
+                    break;
 
                 case RoleSelectComponentForModalRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<RoleSelectComponentForModalRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<RoleSelectComponentForModalRequest>());
+                    break;
 
                 case StringSelectComponentForModalRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<StringSelectComponentForModalRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<StringSelectComponentForModalRequest>());
+                    break;
 
                 case TextInputComponentForModalRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<TextInputComponentForModalRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<TextInputComponentForModalRequest>());
+                    break;
 
                 case UserSelectComponentForModalRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<UserSelectComponentForModalRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<UserSelectComponentForModalRequest>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -2242,24 +2242,24 @@ public partial union ListAutoModerationRules200ResponseInner
             switch (value.Value)
             {
                 case DefaultKeywordRuleResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<DefaultKeywordRuleResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<DefaultKeywordRuleResponse>());
+                    break;
 
                 case KeywordRuleResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<KeywordRuleResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<KeywordRuleResponse>());
+                    break;
 
                 case MLSpamRuleResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MLSpamRuleResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MLSpamRuleResponse>());
+                    break;
 
                 case MentionSpamRuleResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MentionSpamRuleResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MentionSpamRuleResponse>());
+                    break;
 
                 case UserProfileRuleResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<UserProfileRuleResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<UserProfileRuleResponse>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -2300,16 +2300,16 @@ public partial union ListChannelInvites200ResponseInner
             switch (value.Value)
             {
                 case FriendInviteResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<FriendInviteResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<FriendInviteResponse>());
+                    break;
 
                 case GroupDMInviteResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<GroupDMInviteResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<GroupDMInviteResponse>());
+                    break;
 
                 case GuildInviteResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<GuildInviteResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<GuildInviteResponse>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -2350,16 +2350,16 @@ public partial union ListChannelWebhooks200ResponseInner
             switch (value.Value)
             {
                 case ApplicationIncomingWebhookResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationIncomingWebhookResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationIncomingWebhookResponse>());
+                    break;
 
                 case ChannelFollowerWebhookResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ChannelFollowerWebhookResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ChannelFollowerWebhookResponse>());
+                    break;
 
                 case GuildIncomingWebhookResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<GuildIncomingWebhookResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<GuildIncomingWebhookResponse>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -2401,16 +2401,16 @@ public partial union ListGuildIntegrations200ResponseInner
             switch (value.Value)
             {
                 case DiscordIntegrationResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<DiscordIntegrationResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<DiscordIntegrationResponse>());
+                    break;
 
                 case ExternalConnectionIntegrationResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ExternalConnectionIntegrationResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ExternalConnectionIntegrationResponse>());
+                    break;
 
                 case GuildSubscriptionIntegrationResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<GuildSubscriptionIntegrationResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<GuildSubscriptionIntegrationResponse>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -2451,16 +2451,16 @@ public partial union ListGuildScheduledEvents200ResponseInner
             switch (value.Value)
             {
                 case ExternalScheduledEventResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ExternalScheduledEventResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ExternalScheduledEventResponse>());
+                    break;
 
                 case StageScheduledEventResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<StageScheduledEventResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<StageScheduledEventResponse>());
+                    break;
 
                 case VoiceScheduledEventResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<VoiceScheduledEventResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<VoiceScheduledEventResponse>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -2500,12 +2500,12 @@ public partial union MentionableSelectComponentForMessageRequestDefaultValuesInn
             switch (value.Value)
             {
                 case RoleSelectDefaultValue item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<RoleSelectDefaultValue>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<RoleSelectDefaultValue>());
+                    break;
 
                 case UserSelectDefaultValue item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<UserSelectDefaultValue>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<UserSelectDefaultValue>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -2545,12 +2545,12 @@ public partial union MentionableSelectComponentResponseDefaultValuesInner
             switch (value.Value)
             {
                 case RoleSelectDefaultValueResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<RoleSelectDefaultValueResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<RoleSelectDefaultValueResponse>());
+                    break;
 
                 case UserSelectDefaultValueResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<UserSelectDefaultValueResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<UserSelectDefaultValueResponse>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -2591,16 +2591,16 @@ public partial union ModalInteractionCallbackRequestDataComponentsInner
             switch (value.Value)
             {
                 case ActionRowComponentForModalRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ActionRowComponentForModalRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ActionRowComponentForModalRequest>());
+                    break;
 
                 case LabelComponentForModalRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<LabelComponentForModalRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<LabelComponentForModalRequest>());
+                    break;
 
                 case TextDisplayComponentForModalRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<TextDisplayComponentForModalRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<TextDisplayComponentForModalRequest>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -2640,12 +2640,12 @@ public partial union ModalSubmitInteractionMetadataResponseTriggeringInteraction
             switch (value.Value)
             {
                 case ApplicationCommandInteractionMetadataResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandInteractionMetadataResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ApplicationCommandInteractionMetadataResponse>());
+                    break;
 
                 case MessageComponentInteractionMetadataResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MessageComponentInteractionMetadataResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MessageComponentInteractionMetadataResponse>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -2685,12 +2685,12 @@ public partial union SectionComponentForMessageRequestAccessory
             switch (value.Value)
             {
                 case ButtonComponentForMessageRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ButtonComponentForMessageRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ButtonComponentForMessageRequest>());
+                    break;
 
                 case ThumbnailComponentForMessageRequest item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ThumbnailComponentForMessageRequest>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ThumbnailComponentForMessageRequest>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -2730,12 +2730,12 @@ public partial union SectionComponentResponseAccessory
             switch (value.Value)
             {
                 case ButtonComponentResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ButtonComponentResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ButtonComponentResponse>());
+                    break;
 
                 case ThumbnailComponentResponse item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ThumbnailComponentResponse>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ThumbnailComponentResponse>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -2774,12 +2774,12 @@ public partial union ThreadSearchTagParameter
             switch (value.Value)
             {
                 case List<string> item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<List<string>>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<List<string>>());
+                    break;
 
                 case string item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<string>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<string>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -2966,24 +2966,24 @@ public partial union UpdateAutoModerationRuleRequest
             switch (value.Value)
             {
                 case DefaultKeywordListUpsertRequestPartial item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<DefaultKeywordListUpsertRequestPartial>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<DefaultKeywordListUpsertRequestPartial>());
+                    break;
 
                 case KeywordUpsertRequestPartial item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<KeywordUpsertRequestPartial>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<KeywordUpsertRequestPartial>());
+                    break;
 
                 case MLSpamUpsertRequestPartial item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MLSpamUpsertRequestPartial>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MLSpamUpsertRequestPartial>());
+                    break;
 
                 case MentionSpamUpsertRequestPartial item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MentionSpamUpsertRequestPartial>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MentionSpamUpsertRequestPartial>());
+                    break;
 
                 case UserProfileUpsertRequestPartial item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<UserProfileUpsertRequestPartial>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<UserProfileUpsertRequestPartial>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -3127,20 +3127,20 @@ public partial union UpdateChannelRequest
             switch (value.Value)
             {
                 case UpdateDMRequestPartial item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<UpdateDMRequestPartial>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<UpdateDMRequestPartial>());
+                    break;
 
                 case UpdateGroupDMRequestPartial item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<UpdateGroupDMRequestPartial>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<UpdateGroupDMRequestPartial>());
+                    break;
 
                 case UpdateGuildChannelRequestPartial item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<UpdateGuildChannelRequestPartial>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<UpdateGuildChannelRequestPartial>());
+                    break;
 
                 case UpdateThreadRequestPartial item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<UpdateThreadRequestPartial>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<UpdateThreadRequestPartial>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
@@ -3285,16 +3285,16 @@ public partial union UpdateGuildScheduledEventRequest
             switch (value.Value)
             {
                 case ExternalScheduledEventPatchRequestPartial item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ExternalScheduledEventPatchRequestPartial>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ExternalScheduledEventPatchRequestPartial>());
+                    break;
 
                 case StageScheduledEventPatchRequestPartial item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<StageScheduledEventPatchRequestPartial>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<StageScheduledEventPatchRequestPartial>());
+                    break;
 
                 case VoiceScheduledEventPatchRequestPartial item:
-    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<VoiceScheduledEventPatchRequestPartial>());
-    break;
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<VoiceScheduledEventPatchRequestPartial>());
+                    break;
 
                 case null:
                     writer.WriteNullValue();
