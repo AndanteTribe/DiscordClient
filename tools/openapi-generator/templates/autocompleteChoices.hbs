@@ -1,0 +1,55 @@
+            var choices = field;
+            if (choices.TokenType != JsonTokenType.StartArray)
+            {
+                throw new JsonException("Expected choices with identifiable values.");
+            }
+
+            var kind = JsonTokenType.None;
+            var numberOnly = false;
+            while (choices.Read() && choices.TokenType != JsonTokenType.EndArray)
+            {
+                if (choices.TokenType == JsonTokenType.Null)
+                {
+                    continue;
+                }
+                if (choices.TokenType != JsonTokenType.StartObject)
+                {
+                    throw new JsonException("Expected a choice object.");
+                }
+                var value = default(Utf8JsonReader);
+                while (choices.Read() && choices.TokenType == JsonTokenType.PropertyName)
+                {
+                    var isValue = choices.ValueTextEquals("value"u8);
+                    if (!choices.Read())
+                    {
+                        throw new JsonException();
+                    }
+                    if (isValue)
+                    {
+                        value = choices;
+                    }
+                    if (!choices.TrySkip())
+                    {
+                        throw new JsonException();
+                    }
+                }
+                if (value.TokenType is not (JsonTokenType.Number or JsonTokenType.String) ||
+                    (kind != JsonTokenType.None && kind != value.TokenType))
+                {
+                    throw new JsonException("Expected choices with values of the same type.");
+                }
+                kind = value.TokenType;
+                // Integers within Discord's Int53 range also fit the number case.
+                if (kind == JsonTokenType.Number && (!value.TryGetInt64(out var integer) || integer is < -9007199254740991L or > 9007199254740991L))
+                {
+                    numberOnly = true;
+                }
+            }
+            return kind switch
+            {
+                JsonTokenType.String => new {{m.classname}}(JsonSerializer.Deserialize<InteractionApplicationCommandAutocompleteCallbackStringData>(
+                    ref reader, options.GetTypeInfo<InteractionApplicationCommandAutocompleteCallbackStringData>())!),
+                JsonTokenType.Number when numberOnly => new {{m.classname}}(JsonSerializer.Deserialize<InteractionApplicationCommandAutocompleteCallbackNumberData>(
+                    ref reader, options.GetTypeInfo<InteractionApplicationCommandAutocompleteCallbackNumberData>())!),
+                _ => throw new JsonException("Autocomplete choices do not identify a unique case.")
+            };

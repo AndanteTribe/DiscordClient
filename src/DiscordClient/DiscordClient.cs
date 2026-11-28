@@ -1,7 +1,9 @@
 using System.Diagnostics;
+using System.Net;
 using System.Net.Http.Headers;
+using System.Runtime.CompilerServices;
 
-namespace AndanteTribe.DiscordClient;
+namespace AndanteTribe.Api.Discord;
 
 /// <summary>
 /// A client for the Discord REST API.
@@ -110,8 +112,12 @@ public partial class DiscordClient : IDisposable
         }
     }
 
-    private async ValueTask<HttpResponseMessage> SendCoreAsync<TState>(
-        TState state, Func<TState, HttpRequestMessage> requestFactory, CancellationToken cancellationToken)
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private ValueTask<HttpResponseMessage> SendCoreAsync(HttpMethod method, string uri, CancellationToken cancellationToken)
+        => SendCoreAsync(method, uri, null, cancellationToken);
+
+    private async ValueTask<HttpResponseMessage> SendCoreAsync(
+        HttpMethod method, string uri, HttpContent? content, CancellationToken cancellationToken)
     {
         var retryDelay = TimeSpan.Zero;
         for (var i = MaxRetries; i > 0; i--)
@@ -135,7 +141,12 @@ public partial class DiscordClient : IDisposable
             HttpResponseMessage? response = null;
             try
             {
-                var request = requestFactory(state);
+                var request = new HttpRequestMessage(method, uri);
+                if (content != null)
+                {
+                    request.Content = content;
+                }
+
                 try
                 {
                     response = await HttpClient.SendAsync(request, timeoutTokenSource.Token).ConfigureAwait(false);
@@ -144,9 +155,10 @@ public partial class DiscordClient : IDisposable
                 {
                     try
                     {
+                        request.Content = null; // To reuse it, exclude it before discarding the request.
                         request.Dispose();
                     }
-                    catch (IOException ex) when (response is { IsSuccessStatusCode: true })
+                    catch (Exception ex) when (response is { IsSuccessStatusCode: true })
                     {
                         Debug.WriteLine($"Failed to dispose the request after HTTP {(int)response.StatusCode}: {ex}");
                     }
@@ -157,8 +169,16 @@ public partial class DiscordClient : IDisposable
                     retryDelay = response.GetRetryDelay();
                     continue;
                 }
-                response.EnsureSuccessStatusCode();
-                return response;
+
+                try
+                {
+                    return response.EnsureSuccessStatusCode();
+                }
+                catch (HttpRequestException e)
+                {
+                    ThrowIfResponseHasDetails(e.Message, response.StatusCode, response.Content);
+                    throw;
+                }
             }
             catch (OperationCanceledException e) when (timeoutTokenSource.IsCancellationRequested)
             {
@@ -166,7 +186,10 @@ public partial class DiscordClient : IDisposable
                 {
                     throw new OperationCanceledException(e.Message, e, cancellationToken);
                 }
-                throw new TimeoutException($"The request was canceled due to the configured Timeout of {Timeout.TotalSeconds} seconds elapsing.", e);
+
+                throw new TimeoutException(
+                    $"The request was canceled due to the configured Timeout of {Timeout.TotalSeconds} seconds elapsing.",
+                    e);
             }
             finally
             {
@@ -179,6 +202,9 @@ public partial class DiscordClient : IDisposable
 
         throw new InvalidOperationException("MaxRetries must be greater than zero.");
     }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    partial void ThrowIfResponseHasDetails(string message, HttpStatusCode statusCode, HttpContent? content);
 
     /// <inheritdoc />
     public void Dispose()

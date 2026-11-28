@@ -1,0 +1,12 @@
+            if (reader.TokenType != JsonTokenType.StartObject)
+            {
+                throw new JsonException("Expected an error object.");
+            }
+            var errorsToken = reader.FindProperty("_errors"u8).TokenType;
+            return errorsToken switch
+            {
+                JsonTokenType.StartArray => new ErrorDetails(JsonSerializer.Deserialize<InnerErrors>(ref reader, options.GetTypeInfo<InnerErrors>())!),
+                JsonTokenType.None or JsonTokenType.StartObject => new ErrorDetails(JsonSerializer.Deserialize<Dictionary<string, ErrorDetails>>(
+                    ref reader, options.GetTypeInfo<Dictionary<string, ErrorDetails>>())!),
+                _ => throw new JsonException("Expected an error array or nested field errors.")
+            };

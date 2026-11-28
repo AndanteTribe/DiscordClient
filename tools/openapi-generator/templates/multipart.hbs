@@ -1,0 +1,214 @@
+{{#*inline "interfaceName"}}I{{> groupName firstSegment=(capitalizeFirst (substring op.path 1))}}Api{{/inline~}}
+{{#*inline "result"}}ValueTask{{#if op.returnType}}<{{{op.returnType}}}{{#if (or op.isResponseOptional op.returnProperty.isNullable)}}?{{/if}}>{{/if}}{{/inline~}}
+{{#*inline "parameters"}}
+{{~#each op.allParams~}}
+  {{~#if isBodyParam}}{{#if csv}}Client.FileParameter targetUsersFile{{else}}IReadOnlyList<Client.FileParameter> files{{/if}}, {{/if~}}
+  {{~#if (and isFormParam (eq (lookup form.properties (stringFormat "[%s].contentEncoding" baseName)) "binary"))~}}
+    Client.FileParameter
+  {{~else~}}
+    {{{dataType}}}
+  {{~/if~}}
+  {{#if (or isNullable (not required))}}?{{/if}} {{paramName}}{{#if (and defaults (not required))}} = default{{/if}}, {{/each~}}
+CancellationToken cancellationToken{{#if defaults}} = default{{/if}}
+{{~/inline~}}
+{{#*inline "method"}}
+public partial interface {{> interfaceName}}
+{
+    /// <summary>{{op.httpMethod}} {{{op.path}}}</summary>
+    {{~#if csv}}
+    /// <remarks>Upload a single-column CSV of user IDs instead of specifying target_user_ids in the guild invite.</remarks>
+    {{~else if op.bodyParam}}
+    /// <remarks>Files are uploaded as files[0], files[1], etc. Use those indices for new attachment IDs in the payload.
+    /// When editing an explicit attachments list, include the IDs of existing attachments to retain.</remarks>
+    {{~/if}}
+    {{~#if op.isDeprecated}}
+    [Obsolete]
+    {{~/if}}
+    {{> result}} {{op.operationId}}Async({{> parameters defaults=true}});
+}
+
+public partial class {{@root.clientClassName}}
+{
+    async {{> result}} {{> interfaceName}}.{{op.operationId}}Async({{> parameters defaults=false}})
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        {{~#if op.hasPathParams}}
+        string uri;
+        {
+            {{~#each op.pathParams}}
+            var path_{{baseName}} = {{#if isString}}Uri.EscapeDataString({{paramName}}){{else}}{{paramName}}{{/if}};
+            {{~/each}}
+            using var route = ValueStringBuilder.Create(stackalloc char[256], $"{{{@root.basePath}}}{{{replace op.path "{" "{path_"}}}");
+            {{~#if op.hasQueryParams}}
+            var separator = '?';
+            {{~#each op.queryParams}}
+            if ({{paramName}} is { } {{paramName}}Value)
+            {
+                route.Append(separator);
+                route.Append("{{baseName}}=");
+                {{~#if isString}}
+                route.Append(Uri.EscapeDataString({{paramName}}Value));
+                {{~else if isBoolean}}
+                route.Append({{paramName}}Value);
+                {{~else}}
+                #error Unsupported multipart query parameter {{baseName}} for {{op.operationId}}.
+                {{~/if}}
+                {{~#unless @last}}
+                separator = '&';
+                {{~/unless}}
+            }
+            {{~/each}}
+            {{~/if}}
+            uri = route.ToString();
+        }
+        {{~else}}
+        const string uri = "{{{@root.basePath}}}{{{op.path}}}";
+        {{~/if}}
+        {{~#if csv}}
+        if ({{op.bodyParam.paramName}}.Value is not CreateGuildInviteRequest { TargetUserIds: null })
+        {
+            throw new ArgumentException("A target users file requires a guild invite without target_user_ids.", nameof({{op.bodyParam.paramName}}));
+        }
+        {{~else if (eq op.operationIdOriginal "create_thread")}}
+        if ({{op.bodyParam.paramName}}.Value is not CreateForumThreadRequest)
+        {
+            throw new ArgumentException("Files require an initial forum or media thread message.", nameof({{op.bodyParam.paramName}}));
+        }
+        {{~else if (eq op.operationIdOriginal "create_interaction_response")}}
+        if ({{op.bodyParam.paramName}}.Value is not (CreateMessageInteractionCallbackRequest { Type: InteractionCallbackTypes.ChannelMessageWithSource }
+            or UpdateMessageInteractionCallbackRequest { Type: InteractionCallbackTypes.UpdateMessage }))
+        {
+            throw new ArgumentException("Files require a message creation or update callback.", nameof({{op.bodyParam.paramName}}));
+        }
+        {{~/if}}
+        using var requestContent = new MultipartFormDataContent(Guid.NewGuid().ToString("N"));
+        {{~#if op.bodyParam}}
+        var payload = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes({{op.bodyParam.paramName}}, {{@root.clientClassName}}JsonSerializerContext.Default.{{op.bodyParam.dataType}}));
+        payload.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+        requestContent.Add(payload, "payload_json");
+        {{~#if csv}}
+        AddMultipartFile(requestContent, "target_users_file", targetUsersFile);
+        {{~else}}
+        AddMessageFiles(requestContent, files);
+        {{~/if}}
+        {{~/if}}
+        {{~#each op.formParams}}
+        {{~#unless (eq (lookup form.properties (stringFormat "[%s].contentEncoding" baseName)) "binary")}}
+        {{~#if (or isNullable (not required))}}
+        if ({{paramName}} != null)
+        {
+            requestContent.Add(new StringContent({{paramName}}), "{{baseName}}");
+        }
+        {{~else}}
+        requestContent.Add(new StringContent({{paramName}}), "{{baseName}}");
+        {{~/if}}
+        {{~/unless}}
+        {{~/each}}
+        {{~#each op.formParams}}
+        {{~#if (eq (lookup form.properties (stringFormat "[%s].contentEncoding" baseName)) "binary")}}
+        {{~#if (or isNullable (not required))}}
+        if ({{paramName}} != null)
+        {
+            AddMultipartFile(requestContent, "{{baseName}}", {{paramName}});
+        }
+        {{~else}}
+        AddMultipartFile(requestContent, "{{baseName}}", {{paramName}});
+        {{~/if}}
+        {{~/if}}
+        {{~/each}}
+        using var response = await SendCoreAsync(HttpMethod.{{capitalizeFirst (lower op.httpMethod)}}, uri, requestContent, cancellationToken).ConfigureAwait(false);
+        {{~#if op.returnType}}
+        {{~#if op.isResponseOptional}}
+        {{~#each op.responses}}
+        {{~#if (and is2xx (not dataType))}}
+        if ((int)response.StatusCode == {{code}})
+        {
+            return null;
+        }
+        {{~/if}}
+        {{~/each}}
+        {{~/if}}
+        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+        return (await JsonSerializer.DeserializeAsync(stream, {{@root.clientClassName}}JsonSerializerContext.Default.{{op.returnType}}, cancellationToken).ConfigureAwait(false))!;
+        {{~/if}}
+    }
+}
+
+{{/inline~}}
+{{#*inline "selectMethod"~}}
+{{#if op.hasFormParams~}}
+{{> method op=op form=form~}}
+{{else if (or (eq op.operationIdOriginal "create_thread") (eq op.operationIdOriginal "create_interaction_response") (eq op.operationIdOriginal "execute_webhook"))~}}
+{{! The Discord reference documents message uploads here, but their multipart schemas omit files[n]. }}
+{{> method op=op~}}
+{{else~}}
+{{#each form.allOf~}}
+{{#each properties.entrySet~}}
+{{#if (eq value.contentEncoding "binary")~}}
+{{#if (eq key "files[0]")~}}
+{{> method op=op~}}
+{{else if (eq key "target_users_file")~}}
+{{> method op=op csv=true~}}
+{{/if~}}
+{{/if~}}
+{{/each~}}
+{{/each~}}
+{{/if~}}
+{{/inline~}}
+// <auto-generated />
+#nullable enable
+using System.Net.Http.Headers;
+using System.Text.Json;
+using {{packageName}}.{{modelPackage}};
+
+namespace {{packageName}};
+
+public partial class {{clientClassName}}
+{
+    private static void AddMessageFiles(MultipartFormDataContent form, IReadOnlyList<Client.FileParameter> files)
+    {
+        if (files is null)
+        {
+            throw new ArgumentNullException(nameof(files));
+        }
+        if (files.Count is < 1 or > 10)
+        {
+            throw new ArgumentOutOfRangeException(nameof(files), "Provide between one and ten files.");
+        }
+        for (var i = 0; i < files.Count; i++)
+        {
+            AddMultipartFile(form, $"files[{i.ToString(System.Globalization.CultureInfo.InvariantCulture)}]", files[i]);
+        }
+    }
+
+    private static void AddMultipartFile(MultipartFormDataContent form, string name, Client.FileParameter file)
+    {
+        if (file is null)
+        {
+            throw new ArgumentNullException(nameof(file));
+        }
+        var content = new ByteArrayContent(file.Content);
+        content.Headers.ContentType = MediaTypeHeaderValue.Parse(file.ContentType);
+        form.Add(content, name, file.FileName ?? name);
+    }
+}
+
+{{#each apiInfo.apis~}}
+{{#each operations.operation as |op|~}}
+{{#with (lookup @root.openAPI.paths (stringFormat "[%s]" path))~}}
+{{#with (lookup this (lower op.httpMethod))~}}
+{{#with requestBody.content.[multipart/form-data].schema as |schema|~}}
+{{#if schema.[$ref]~}}
+{{#with (lookup @root.openAPI.components.schemas (replace schema.[$ref] "#/components/schemas/" "")) as |form|~}}
+{{> selectMethod op=op form=form~}}
+{{/with~}}
+{{else~}}
+{{> selectMethod op=op form=schema~}}
+{{/if~}}
+{{else if op.hasFormParams~}}
+#error Unsupported form media type for {{op.operationId}}.
+{{/with~}}
+{{/with~}}
+{{/with~}}
+{{/each~}}
+{{/each~}}

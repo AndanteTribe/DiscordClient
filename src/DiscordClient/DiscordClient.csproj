@@ -5,11 +5,17 @@
         <LangVersion>preview</LangVersion>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
-        <RootNamespace>AndanteTribe.DiscordClient</RootNamespace>
+        <RootNamespace>AndanteTribe.Api.Discord</RootNamespace>
         <OutputType>Library</OutputType>
         <Version>0.1.0</Version>
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    </PropertyGroup>
 
+    <PropertyGroup Condition="'$(TargetFramework)' != 'netstandard2.1'">
+        <IsAotCompatible>true</IsAotCompatible>
+    </PropertyGroup>
+
+    <PropertyGroup>
         <!-- NuGet Packaging -->
         <PackageId>AndanteTribe.DiscordClient</PackageId>
         <PackageVersion>$(Version)</PackageVersion>

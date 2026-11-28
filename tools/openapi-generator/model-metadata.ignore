@@ -1,0 +1,3 @@
+# Supply CodegenModel metadata to Handlebars without generating individual models in this pass.
+**/Model/*.cs
+!**/Model/UnionConverters.g.cs

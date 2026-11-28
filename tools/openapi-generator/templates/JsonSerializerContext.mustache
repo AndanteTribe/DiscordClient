@@ -11,11 +11,29 @@ using {{packageName}}.{{modelPackage}};
 
 namespace {{packageName}};
 
-// Include root collection types used by operations, as well as individual models.
-[JsonSourceGenerationOptions(GenerationMode = JsonSourceGenerationMode.Metadata)]
+/// <summary>Discord REST JSON contracts, including operation collection roots.</summary>
+[JsonSourceGenerationOptions(GenerationMode = JsonSourceGenerationMode.Default)]
+{{#lambda.uniqueLines}}
+[JsonSerializable(typeof(JsonElement))]
+[JsonSerializable(typeof(EditLobbyRequest))]
+[JsonSerializable(typeof(EditLobbyRequest.FlagsEnum), TypeInfoPropertyName = "EditLobbyRequestFlagsEnum")]
+[JsonSerializable(typeof(EditLobbyRequest.FlagsEnum?), TypeInfoPropertyName = "NullableEditLobbyRequestFlagsEnum")]
+[JsonSerializable(typeof(Optional<EditLobbyRequest.FlagsEnum?>), TypeInfoPropertyName = "OptionalNullableEditLobbyRequestFlagsEnum")]
 {{#models}}
 {{#model}}
 [JsonSerializable(typeof({{classname}}))]
+{{#allVars}}
+{{#isEnum}}
+{{^isEnumRef}}
+{{^complexType}}
+{{^isContainer}}
+[JsonSerializable(typeof({{classname}}.{{datatypeWithEnum}}), TypeInfoPropertyName = "{{classname}}{{datatypeWithEnum}}")]
+[JsonSerializable(typeof({{classname}}.{{datatypeWithEnum}}?), TypeInfoPropertyName = "Nullable{{classname}}{{datatypeWithEnum}}")]
+{{/isContainer}}
+{{/complexType}}
+{{/isEnumRef}}
+{{/isEnum}}
+{{/allVars}}
 {{#oneOf}}
 {{#-first}}
 [JsonSerializable(typeof({{classname}}?))]
@@ -55,4 +73,5 @@ namespace {{packageName}};
 {{/operations}}
 {{/apis}}
 {{/apiInfo}}
-internal partial class {{clientClassName}}JsonSerializerContext : JsonSerializerContext;
+{{/lambda.uniqueLines}}
+public partial class {{clientClassName}}JsonSerializerContext : JsonSerializerContext;

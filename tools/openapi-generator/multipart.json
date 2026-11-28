@@ -1,0 +1,24 @@
+{
+  "files": {
+    "unionConverters.hbs": {
+      "templateType": "SupportingFiles",
+      "folder": "src/DiscordClient/Gen/Model",
+      "destinationFilename": "UnionConverters.g.cs"
+    },
+    "statusResults.hbs": {
+      "templateType": "SupportingFiles",
+      "folder": "src/DiscordClient/Gen/Model",
+      "destinationFilename": "SearchResults.g.cs"
+    },
+    "updateModels.hbs": {
+      "templateType": "SupportingFiles",
+      "folder": "artifacts/openapi",
+      "destinationFilename": "update-models.txt"
+    },
+    "multipart.hbs": {
+      "templateType": "SupportingFiles",
+      "folder": "src/DiscordClient/Gen/Api",
+      "destinationFilename": "DiscordClient.Multipart.g.cs"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{{! Emit Generator schema keys reachable from PUT/PATCH JSON bodies. Keep a per-branch
+    path of references so recursive schemas terminate; the caller deduplicates the list. }}
+{{#*inline "visit"}}
+{{#if this.[$ref]}}
+{{#with (replace this.[$ref] "#/components/schemas/" "") as |name|}}
+{{#if (eq visited (replace visited (stringFormat "|%s|" name) ""))}}
+{{#with (lookup @root.openAPI.components.schemas name)}}
+{{#if properties}}
+{{name}}
+{{/if}}
+{{> visit visited=(stringFormat "%s%s|" visited name)}}
+{{/with}}
+{{/if}}
+{{/with}}
+{{else}}
+{{#each properties}}{{> visit}}{{/each}}
+{{#each oneOf}}{{> visit}}{{/each}}
+{{#each anyOf}}{{> visit}}{{/each}}
+{{#each allOf}}{{> visit}}{{/each}}
+{{#with items}}{{> visit}}{{/with}}
+{{#with additionalProperties}}{{#unless (eq this true)}}{{> visit}}{{/unless}}{{/with}}
+{{/if}}
+{{/inline}}
+{{#each openAPI.paths}}
+{{#with put.requestBody.content.[application/json].schema}}{{> visit visited="|"}}{{/with}}
+{{#with patch.requestBody.content.[application/json].schema}}
+{{! edit_lobby has its own inline model in the lobbies pass (SKIP_SCHEMA_REUSE). }}
+{{#if (eq ../patch.operationId "edit_lobby")}}
+edit_lobby_request
+{{#with (lookup @root.openAPI.components.schemas (replace this.[$ref] "#/components/schemas/" ""))}}
+{{> visit visited="|"}}
+{{/with}}
+{{else}}
+{{> visit visited="|"}}
+{{/if}}
+{{/with}}
+{{/each}}

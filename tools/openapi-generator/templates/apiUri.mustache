@@ -1,0 +1,55 @@
+        string uri;
+        {
+            {{! The spec path interpolates the wire names. Escape before the handler can rent a buffer. }}
+            {{#pathParams}}
+            var {{baseName}} = {{#isString}}Uri.EscapeDataString({{/isString}}{{paramName}}Raw{{#isString}}){{/isString}};
+            {{/pathParams}}
+            using var route = ValueStringBuilder.Create(stackalloc char[256], $"{{{basePath}}}{{{path}}}");
+            {{#hasQueryParams}}
+            var separator = '?';
+            {{/hasQueryParams}}
+            {{#queryParams}}
+            if ({{paramName}} is { } {{paramName}}Value)
+            {
+                {{! The two query models in the spec are both string | List<string> unions. }}
+                {{#isModel}}
+                switch ({{paramName}}Value)
+                {
+                    case string text:
+                        route.Append(separator);
+                        route.Append("{{baseName}}=");
+                        route.Append(Uri.EscapeDataString(text));
+                        separator = '&';
+                        break;
+                    case List<string> items:
+                        foreach (var item in items)
+                        {
+                            route.Append(separator);
+                            route.Append("{{baseName}}=");
+                            route.Append(Uri.EscapeDataString(item ?? string.Empty));
+                            separator = '&';
+                        }
+                        break;
+                }
+                {{/isModel}}
+                {{^isModel}}
+                {{#isArray}}
+                foreach (var item in {{paramName}}Value)
+                {
+                    route.Append(separator);
+                    route.Append("{{baseName}}=");
+                    route.Append({{#items}}{{^isEnumRef}}{{#isString}}Uri.EscapeDataString(item ?? string.Empty){{/isString}}{{^isString}}item{{/isString}}{{/isEnumRef}}{{#isEnumRef}}item{{/isEnumRef}}{{/items}});
+                    separator = '&';
+                }
+                {{/isArray}}
+                {{^isArray}}
+                route.Append(separator);
+                route.Append("{{baseName}}=");
+                route.Append({{#isEnumRef}}{{paramName}}Value{{/isEnumRef}}{{^isEnumRef}}{{#isString}}Uri.EscapeDataString({{/isString}}{{#isDateTime}}Uri.EscapeDataString({{/isDateTime}}{{paramName}}Value{{#isString}}){{/isString}}{{#isDateTime}}.ToString("O", System.Globalization.CultureInfo.InvariantCulture)){{/isDateTime}}{{/isEnumRef}});
+                separator = '&';
+                {{/isArray}}
+                {{/isModel}}
+            }
+            {{/queryParams}}
+            uri = route.ToString();
+        }
