@@ -58,7 +58,6 @@ public partial record EditLobbyRequest
         /// </summary>
         NUMBER_1 = 1
         }
-
     /// <summary>
     /// Flags
     /// </summary>

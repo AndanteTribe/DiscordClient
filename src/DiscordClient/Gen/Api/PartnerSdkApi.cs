@@ -86,8 +86,7 @@ public partial class DiscordClient : IPartnerSdkApi
             var message_id = Uri.EscapeDataString(messageIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/partner-sdk/dms/{user_id_1}/{user_id_2}/messages/{message_id}/moderation-metadata");
             uri = route.ToString();
-        }
-        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<Dictionary<string, string>>();
+        }        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<Dictionary<string, string>>();
         using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(requestBody, requestTypeInfo));
         requestContent.Headers.Add("Content-Type", "application/json");
         using var response = await SendCoreAsync(HttpMethod.Put, uri, requestContent, cancellationToken).ConfigureAwait(false);
