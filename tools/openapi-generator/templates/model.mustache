@@ -33,6 +33,9 @@ namespace {{packageName}}.{{modelPackage}};
 /// <summary>
 /// {{description}}{{^description}}{{classname}}{{/description}}
 /// </summary>
+{{#discordErrorModels}}
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+{{/discordErrorModels}}
 public partial record {{classname}}
 {
     {{#allVars}}
@@ -66,10 +69,21 @@ public partial record {{classname}}
     [JsonRequired]
     {{/required}}
     {{^required}}
+    {{#isNullable}}
+    {{#discordUpdateModel}}
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalJsonConverter<{{{datatypeWithEnum}}}{{>NullConditionalProperty}}>))]
+    {{/discordUpdateModel}}
+    {{^discordUpdateModel}}
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    {{/discordUpdateModel}}
+    {{/isNullable}}
+    {{^isNullable}}
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    {{/isNullable}}
     {{/required}}
     [JsonPropertyName("{{baseName}}")]
-    public {{{datatypeWithEnum}}}{{>NullConditionalProperty}} {{name}} { get; init; } = default!;
+    public {{#discordUpdateModel}}{{^required}}{{#isNullable}}Optional<{{/isNullable}}{{/required}}{{/discordUpdateModel}}{{{datatypeWithEnum}}}{{>NullConditionalProperty}}{{#discordUpdateModel}}{{^required}}{{#isNullable}}>{{/isNullable}}{{/required}}{{/discordUpdateModel}} {{name}} { get; init; } = default!;
 
     {{/allVars}}
     {{#additionalPropertiesType}}

@@ -1,0 +1,199 @@
+{{#*inline "deserialize"~}}
+new {{m.classname}}(JsonSerializer.Deserialize<{{{candidate}}}>(ref reader, options.GetTypeInfo<{{{candidate}}}>())!)
+{{~/inline~}}
+{{#*inline "tokens"}}
+            return reader.TokenType switch
+            {
+                {{~#each cases as |candidate|}}
+                JsonTokenType.{{#if (eq candidate "string")}}String{{else if (eq candidate "long")}}Number{{else}}StartArray{{/if}} => {{> deserialize candidate=candidate}},
+                {{~/each}}
+                _ => throw new JsonException($"Unexpected {reader.TokenType} for {{m.classname}}.")
+            };
+{{/inline~}}
+{{#*inline "readField"}}
+            if (reader.TokenType != JsonTokenType.StartObject)
+            {
+                throw new JsonException("No {{m.classname}} case matches the JSON value.");
+            }
+            var field = reader.FindProperty("{{fieldName}}"u8);
+{{/inline~}}
+{{#*inline "shapeFields"}}
+{{#if declaring}}
+            var matches{{candidate}} = true;
+            {{~#each schema.required}}
+            var has{{candidate}}{{replace (capitalize (replace this "_" " ")) " " ""}} = false;
+            {{~/each}}
+{{else if checking}}
+                var in{{candidate}} = {{#each schema.properties.entrySet}}{{#unless @first}} || {{/unless}}fields.ValueTextEquals({{{json key}}}u8){{else}}false{{/each}};
+                {{~#each schema.required}}
+                has{{candidate}}{{replace (capitalize (replace this "_" " ")) " " ""}} |= fields.ValueTextEquals({{{json this}}}u8);
+                {{~/each}}
+{{else if schema.required}}
+            matches{{candidate}} &= {{#each schema.required}}has{{candidate}}{{replace (capitalize (replace this "_" " ")) " " ""}}{{#unless @last}} && {{/unless}}{{/each}};
+{{/if}}
+{{/inline~}}
+{{#*inline "caseShape"~}}
+{{#with (lookup @root.openAPI.components.schemas candidate) as |record|~}}
+{{#if fieldName~}}
+{{#with (lookup record.properties fieldName) as |child|~}}
+{{#if child.[$ref]~}}
+{{> shapeFields schema=(lookup @root.openAPI.components.schemas (replace child.[$ref] "#/components/schemas/" ""))}}
+{{else~}}
+{{> shapeFields schema=(lookup @root.openAPI.components.schemas (replace child.allOf.0.[$ref] "#/components/schemas/" ""))}}
+{{/if~}}
+{{/with~}}
+{{else~}}
+{{> shapeFields schema=record}}
+{{/if~}}
+{{/with~}}
+{{/inline~}}
+{{#*inline "shapes"}}
+            {{~#if fieldName}}
+{{> readField}}
+            var fields = field;
+            {{~else}}
+            var fields = reader;
+            {{~/if}}
+            if (fields.TokenType != JsonTokenType.StartObject)
+            {
+                throw new JsonException("No {{m.classname}} case matches the JSON value.");
+            }
+            {{~#if (eq m.classname "CreateChannelInviteRequest")}}
+            reader.TryGetNullableProperty<int>("max_age"u8, options, out var maxAge);
+            {{~/if}}
+{{#each cases as |candidate|}}
+{{> caseShape candidate=candidate declaring=true}}
+{{/each}}
+            while (fields.Read() && fields.TokenType == JsonTokenType.PropertyName)
+            {
+{{#each cases as |candidate|}}
+{{> caseShape candidate=candidate checking=true}}
+{{/each}}
+                if ({{#each cases}}in{{this}}{{#unless @last}} || {{/unless}}{{/each}})
+                {
+                    {{~#each cases}}
+                    matches{{this}} &= in{{this}};
+                    {{~/each}}
+                }
+                if (!fields.TrySkip())
+                {
+                    throw new JsonException();
+                }
+            }
+{{#each cases as |candidate|}}
+{{> caseShape candidate=candidate}}
+{{#if (eq m.classname "CreateChannelInviteRequest")}}{{#with (lookup @root.openAPI.components.schemas candidate)}}
+            matches{{candidate}} &= maxAge is null or (>= {{properties.max_age.minimum}} and <= {{properties.max_age.maximum}});
+{{/with}}{{/if}}
+{{/each}}
+            return ({{#each cases}}matches{{this}}{{#unless @last}}, {{/unless}}{{/each}}) switch
+            {
+                {{~#each cases as |candidate|}}
+                ({{#each cases as |slot|}}{{#if (eq slot candidate)}}true{{else}}false{{/if}}{{#unless @last}}, {{/unless}}{{/each}}) => {{> deserialize candidate=candidate}},
+                {{~/each}}
+                ({{#each cases}}false{{#unless @last}}, {{/unless}}{{/each}}) => throw new JsonException("No {{m.classname}} case matches the JSON value."),
+                _ => throw new JsonException("Multiple {{m.classname}} cases match the JSON value.")
+            };
+{{/inline~}}
+{{#*inline "tagged"}}
+            {{~#if fieldName}}
+            {{~#if nullable}}
+            if (!reader.TryGetNullableProperty<int>("{{tag}}"u8, options, out var propertyValue) || !propertyValue.HasValue)
+            {{~else}}
+            if (!reader.TryGetProperty<{{tagType}}>("{{tag}}"u8, options, out var propertyValue))
+            {{~/if}}
+            {
+    {{> shapes}}
+            }
+            {{~else}}
+            var propertyValue = reader.GetProperty<{{tagType}}>("{{tag}}"u8, options, nameof({{m.classname}}));
+            {{~/if}}
+            return propertyValue switch
+            {
+                {{~#each cases as |candidate|}}
+                {{~#with (lookup @root.openAPI.components.schemas candidate) as |record|}}
+                {{~#with (lookup record.properties tag) as |property|}}
+                {{~#each property.enum as |tagValue|}}
+                {{{json tagValue}}} => {{> deserialize candidate=candidate}},
+                {{~/each}}
+                {{~/with}}
+                {{~/with}}
+                {{~/each}}
+                _ => throw new JsonException($"Unknown value for {{m.classname}} property '{{tag}}': {propertyValue}.")
+            };
+{{/inline~}}
+{{#*inline "converter"}}
+[JsonConverter(typeof({{m.classname}}.ValueConverter))]
+public partial union {{m.classname}}
+{
+    internal sealed class ValueConverter : JsonConverter<{{m.classname}}>
+    {
+        public override {{m.classname}} Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+        {
+            if (reader.TokenType == JsonTokenType.Null)
+            {
+                {{#if m.isNullable}}return default;{{else}}throw new JsonException("Expected non-null {{m.classname}}.");{{/if}}
+            }
+{{~#if primitive}}
+{{> tokens}}
+{{~else if (eq m.classname "ErrorDetails")}}
+{{> errorDetailsRead}}
+{{~else if (eq m.classname "ApplicationCommandAutocompleteCallbackRequestData")}}
+{{> readField fieldName="choices"}}
+{{> autocompleteChoices}}
+{{~else if (or (eq m.classname "CreateChannelInviteRequest") (eq m.classname "UpdateChannelRequest") (eq m.classname "CreateThreadRequest") (eq m.classname "ExecuteWebhookRequest"))}}
+{{> shapes}}
+{{~else if (eq m.classname "UpdateGuildScheduledEventRequest")}}
+{{> tagged tag="entity_type" tagType="int" nullable=true fieldName="entity_metadata"}}
+{{~else if (eq m.classname "UpdateAutoModerationRuleRequest")}}
+{{> tagged tag="trigger_type" tagType="int" fieldName="trigger_metadata"}}
+{{~else~}}
+{{#each cases as |firstCase|}}{{#if @first}}{{#with (lookup @root.openAPI.components.schemas firstCase) as |record|~}}
+{{#if record.properties.trigger_type.enum~}}
+{{> tagged tag="trigger_type" tagType="int"}}
+{{else if record.properties.entity_type.enum~}}
+{{> tagged tag="entity_type" tagType="int"}}
+{{else if record.properties.kind.enum~}}
+{{> tagged tag="kind" tagType="string"}}
+{{else if record.properties.field_type.enum~}}
+{{> tagged tag="field_type" tagType="string"}}
+{{else if record.properties.type.format~}}
+{{> tagged tag="type" tagType="int"}}
+{{else if record.properties.type.enum~}}
+{{> tagged tag="type" tagType="string"}}
+{{else~}}
+{{> shapes}}
+{{/if~}}
+{{/with}}{{/if}}{{/each~}}
+{{/if}}
+        }
+
+        public override void Write(Utf8JsonWriter writer, {{m.classname}} value, JsonSerializerOptions options)
+            => writer.WriteUnion(value, options);
+    }
+}
+
+{{/inline~}}
+// <auto-generated />
+#nullable enable
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
+namespace {{packageName}}.{{modelPackage}};
+
+{{#*inline "emit"~}}
+{{#each cases as |firstCase|}}{{#if @first~}}
+{{#if (or (eq firstCase "List<string>") (eq firstCase "long"))~}}
+{{#unless m.isNullable}}{{> converter primitive=true}}{{/unless~}}
+{{else~}}
+{{> converter~}}
+{{/if~}}
+{{/if}}{{/each~}}
+{{/inline~}}
+{{#each models as |entry|~}}
+{{#if entry.model.oneOf~}}
+{{> emit cases=entry.model.oneOf m=entry.model~}}
+{{else if entry.model.anyOf~}}
+{{> emit cases=entry.model.anyOf m=entry.model~}}
+{{/if~}}
+{{/each}}

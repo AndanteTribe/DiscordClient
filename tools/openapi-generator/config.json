@@ -1,9 +1,8 @@
 {
   "generatorName": "csharp",
   "library": "generichost",
-  "templateDir": "tools/openapi-generator/templates",
   "additionalProperties": {
-    "packageName": "AndanteTribe.DiscordClient",
+    "packageName": "AndanteTribe.Api.Discord",
     "clientClassName": "DiscordClient",
     "modelPackage": "Model",
     "targetFramework": "net10.0",
@@ -18,19 +17,40 @@
   "typeMappings": {
     "URI": "Uri"
   },
-  "globalProperties": {
-    "apis": "",
-    "models": "",
-    "apiDocs": "false",
-    "modelDocs": "false",
-    "apiTests": "false",
-    "modelTests": "false",
-    "supportingFiles": "DiscordClientJsonSerializerContext.cs"
-  },
   "files": {
+    "api.mustache": {
+      "templateType": "API",
+      "folder": ".",
+      "destinationFilename": ".cs"
+    },
+    "model.mustache": {
+      "templateType": "Model",
+      "folder": "src/DiscordClient/Gen/Model",
+      "destinationFilename": ".cs"
+    },
+    "schemaEnums.mustache": {
+      "templateType": "SupportingFiles",
+      "folder": "src/DiscordClient/Gen/Model",
+      "destinationFilename": "SchemaEnums.g.cs"
+    },
+    "FileParameter.mustache": {
+      "templateType": "SupportingFiles",
+      "folder": "src/DiscordClient/Gen/Client",
+      "destinationFilename": "FileParameter.cs"
+    },
+    "discordApiException.mustache": {
+      "templateType": "SupportingFiles",
+      "folder": "src/DiscordClient/Gen",
+      "destinationFilename": "DiscordApiException.g.cs"
+    },
+    "updateContext.mustache": {
+      "templateType": "SupportingFiles",
+      "folder": "src/DiscordClient/Gen",
+      "destinationFilename": "UpdateJsonSerializerContext.g.cs"
+    },
     "JsonSerializerContext.mustache": {
       "templateType": "SupportingFiles",
-      "folder": "src/AndanteTribe.DiscordClient",
+      "folder": "src/DiscordClient/Gen",
       "destinationFilename": "DiscordClientJsonSerializerContext.cs"
     }
   }

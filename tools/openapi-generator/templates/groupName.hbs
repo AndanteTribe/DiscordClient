@@ -1,0 +1,11 @@
+{{! The first URL segment names the same interface as the grouped C# passes. ~}}
+{{~#*inline "segment"~}}
+{{~#unless (startsWith this "/")~}}
+  {{~#if (or (startsWith this "-") (startsWith this "_"))~}}
+    {{~#with (capitalizeFirst (substring this 1))~}}{{> segment}}{{~/with~}}
+  {{~else~}}
+    {{substring this 0 1}}{{#with (substring this 1)}}{{> segment}}{{/with}}
+  {{~/if~}}
+{{~/unless~}}
+{{~/inline~}}
+{{#with firstSegment}}{{> segment}}{{/with~}}

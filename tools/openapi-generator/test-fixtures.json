@@ -1,0 +1,1819 @@
+{
+  "additionalProperties": {
+    "restContracts": {
+      "action_guild_join_request": {
+        "method": "PATCH",
+        "path": "/guilds/guild_id%20test/requests/request_id%20test",
+        "status": 200,
+        "requestType": "ActionGuildJoinRequestRequest",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"created_at\":\"2026-01-01T00:00:00\\u002B00:00\",\"reviewed_at\":\"2026-01-01T00:00:00\\u002B00:00\",\"application_status\":\"STARTED\",\"rejection_reason\":\"42\",\"guild_id\":\"42\",\"user_id\":\"42\"}"
+      },
+      "add_group_dm_user": {
+        "method": "PUT",
+        "path": "/channels/channel_id%20test/recipients/user_id%20test",
+        "status": 201,
+        "requestType": "AddGroupDmUserRequest",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"type\":1,\"flags\":1,\"recipients\":[]}"
+      },
+      "add_guild_member": {
+        "method": "PUT",
+        "path": "/guilds/guild_id%20test/members/user_id%20test",
+        "status": 201,
+        "requestType": "BotAddGuildMemberRequest",
+        "requestJson": "{\"access_token\":\"42\"}",
+        "responseType": "application/json",
+        "responseBody": "{\"avatar\":\"42\",\"banner\":\"42\",\"communication_disabled_until\":\"2026-01-01T00:00:00\\u002B00:00\",\"flags\":1,\"joined_at\":\"2026-01-01T00:00:00\\u002B00:00\",\"nick\":\"42\",\"pending\":true,\"premium_since\":\"2026-01-01T00:00:00\\u002B00:00\",\"roles\":[],\"user\":{\"id\":\"42\",\"username\":\"42\",\"avatar\":\"42\",\"discriminator\":\"42\",\"public_flags\":1,\"flags\":1,\"global_name\":\"42\",\"primary_guild\":{\"identity_guild_id\":\"42\",\"identity_enabled\":true,\"tag\":\"42\",\"badge\":\"42\"}},\"mute\":true,\"deaf\":true}"
+      },
+      "add_guild_member_role": {
+        "method": "PUT",
+        "path": "/guilds/guild_id%20test/members/user_id%20test/roles/role_id%20test",
+        "status": 204
+      },
+      "add_invite_target_user": {
+        "method": "PUT",
+        "path": "/invites/code%20test/target-users/user_id%20test",
+        "status": 204
+      },
+      "add_lobby_member": {
+        "method": "PUT",
+        "path": "/lobbies/lobby_id%20test/members/user_id%20test",
+        "status": 200,
+        "requestType": "AddLobbyMemberRequest",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"metadata\":{},\"flags\":1}"
+      },
+      "add_my_message_reaction": {
+        "method": "PUT",
+        "path": "/channels/channel_id%20test/messages/message_id%20test/reactions/emoji_name%20test/@me",
+        "status": 204
+      },
+      "add_thread_member": {
+        "method": "PUT",
+        "path": "/channels/channel_id%20test/thread-members/user_id%20test",
+        "status": 204
+      },
+      "applications_get_activity_instance": {
+        "method": "GET",
+        "path": "/applications/application_id%20test/activity-instances/instance_id%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"application_id\":\"42\",\"instance_id\":\"42\",\"launch_id\":\"42\",\"location\":{\"id\":\"42\",\"kind\":\"gc\",\"channel_id\":\"42\",\"guild_id\":\"42\"},\"users\":[]}"
+      },
+      "ban_user_from_guild": {
+        "method": "PUT",
+        "path": "/guilds/guild_id%20test/bans/user_id%20test",
+        "status": 204,
+        "requestType": "BanUserFromGuildRequest",
+        "requestJson": "{}"
+      },
+      "bot_partner_sdk_token": {
+        "method": "POST",
+        "path": "/partner-sdk/token/bot",
+        "status": 200,
+        "requestType": "BotPartnerSdkTokenRequest",
+        "requestJson": "{\"external_user_id\":\"42\"}",
+        "responseType": "application/json",
+        "responseBody": "{\"token_type\":\"42\",\"access_token\":\"42\",\"expires_in\":1,\"scope\":\"42\",\"id_token\":\"42\"}"
+      },
+      "bot_partner_sdk_unmerge_provisional_account": {
+        "method": "POST",
+        "path": "/partner-sdk/provisional-accounts/unmerge/bot",
+        "status": 204,
+        "requestType": "BotPartnerSdkUnmergeProvisionalAccountRequest",
+        "requestJson": "{\"external_user_id\":\"42\"}"
+      },
+      "bulk_add_invite_target_users": {
+        "method": "POST",
+        "path": "/invites/code%20test/target-users/bulk-add",
+        "status": 204,
+        "requestType": "BulkAddInviteTargetUsersRequest",
+        "requestJson": "{\"user_ids\":[]}"
+      },
+      "bulk_ban_users_from_guild": {
+        "method": "POST",
+        "path": "/guilds/guild_id%20test/bulk-ban",
+        "status": 200,
+        "requestType": "BulkBanUsersRequest",
+        "requestJson": "{\"user_ids\":[]}",
+        "responseType": "application/json",
+        "responseBody": "{\"banned_users\":[],\"failed_users\":[]}"
+      },
+      "bulk_delete_messages": {
+        "method": "POST",
+        "path": "/channels/channel_id%20test/messages/bulk-delete",
+        "status": 204,
+        "requestType": "BulkDeleteMessagesRequest",
+        "requestJson": "{\"messages\":[]}"
+      },
+      "bulk_remove_invite_target_users": {
+        "method": "POST",
+        "path": "/invites/code%20test/target-users/bulk-delete",
+        "status": 204,
+        "requestType": "BulkRemoveInviteTargetUsersRequest",
+        "requestJson": "{\"user_ids\":[]}"
+      },
+      "bulk_set_application_commands": {
+        "method": "PUT",
+        "path": "/applications/application_id%20test/commands",
+        "status": 200,
+        "requestType": "List<ApplicationCommandUpdateRequest>",
+        "requestJson": "[]",
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "bulk_set_guild_application_commands": {
+        "method": "PUT",
+        "path": "/applications/application_id%20test/guilds/guild_id%20test/commands",
+        "status": 200,
+        "requestType": "List<ApplicationCommandUpdateRequest>",
+        "requestJson": "[]",
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "bulk_update_guild_channels": {
+        "method": "PATCH",
+        "path": "/guilds/guild_id%20test/channels",
+        "status": 204,
+        "requestType": "List<BulkUpdateGuildChannelsRequestInner>",
+        "requestJson": "[]"
+      },
+      "bulk_update_guild_roles": {
+        "method": "PATCH",
+        "path": "/guilds/guild_id%20test/roles",
+        "status": 200,
+        "requestType": "List<UpdateRolePositionsRequest>",
+        "requestJson": "[]",
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "bulk_update_lobby_members": {
+        "method": "POST",
+        "path": "/lobbies/lobby_id%20test/members/bulk",
+        "status": 200,
+        "requestType": "List<BulkLobbyMemberRequest>",
+        "requestJson": "[]",
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "consume_entitlement": {
+        "method": "POST",
+        "path": "/applications/application_id%20test/entitlements/entitlement_id%20test/consume",
+        "status": 204
+      },
+      "count_guild_scheduled_event_users": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/scheduled-events/guild_scheduled_event_id%20test/users/counts",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"guild_scheduled_event_count\":1,\"guild_scheduled_event_exception_counts\":{}}"
+      },
+      "create_application_command": {
+        "method": "POST",
+        "path": "/applications/application_id%20test/commands",
+        "status": 200,
+        "requestType": "ApplicationCommandCreateRequest",
+        "requestJson": "{\"name\":\"42\"}",
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"application_id\":\"42\",\"version\":\"42\",\"default_member_permissions\":\"42\",\"type\":1,\"name\":\"42\",\"description\":\"42\"}"
+      },
+      "create_application_emoji": {
+        "method": "POST",
+        "path": "/applications/application_id%20test/emojis",
+        "status": 201,
+        "requestType": "CreateApplicationEmojiRequest",
+        "requestJson": "{\"name\":\"42\",\"image\":\"42\"}",
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"name\":\"42\",\"roles\":[],\"require_colons\":true,\"managed\":true,\"animated\":true,\"available\":true}"
+      },
+      "create_auto_moderation_rule": {
+        "method": "POST",
+        "path": "/guilds/guild_id%20test/auto-moderation/rules",
+        "status": 200,
+        "requestType": "KeywordUpsertRequest",
+        "requestJson": "{\"name\":\"42\",\"event_type\":1,\"trigger_type\":1}",
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"guild_id\":\"42\",\"creator_id\":\"42\",\"name\":\"42\",\"event_type\":1,\"actions\":[],\"trigger_type\":4,\"enabled\":true,\"exempt_roles\":[],\"exempt_channels\":[],\"trigger_metadata\":{\"allow_list\":[],\"presets\":[]}}"
+      },
+      "create_channel_invite": {
+        "method": "POST",
+        "path": "/channels/channel_id%20test/invites",
+        "status": 200,
+        "requestType": "CreateGroupDMInviteRequest",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"type\":2,\"code\":\"42\",\"expires_at\":\"2026-01-01T00:00:00\\u002B00:00\",\"channel\":{\"id\":\"42\",\"type\":1,\"name\":\"42\"}}"
+      },
+      "create_dm": {
+        "method": "POST",
+        "path": "/users/@me/channels",
+        "status": 200,
+        "requestType": "CreatePrivateChannelRequest",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"type\":1,\"flags\":1,\"recipients\":[]}"
+      },
+      "create_entitlement": {
+        "method": "POST",
+        "path": "/applications/application_id%20test/entitlements",
+        "status": 200,
+        "requestType": "CreateEntitlementRequestData",
+        "requestJson": "{\"sku_id\":\"42\",\"owner_id\":\"42\",\"owner_type\":1}",
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"sku_id\":\"42\",\"application_id\":\"42\",\"user_id\":\"42\",\"deleted\":true,\"starts_at\":\"2026-01-01T00:00:00\\u002B00:00\",\"ends_at\":\"2026-01-01T00:00:00\\u002B00:00\",\"type\":8}"
+      },
+      "create_guild_application_command": {
+        "method": "POST",
+        "path": "/applications/application_id%20test/guilds/guild_id%20test/commands",
+        "status": 200,
+        "requestType": "ApplicationCommandCreateRequest",
+        "requestJson": "{\"name\":\"42\"}",
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"application_id\":\"42\",\"version\":\"42\",\"default_member_permissions\":\"42\",\"type\":1,\"name\":\"42\",\"description\":\"42\"}"
+      },
+      "create_guild_channel": {
+        "method": "POST",
+        "path": "/guilds/guild_id%20test/channels",
+        "status": 201,
+        "requestType": "CreateGuildChannelRequest",
+        "requestJson": "{\"name\":\"42\"}",
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"type\":0,\"flags\":1,\"guild_id\":\"42\",\"name\":\"42\",\"position\":1}"
+      },
+      "create_guild_emoji": {
+        "method": "POST",
+        "path": "/guilds/guild_id%20test/emojis",
+        "status": 201,
+        "requestType": "CreateGuildEmojiRequest",
+        "requestJson": "{\"name\":\"42\",\"image\":\"42\"}",
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"name\":\"42\",\"roles\":[],\"require_colons\":true,\"managed\":true,\"animated\":true,\"available\":true}"
+      },
+      "create_guild_role": {
+        "method": "POST",
+        "path": "/guilds/guild_id%20test/roles",
+        "status": 200,
+        "requestType": "CreateRoleRequest",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"name\":\"42\",\"permissions\":\"42\",\"position\":1,\"color\":1,\"colors\":{\"primary_color\":1,\"secondary_color\":1,\"tertiary_color\":1},\"hoist\":true,\"managed\":true,\"mentionable\":true,\"icon\":\"42\",\"unicode_emoji\":\"42\",\"flags\":1}"
+      },
+      "create_guild_scheduled_event": {
+        "method": "POST",
+        "path": "/guilds/guild_id%20test/scheduled-events",
+        "status": 200,
+        "requestType": "StageScheduledEventCreateRequest",
+        "requestJson": "{\"name\":\"42\",\"scheduled_start_time\":\"2026-01-01T00:00:00\\u002B00:00\",\"privacy_level\":2,\"entity_type\":1}",
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"guild_id\":\"42\",\"name\":\"42\",\"description\":\"42\",\"channel_id\":\"42\",\"creator_id\":\"42\",\"image\":\"42\",\"scheduled_start_time\":\"2026-01-01T00:00:00\\u002B00:00\",\"scheduled_end_time\":\"2026-01-01T00:00:00\\u002B00:00\",\"status\":1,\"entity_type\":3,\"entity_id\":\"42\",\"recurrence_rule\":{\"start\":\"2026-01-01T00:00:00\\u002B00:00\",\"frequency\":3,\"interval\":1,\"by_weekday\":[],\"by_n_weekday\":[],\"by_month\":[],\"by_month_day\":[]},\"privacy_level\":2,\"guild_scheduled_event_exceptions\":[],\"entity_metadata\":{\"location\":\"42\"}}"
+      },
+      "create_guild_scheduled_event_exception": {
+        "method": "POST",
+        "path": "/guilds/guild_id%20test/scheduled-events/guild_scheduled_event_id%20test/exceptions",
+        "status": 200,
+        "requestType": "GuildScheduledEventExceptionCreateRequest",
+        "requestJson": "{\"original_scheduled_start_time\":\"2026-01-01T00:00:00\\u002B00:00\"}",
+        "responseType": "application/json",
+        "responseBody": "{\"event_id\":\"42\",\"event_exception_id\":\"42\",\"scheduled_start_time\":\"2026-01-01T00:00:00\\u002B00:00\",\"scheduled_end_time\":\"2026-01-01T00:00:00\\u002B00:00\",\"is_canceled\":true}"
+      },
+      "create_guild_soundboard_sound": {
+        "method": "POST",
+        "path": "/guilds/guild_id%20test/soundboard-sounds",
+        "status": 201,
+        "requestType": "SoundboardCreateRequest",
+        "requestJson": "{\"name\":\"42\",\"sound\":\"42\"}",
+        "responseType": "application/json",
+        "responseBody": "{\"name\":\"42\",\"sound_id\":\"42\",\"volume\":1,\"emoji_id\":\"42\",\"emoji_name\":\"42\",\"available\":true}"
+      },
+      "create_guild_sticker": {
+        "method": "POST",
+        "path": "/guilds/guild_id%20test/stickers",
+        "status": 201,
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"name\":\"42\",\"tags\":\"42\",\"type\":2,\"format_type\":1,\"description\":\"42\",\"available\":true,\"guild_id\":\"42\"}",
+        "filePart": "file"
+      },
+      "create_guild_template": {
+        "method": "POST",
+        "path": "/guilds/guild_id%20test/templates",
+        "status": 200,
+        "requestType": "CreateGuildTemplateRequest",
+        "requestJson": "{\"name\":\"42\"}",
+        "responseType": "application/json",
+        "responseBody": "{\"code\":\"42\",\"name\":\"42\",\"description\":\"42\",\"usage_count\":1,\"creator_id\":\"42\",\"creator\":{\"id\":\"42\",\"username\":\"42\",\"avatar\":\"42\",\"discriminator\":\"42\",\"public_flags\":1,\"flags\":1,\"global_name\":\"42\",\"primary_guild\":{\"identity_guild_id\":\"42\",\"identity_enabled\":true,\"tag\":\"42\",\"badge\":\"42\"}},\"created_at\":\"2026-01-01T00:00:00\\u002B00:00\",\"updated_at\":\"2026-01-01T00:00:00\\u002B00:00\",\"source_guild_id\":\"42\",\"serialized_source_guild\":{\"name\":\"42\",\"description\":\"42\",\"region\":\"42\",\"verification_level\":0,\"default_message_notifications\":0,\"explicit_content_filter\":0,\"preferred_locale\":\"ar\",\"afk_channel_id\":\"42\",\"afk_timeout\":60,\"system_channel_id\":\"42\",\"system_channel_flags\":1,\"roles\":[],\"channels\":[]},\"is_dirty\":true}"
+      },
+      "create_interaction_response": {
+        "method": "POST",
+        "path": "/interactions/interaction_id%20test/interaction_token%20test/callback",
+        "status": 200,
+        "requestType": "CreateMessageInteractionCallbackRequest",
+        "requestJson": "{\"type\":4}",
+        "responseType": "application/json",
+        "responseBody": "{\"interaction\":{\"id\":\"42\",\"type\":1}}"
+      },
+      "create_linked_lobby_guild_invite_for_self": {
+        "method": "POST",
+        "path": "/lobbies/lobby_id%20test/members/@me/invites",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"code\":\"42\"}"
+      },
+      "create_linked_lobby_guild_invite_for_user": {
+        "method": "POST",
+        "path": "/lobbies/lobby_id%20test/members/user_id%20test/invites",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"code\":\"42\"}"
+      },
+      "create_lobby": {
+        "method": "POST",
+        "path": "/lobbies",
+        "status": 201,
+        "requestType": "CreateLobbyRequest",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"application_id\":\"42\",\"metadata\":{},\"members\":[],\"flags\":1}"
+      },
+      "create_lobby_message": {
+        "method": "POST",
+        "path": "/lobbies/lobby_id%20test/messages",
+        "status": 201,
+        "requestType": "SDKMessageRequest",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"type\":0,\"content\":\"42\",\"lobby_id\":\"42\",\"channel_id\":\"42\",\"author\":{\"id\":\"42\",\"username\":\"42\",\"avatar\":\"42\",\"discriminator\":\"42\",\"public_flags\":1,\"flags\":1,\"global_name\":\"42\",\"primary_guild\":{\"identity_guild_id\":\"42\",\"identity_enabled\":true,\"tag\":\"42\",\"badge\":\"42\"}},\"flags\":1}"
+      },
+      "create_message": {
+        "method": "POST",
+        "path": "/channels/channel_id%20test/messages",
+        "status": 200,
+        "requestType": "MessageCreateRequest",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"type\":0,\"content\":\"42\",\"mentions\":[],\"mention_roles\":[],\"attachments\":[],\"embeds\":[],\"timestamp\":\"2026-01-01T00:00:00\\u002B00:00\",\"edited_timestamp\":\"2026-01-01T00:00:00\\u002B00:00\",\"flags\":1,\"components\":[],\"id\":\"42\",\"channel_id\":\"42\",\"author\":{\"id\":\"42\",\"username\":\"42\",\"avatar\":\"42\",\"discriminator\":\"42\",\"public_flags\":1,\"flags\":1,\"global_name\":\"42\",\"primary_guild\":{\"identity_guild_id\":\"42\",\"identity_enabled\":true,\"tag\":\"42\",\"badge\":\"42\"}},\"pinned\":true,\"mention_everyone\":true,\"tts\":true}"
+      },
+      "create_or_join_lobby": {
+        "method": "PUT",
+        "path": "/lobbies",
+        "status": 200,
+        "requestType": "CreateOrJoinLobbyRequest",
+        "requestJson": "{\"secret\":\"42\"}",
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"application_id\":\"42\",\"metadata\":{},\"members\":[],\"flags\":1}"
+      },
+      "create_pin": {
+        "method": "PUT",
+        "path": "/channels/channel_id%20test/messages/pins/message_id%20test",
+        "status": 204
+      },
+      "create_stage_instance": {
+        "method": "POST",
+        "path": "/stage-instances",
+        "status": 200,
+        "requestType": "CreateStageInstanceRequest",
+        "requestJson": "{\"topic\":\"42\",\"channel_id\":\"42\"}",
+        "responseType": "application/json",
+        "responseBody": "{\"guild_id\":\"42\",\"channel_id\":\"42\",\"topic\":\"42\",\"privacy_level\":1,\"id\":\"42\",\"discoverable_disabled\":true,\"guild_scheduled_event_id\":\"42\"}"
+      },
+      "create_thread": {
+        "method": "POST",
+        "path": "/channels/channel_id%20test/threads",
+        "status": 201,
+        "requestType": "CreateTextThreadWithoutMessageRequest",
+        "requestJson": "{\"name\":\"42\"}",
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"type\":10,\"flags\":1,\"guild_id\":\"42\",\"name\":\"42\",\"owner_id\":\"42\",\"thread_metadata\":{\"archived\":true,\"archive_timestamp\":\"2026-01-01T00:00:00\\u002B00:00\",\"auto_archive_duration\":60,\"locked\":true},\"message_count\":1,\"member_count\":1,\"total_message_sent\":1}"
+      },
+      "create_thread_from_message": {
+        "method": "POST",
+        "path": "/channels/channel_id%20test/messages/message_id%20test/threads",
+        "status": 201,
+        "requestType": "CreateTextThreadWithMessageRequest",
+        "requestJson": "{\"name\":\"42\"}",
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"type\":10,\"flags\":1,\"guild_id\":\"42\",\"name\":\"42\",\"owner_id\":\"42\",\"thread_metadata\":{\"archived\":true,\"archive_timestamp\":\"2026-01-01T00:00:00\\u002B00:00\",\"auto_archive_duration\":60,\"locked\":true},\"message_count\":1,\"member_count\":1,\"total_message_sent\":1}"
+      },
+      "create_webhook": {
+        "method": "POST",
+        "path": "/channels/channel_id%20test/webhooks",
+        "status": 200,
+        "requestType": "CreateWebhookRequest",
+        "requestJson": "{\"name\":\"42\"}",
+        "responseType": "application/json",
+        "responseBody": "{\"application_id\":\"42\",\"avatar\":\"42\",\"channel_id\":\"42\",\"id\":\"42\",\"name\":\"42\",\"type\":1}"
+      },
+      "crosspost_message": {
+        "method": "POST",
+        "path": "/channels/channel_id%20test/messages/message_id%20test/crosspost",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"type\":0,\"content\":\"42\",\"mentions\":[],\"mention_roles\":[],\"attachments\":[],\"embeds\":[],\"timestamp\":\"2026-01-01T00:00:00\\u002B00:00\",\"edited_timestamp\":\"2026-01-01T00:00:00\\u002B00:00\",\"flags\":1,\"components\":[],\"id\":\"42\",\"channel_id\":\"42\",\"author\":{\"id\":\"42\",\"username\":\"42\",\"avatar\":\"42\",\"discriminator\":\"42\",\"public_flags\":1,\"flags\":1,\"global_name\":\"42\",\"primary_guild\":{\"identity_guild_id\":\"42\",\"identity_enabled\":true,\"tag\":\"42\",\"badge\":\"42\"}},\"pinned\":true,\"mention_everyone\":true,\"tts\":true}"
+      },
+      "delete_all_message_reactions": {
+        "method": "DELETE",
+        "path": "/channels/channel_id%20test/messages/message_id%20test/reactions",
+        "status": 204
+      },
+      "delete_all_message_reactions_by_emoji": {
+        "method": "DELETE",
+        "path": "/channels/channel_id%20test/messages/message_id%20test/reactions/emoji_name%20test",
+        "status": 204
+      },
+      "delete_application_command": {
+        "method": "DELETE",
+        "path": "/applications/application_id%20test/commands/command_id%20test",
+        "status": 204
+      },
+      "delete_application_emoji": {
+        "method": "DELETE",
+        "path": "/applications/application_id%20test/emojis/emoji_id%20test",
+        "status": 204
+      },
+      "delete_application_user_role_connection": {
+        "method": "DELETE",
+        "path": "/users/@me/applications/application_id%20test/role-connection",
+        "status": 204
+      },
+      "delete_auto_moderation_rule": {
+        "method": "DELETE",
+        "path": "/guilds/guild_id%20test/auto-moderation/rules/rule_id%20test",
+        "status": 204
+      },
+      "delete_channel": {
+        "method": "DELETE",
+        "path": "/channels/channel_id%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"type\":0,\"flags\":1,\"guild_id\":\"42\",\"name\":\"42\",\"position\":1}"
+      },
+      "delete_channel_permission_overwrite": {
+        "method": "DELETE",
+        "path": "/channels/channel_id%20test/permissions/overwrite_id%20test",
+        "status": 204
+      },
+      "delete_entitlement": {
+        "method": "DELETE",
+        "path": "/applications/application_id%20test/entitlements/entitlement_id%20test",
+        "status": 204
+      },
+      "delete_group_dm_user": {
+        "method": "DELETE",
+        "path": "/channels/channel_id%20test/recipients/user_id%20test",
+        "status": 204
+      },
+      "delete_guild_application_command": {
+        "method": "DELETE",
+        "path": "/applications/application_id%20test/guilds/guild_id%20test/commands/command_id%20test",
+        "status": 204
+      },
+      "delete_guild_emoji": {
+        "method": "DELETE",
+        "path": "/guilds/guild_id%20test/emojis/emoji_id%20test",
+        "status": 204
+      },
+      "delete_guild_integration": {
+        "method": "DELETE",
+        "path": "/guilds/guild_id%20test/integrations/integration_id%20test",
+        "status": 204
+      },
+      "delete_guild_member": {
+        "method": "DELETE",
+        "path": "/guilds/guild_id%20test/members/user_id%20test",
+        "status": 204
+      },
+      "delete_guild_member_role": {
+        "method": "DELETE",
+        "path": "/guilds/guild_id%20test/members/user_id%20test/roles/role_id%20test",
+        "status": 204
+      },
+      "delete_guild_role": {
+        "method": "DELETE",
+        "path": "/guilds/guild_id%20test/roles/role_id%20test",
+        "status": 204
+      },
+      "delete_guild_scheduled_event": {
+        "method": "DELETE",
+        "path": "/guilds/guild_id%20test/scheduled-events/guild_scheduled_event_id%20test",
+        "status": 204
+      },
+      "delete_guild_scheduled_event_exception": {
+        "method": "DELETE",
+        "path": "/guilds/guild_id%20test/scheduled-events/guild_scheduled_event_id%20test/exceptions/exception_id%20test",
+        "status": 204
+      },
+      "delete_guild_soundboard_sound": {
+        "method": "DELETE",
+        "path": "/guilds/guild_id%20test/soundboard-sounds/sound_id%20test",
+        "status": 204
+      },
+      "delete_guild_sticker": {
+        "method": "DELETE",
+        "path": "/guilds/guild_id%20test/stickers/sticker_id%20test",
+        "status": 204
+      },
+      "delete_guild_template": {
+        "method": "DELETE",
+        "path": "/guilds/guild_id%20test/templates/code%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"code\":\"42\",\"name\":\"42\",\"description\":\"42\",\"usage_count\":1,\"creator_id\":\"42\",\"creator\":{\"id\":\"42\",\"username\":\"42\",\"avatar\":\"42\",\"discriminator\":\"42\",\"public_flags\":1,\"flags\":1,\"global_name\":\"42\",\"primary_guild\":{\"identity_guild_id\":\"42\",\"identity_enabled\":true,\"tag\":\"42\",\"badge\":\"42\"}},\"created_at\":\"2026-01-01T00:00:00\\u002B00:00\",\"updated_at\":\"2026-01-01T00:00:00\\u002B00:00\",\"source_guild_id\":\"42\",\"serialized_source_guild\":{\"name\":\"42\",\"description\":\"42\",\"region\":\"42\",\"verification_level\":0,\"default_message_notifications\":0,\"explicit_content_filter\":0,\"preferred_locale\":\"ar\",\"afk_channel_id\":\"42\",\"afk_timeout\":60,\"system_channel_id\":\"42\",\"system_channel_flags\":1,\"roles\":[],\"channels\":[]},\"is_dirty\":true}"
+      },
+      "delete_lobby": {
+        "method": "DELETE",
+        "path": "/lobbies/lobby_id%20test",
+        "status": 204
+      },
+      "delete_lobby_member": {
+        "method": "DELETE",
+        "path": "/lobbies/lobby_id%20test/members/user_id%20test",
+        "status": 204
+      },
+      "delete_message": {
+        "method": "DELETE",
+        "path": "/channels/channel_id%20test/messages/message_id%20test",
+        "status": 204
+      },
+      "delete_my_message_reaction": {
+        "method": "DELETE",
+        "path": "/channels/channel_id%20test/messages/message_id%20test/reactions/emoji_name%20test/@me",
+        "status": 204
+      },
+      "delete_original_webhook_message": {
+        "method": "DELETE",
+        "path": "/webhooks/webhook_id%20test/webhook_token%20test/messages/@original",
+        "status": 204
+      },
+      "delete_pin": {
+        "method": "DELETE",
+        "path": "/channels/channel_id%20test/messages/pins/message_id%20test",
+        "status": 204
+      },
+      "delete_stage_instance": {
+        "method": "DELETE",
+        "path": "/stage-instances/channel_id%20test",
+        "status": 204
+      },
+      "delete_thread_member": {
+        "method": "DELETE",
+        "path": "/channels/channel_id%20test/thread-members/user_id%20test",
+        "status": 204
+      },
+      "delete_user_message_reaction": {
+        "method": "DELETE",
+        "path": "/channels/channel_id%20test/messages/message_id%20test/reactions/emoji_name%20test/user_id%20test",
+        "status": 204
+      },
+      "delete_webhook": {
+        "method": "DELETE",
+        "path": "/webhooks/webhook_id%20test",
+        "status": 204
+      },
+      "delete_webhook_by_token": {
+        "method": "DELETE",
+        "path": "/webhooks/webhook_id%20test/webhook_token%20test",
+        "status": 204
+      },
+      "delete_webhook_message": {
+        "method": "DELETE",
+        "path": "/webhooks/webhook_id%20test/webhook_token%20test/messages/message_id%20test",
+        "status": 204
+      },
+      "deprecated_create_pin": {
+        "method": "PUT",
+        "path": "/channels/channel_id%20test/pins/message_id%20test",
+        "status": 204
+      },
+      "deprecated_delete_pin": {
+        "method": "DELETE",
+        "path": "/channels/channel_id%20test/pins/message_id%20test",
+        "status": 204
+      },
+      "deprecated_list_pins": {
+        "method": "GET",
+        "path": "/channels/channel_id%20test/pins",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "edit_lobby": {
+        "method": "PATCH",
+        "path": "/lobbies/lobby_id%20test",
+        "status": 200,
+        "requestType": "EditLobbyRequest",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"application_id\":\"42\",\"metadata\":{},\"members\":[],\"flags\":1}"
+      },
+      "edit_lobby_channel_link": {
+        "method": "PATCH",
+        "path": "/lobbies/lobby_id%20test/channel-linking",
+        "status": 200,
+        "requestType": "EditLobbyChannelLinkRequest",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"application_id\":\"42\",\"metadata\":{},\"members\":[],\"flags\":1}"
+      },
+      "execute_github_compatible_webhook": {
+        "method": "POST",
+        "path": "/webhooks/webhook_id%20test/webhook_token%20test/github",
+        "status": 204,
+        "requestType": "GithubWebhook",
+        "requestJson": "{\"sender\":{\"id\":1,\"login\":\"42\",\"html_url\":\"https://example.com/\",\"avatar_url\":\"https://example.com/\"}}"
+      },
+      "execute_slack_compatible_webhook": {
+        "method": "POST",
+        "path": "/webhooks/webhook_id%20test/webhook_token%20test/slack",
+        "status": 200,
+        "requestType": "SlackWebhook",
+        "requestJson": "{}",
+        "responseType": "text/html",
+        "responseBody": "ok"
+      },
+      "execute_webhook": {
+        "method": "POST",
+        "path": "/webhooks/webhook_id%20test/webhook_token%20test",
+        "status": 200,
+        "requestType": "IncomingWebhookRequestPartial",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"type\":0,\"content\":\"42\",\"mentions\":[],\"mention_roles\":[],\"attachments\":[],\"embeds\":[],\"timestamp\":\"2026-01-01T00:00:00\\u002B00:00\",\"edited_timestamp\":\"2026-01-01T00:00:00\\u002B00:00\",\"flags\":1,\"components\":[],\"id\":\"42\",\"channel_id\":\"42\",\"author\":{\"id\":\"42\",\"username\":\"42\",\"avatar\":\"42\",\"discriminator\":\"42\",\"public_flags\":1,\"flags\":1,\"global_name\":\"42\",\"primary_guild\":{\"identity_guild_id\":\"42\",\"identity_enabled\":true,\"tag\":\"42\",\"badge\":\"42\"}},\"pinned\":true,\"mention_everyone\":true,\"tts\":true}"
+      },
+      "follow_channel": {
+        "method": "POST",
+        "path": "/channels/channel_id%20test/followers",
+        "status": 200,
+        "requestType": "FollowChannelRequest",
+        "requestJson": "{\"webhook_channel_id\":\"42\"}",
+        "responseType": "application/json",
+        "responseBody": "{\"channel_id\":\"42\",\"webhook_id\":\"42\"}"
+      },
+      "get_active_guild_threads": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/threads/active",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"threads\":[],\"members\":[],\"has_more\":true}"
+      },
+      "get_answer_voters": {
+        "method": "GET",
+        "path": "/channels/channel_id%20test/polls/message_id%20test/answers/42",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"users\":[]}"
+      },
+      "get_application": {
+        "method": "GET",
+        "path": "/applications/application_id%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"name\":\"42\",\"icon\":\"42\",\"description\":\"42\",\"type\":4,\"flags\":1,\"flags_new\":\"42\",\"verify_key\":\"42\",\"redirect_uris\":[],\"interactions_endpoint_url\":\"https://example.com/\",\"role_connections_verification_url\":\"https://example.com/\",\"owner\":{\"id\":\"42\",\"username\":\"42\",\"avatar\":\"42\",\"discriminator\":\"42\",\"public_flags\":1,\"flags\":1,\"global_name\":\"42\",\"primary_guild\":{\"identity_guild_id\":\"42\",\"identity_enabled\":true,\"tag\":\"42\",\"badge\":\"42\"}},\"approximate_guild_count\":1,\"approximate_user_install_count\":1,\"approximate_user_authorization_count\":1,\"explicit_content_filter\":0,\"team\":{\"id\":\"42\",\"icon\":\"42\",\"name\":\"42\",\"owner_user_id\":\"42\",\"members\":[]},\"eligible_oauth2_scopes\":[]}"
+      },
+      "get_application_command": {
+        "method": "GET",
+        "path": "/applications/application_id%20test/commands/command_id%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"application_id\":\"42\",\"version\":\"42\",\"default_member_permissions\":\"42\",\"type\":1,\"name\":\"42\",\"description\":\"42\"}"
+      },
+      "get_application_emoji": {
+        "method": "GET",
+        "path": "/applications/application_id%20test/emojis/emoji_id%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"name\":\"42\",\"roles\":[],\"require_colons\":true,\"managed\":true,\"animated\":true,\"available\":true}"
+      },
+      "get_application_role_connections_metadata": {
+        "method": "GET",
+        "path": "/applications/application_id%20test/role-connections/metadata",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "get_application_user_role_connection": {
+        "method": "GET",
+        "path": "/users/@me/applications/application_id%20test/role-connection",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{}"
+      },
+      "get_auto_moderation_rule": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/auto-moderation/rules/rule_id%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"guild_id\":\"42\",\"creator_id\":\"42\",\"name\":\"42\",\"event_type\":1,\"actions\":[],\"trigger_type\":4,\"enabled\":true,\"exempt_roles\":[],\"exempt_channels\":[],\"trigger_metadata\":{\"allow_list\":[],\"presets\":[]}}"
+      },
+      "get_bot_gateway": {
+        "method": "GET",
+        "path": "/gateway/bot",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"url\":\"https://example.com/\",\"session_start_limit\":{\"max_concurrency\":1,\"remaining\":1,\"reset_after\":1,\"total\":1},\"shards\":1}"
+      },
+      "get_channel": {
+        "method": "GET",
+        "path": "/channels/channel_id%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"type\":0,\"flags\":1,\"guild_id\":\"42\",\"name\":\"42\",\"position\":1}"
+      },
+      "get_channel_member_permissions": {
+        "method": "GET",
+        "path": "/channels/channel_id%20test/permissions/member/user_id%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"permissions\":\"42\"}"
+      },
+      "get_channel_role_permissions": {
+        "method": "GET",
+        "path": "/channels/channel_id%20test/permissions/role/role_id%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"permissions\":\"42\"}"
+      },
+      "get_current_user_application_entitlements": {
+        "method": "GET",
+        "path": "/users/@me/applications/application_id%20test/entitlements",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "get_entitlement": {
+        "method": "GET",
+        "path": "/applications/application_id%20test/entitlements/entitlement_id%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"sku_id\":\"42\",\"application_id\":\"42\",\"user_id\":\"42\",\"deleted\":true,\"starts_at\":\"2026-01-01T00:00:00\\u002B00:00\",\"ends_at\":\"2026-01-01T00:00:00\\u002B00:00\",\"type\":8}"
+      },
+      "get_entitlements": {
+        "method": "GET",
+        "path": "/applications/application_id%20test/entitlements",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "get_gateway": {
+        "method": "GET",
+        "path": "/gateway",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"url\":\"https://example.com/\"}"
+      },
+      "get_guild": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"name\":\"42\",\"icon\":\"42\",\"description\":\"42\",\"home_header\":\"42\",\"splash\":\"42\",\"discovery_splash\":\"42\",\"features\":[],\"banner\":\"42\",\"owner_id\":\"42\",\"application_id\":\"42\",\"region\":\"42\",\"afk_channel_id\":\"42\",\"afk_timeout\":60,\"system_channel_id\":\"42\",\"system_channel_flags\":1,\"widget_enabled\":true,\"widget_channel_id\":\"42\",\"verification_level\":0,\"roles\":[],\"default_message_notifications\":0,\"mfa_level\":0,\"explicit_content_filter\":0,\"max_presences\":1,\"max_members\":1,\"max_stage_video_channel_users\":1,\"max_video_channel_users\":1,\"vanity_url_code\":\"42\",\"premium_tier\":0,\"premium_subscription_count\":1,\"preferred_locale\":\"ar\",\"rules_channel_id\":\"42\",\"safety_alerts_channel_id\":\"42\",\"public_updates_channel_id\":\"42\",\"premium_progress_bar_enabled\":true,\"nsfw\":true,\"nsfw_level\":0,\"emojis\":[],\"stickers\":[],\"incidents_data\":{\"invites_disabled_until\":\"2026-01-01T00:00:00\\u002B00:00\",\"dms_disabled_until\":\"2026-01-01T00:00:00\\u002B00:00\"}}"
+      },
+      "get_guild_application_command": {
+        "method": "GET",
+        "path": "/applications/application_id%20test/guilds/guild_id%20test/commands/command_id%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"application_id\":\"42\",\"version\":\"42\",\"default_member_permissions\":\"42\",\"type\":1,\"name\":\"42\",\"description\":\"42\"}"
+      },
+      "get_guild_application_command_permissions": {
+        "method": "GET",
+        "path": "/applications/application_id%20test/guilds/guild_id%20test/commands/command_id%20test/permissions",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"application_id\":\"42\",\"guild_id\":\"42\",\"permissions\":[]}"
+      },
+      "get_guild_ban": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/bans/user_id%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"user\":{\"id\":\"42\",\"username\":\"42\",\"avatar\":\"42\",\"discriminator\":\"42\",\"public_flags\":1,\"flags\":1,\"global_name\":\"42\",\"primary_guild\":{\"identity_guild_id\":\"42\",\"identity_enabled\":true,\"tag\":\"42\",\"badge\":\"42\"}},\"reason\":\"42\"}"
+      },
+      "get_guild_emoji": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/emojis/emoji_id%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"name\":\"42\",\"roles\":[],\"require_colons\":true,\"managed\":true,\"animated\":true,\"available\":true}"
+      },
+      "get_guild_join_requests": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/requests",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{}"
+      },
+      "get_guild_member": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/members/user_id%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"avatar\":\"42\",\"banner\":\"42\",\"communication_disabled_until\":\"2026-01-01T00:00:00\\u002B00:00\",\"flags\":1,\"joined_at\":\"2026-01-01T00:00:00\\u002B00:00\",\"nick\":\"42\",\"pending\":true,\"premium_since\":\"2026-01-01T00:00:00\\u002B00:00\",\"roles\":[],\"user\":{\"id\":\"42\",\"username\":\"42\",\"avatar\":\"42\",\"discriminator\":\"42\",\"public_flags\":1,\"flags\":1,\"global_name\":\"42\",\"primary_guild\":{\"identity_guild_id\":\"42\",\"identity_enabled\":true,\"tag\":\"42\",\"badge\":\"42\"}},\"mute\":true,\"deaf\":true}"
+      },
+      "get_guild_member_permissions": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/permissions/member/user_id%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"permissions\":\"42\"}"
+      },
+      "get_guild_new_member_welcome": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/new-member-welcome",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"guild_id\":\"42\",\"enabled\":true,\"new_member_actions\":[],\"resource_channels\":[]}"
+      },
+      "get_guild_preview": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/preview",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"name\":\"42\",\"icon\":\"42\",\"description\":\"42\",\"home_header\":\"42\",\"splash\":\"42\",\"discovery_splash\":\"42\",\"features\":[],\"approximate_member_count\":1,\"approximate_presence_count\":1,\"emojis\":[],\"stickers\":[]}"
+      },
+      "get_guild_role": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/roles/role_id%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"name\":\"42\",\"permissions\":\"42\",\"position\":1,\"color\":1,\"colors\":{\"primary_color\":1,\"secondary_color\":1,\"tertiary_color\":1},\"hoist\":true,\"managed\":true,\"mentionable\":true,\"icon\":\"42\",\"unicode_emoji\":\"42\",\"flags\":1}"
+      },
+      "get_guild_role_permissions": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/permissions/role/role_id%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"permissions\":\"42\"}"
+      },
+      "get_guild_scheduled_event": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/scheduled-events/guild_scheduled_event_id%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"guild_id\":\"42\",\"name\":\"42\",\"description\":\"42\",\"channel_id\":\"42\",\"creator_id\":\"42\",\"image\":\"42\",\"scheduled_start_time\":\"2026-01-01T00:00:00\\u002B00:00\",\"scheduled_end_time\":\"2026-01-01T00:00:00\\u002B00:00\",\"status\":1,\"entity_type\":3,\"entity_id\":\"42\",\"recurrence_rule\":{\"start\":\"2026-01-01T00:00:00\\u002B00:00\",\"frequency\":3,\"interval\":1,\"by_weekday\":[],\"by_n_weekday\":[],\"by_month\":[],\"by_month_day\":[]},\"privacy_level\":2,\"guild_scheduled_event_exceptions\":[],\"entity_metadata\":{\"location\":\"42\"}}"
+      },
+      "get_guild_soundboard_sound": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/soundboard-sounds/sound_id%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"name\":\"42\",\"sound_id\":\"42\",\"volume\":1,\"emoji_id\":\"42\",\"emoji_name\":\"42\",\"available\":true}"
+      },
+      "get_guild_sticker": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/stickers/sticker_id%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"name\":\"42\",\"tags\":\"42\",\"type\":2,\"format_type\":1,\"description\":\"42\",\"available\":true,\"guild_id\":\"42\"}"
+      },
+      "get_guild_template": {
+        "method": "GET",
+        "path": "/guilds/templates/code%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"code\":\"42\",\"name\":\"42\",\"description\":\"42\",\"usage_count\":1,\"creator_id\":\"42\",\"creator\":{\"id\":\"42\",\"username\":\"42\",\"avatar\":\"42\",\"discriminator\":\"42\",\"public_flags\":1,\"flags\":1,\"global_name\":\"42\",\"primary_guild\":{\"identity_guild_id\":\"42\",\"identity_enabled\":true,\"tag\":\"42\",\"badge\":\"42\"}},\"created_at\":\"2026-01-01T00:00:00\\u002B00:00\",\"updated_at\":\"2026-01-01T00:00:00\\u002B00:00\",\"source_guild_id\":\"42\",\"serialized_source_guild\":{\"name\":\"42\",\"description\":\"42\",\"region\":\"42\",\"verification_level\":0,\"default_message_notifications\":0,\"explicit_content_filter\":0,\"preferred_locale\":\"ar\",\"afk_channel_id\":\"42\",\"afk_timeout\":60,\"system_channel_id\":\"42\",\"system_channel_flags\":1,\"roles\":[],\"channels\":[]},\"is_dirty\":true}"
+      },
+      "get_guild_vanity_url": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/vanity-url",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"code\":\"42\",\"uses\":1}"
+      },
+      "get_guild_webhooks": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/webhooks",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "get_guild_welcome_screen": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/welcome-screen",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"description\":\"42\",\"welcome_channels\":[]}"
+      },
+      "get_guild_widget": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/widget.json",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"name\":\"42\",\"instant_invite\":\"42\",\"channels\":[],\"members\":[],\"presence_count\":1}"
+      },
+      "get_guild_widget_png": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/widget.png",
+        "status": 200,
+        "responseType": "image/png",
+        "responseBody": "sample"
+      },
+      "get_guild_widget_settings": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/widget",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"enabled\":true,\"channel_id\":\"42\"}"
+      },
+      "get_guilds_onboarding": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/onboarding",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"guild_id\":\"42\",\"prompts\":[],\"default_channel_ids\":[],\"enabled\":true,\"mode\":0}"
+      },
+      "get_invite_target_users": {
+        "method": "GET",
+        "path": "/invites/code%20test/target-users",
+        "status": 200,
+        "responseType": "text/csv",
+        "responseBody": "sample"
+      },
+      "get_invite_target_users_job_status": {
+        "method": "GET",
+        "path": "/invites/code%20test/target-users/job-status",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"status\":0,\"total_users\":1,\"processed_users\":1,\"created_at\":\"2026-01-01T00:00:00\\u002B00:00\",\"completed_at\":\"2026-01-01T00:00:00\\u002B00:00\",\"error_message\":\"42\"}"
+      },
+      "get_lobby": {
+        "method": "GET",
+        "path": "/lobbies/lobby_id%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"application_id\":\"42\",\"metadata\":{},\"members\":[],\"flags\":1}"
+      },
+      "get_lobby_messages": {
+        "method": "GET",
+        "path": "/lobbies/lobby_id%20test/messages",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "get_message": {
+        "method": "GET",
+        "path": "/channels/channel_id%20test/messages/message_id%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"type\":0,\"content\":\"42\",\"mentions\":[],\"mention_roles\":[],\"attachments\":[],\"embeds\":[],\"timestamp\":\"2026-01-01T00:00:00\\u002B00:00\",\"edited_timestamp\":\"2026-01-01T00:00:00\\u002B00:00\",\"flags\":1,\"components\":[],\"id\":\"42\",\"channel_id\":\"42\",\"author\":{\"id\":\"42\",\"username\":\"42\",\"avatar\":\"42\",\"discriminator\":\"42\",\"public_flags\":1,\"flags\":1,\"global_name\":\"42\",\"primary_guild\":{\"identity_guild_id\":\"42\",\"identity_enabled\":true,\"tag\":\"42\",\"badge\":\"42\"}},\"pinned\":true,\"mention_everyone\":true,\"tts\":true}"
+      },
+      "get_my_application": {
+        "method": "GET",
+        "path": "/applications/@me",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"name\":\"42\",\"icon\":\"42\",\"description\":\"42\",\"type\":4,\"flags\":1,\"flags_new\":\"42\",\"verify_key\":\"42\",\"redirect_uris\":[],\"interactions_endpoint_url\":\"https://example.com/\",\"role_connections_verification_url\":\"https://example.com/\",\"owner\":{\"id\":\"42\",\"username\":\"42\",\"avatar\":\"42\",\"discriminator\":\"42\",\"public_flags\":1,\"flags\":1,\"global_name\":\"42\",\"primary_guild\":{\"identity_guild_id\":\"42\",\"identity_enabled\":true,\"tag\":\"42\",\"badge\":\"42\"}},\"approximate_guild_count\":1,\"approximate_user_install_count\":1,\"approximate_user_authorization_count\":1,\"explicit_content_filter\":0,\"team\":{\"id\":\"42\",\"icon\":\"42\",\"name\":\"42\",\"owner_user_id\":\"42\",\"members\":[]},\"eligible_oauth2_scopes\":[]}"
+      },
+      "get_my_guild_member": {
+        "method": "GET",
+        "path": "/users/@me/guilds/guild_id%20test/member",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"avatar\":\"42\",\"banner\":\"42\",\"communication_disabled_until\":\"2026-01-01T00:00:00\\u002B00:00\",\"flags\":1,\"joined_at\":\"2026-01-01T00:00:00\\u002B00:00\",\"nick\":\"42\",\"pending\":true,\"premium_since\":\"2026-01-01T00:00:00\\u002B00:00\",\"roles\":[],\"user\":{\"id\":\"42\",\"username\":\"42\",\"avatar\":\"42\",\"discriminator\":\"42\",\"public_flags\":1,\"flags\":1,\"global_name\":\"42\",\"primary_guild\":{\"identity_guild_id\":\"42\",\"identity_enabled\":true,\"tag\":\"42\",\"badge\":\"42\"}},\"mute\":true,\"deaf\":true}"
+      },
+      "get_my_oauth2_application": {
+        "method": "GET",
+        "path": "/oauth2/applications/@me",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"name\":\"42\",\"icon\":\"42\",\"description\":\"42\",\"type\":4,\"flags\":1,\"flags_new\":\"42\",\"verify_key\":\"42\",\"redirect_uris\":[],\"interactions_endpoint_url\":\"https://example.com/\",\"role_connections_verification_url\":\"https://example.com/\",\"owner\":{\"id\":\"42\",\"username\":\"42\",\"avatar\":\"42\",\"discriminator\":\"42\",\"public_flags\":1,\"flags\":1,\"global_name\":\"42\",\"primary_guild\":{\"identity_guild_id\":\"42\",\"identity_enabled\":true,\"tag\":\"42\",\"badge\":\"42\"}},\"approximate_guild_count\":1,\"approximate_user_install_count\":1,\"approximate_user_authorization_count\":1,\"explicit_content_filter\":0,\"team\":{\"id\":\"42\",\"icon\":\"42\",\"name\":\"42\",\"owner_user_id\":\"42\",\"members\":[]},\"eligible_oauth2_scopes\":[]}"
+      },
+      "get_my_oauth2_authorization": {
+        "method": "GET",
+        "path": "/oauth2/@me",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"application\":{\"id\":\"42\",\"name\":\"42\",\"icon\":\"42\",\"description\":\"42\",\"type\":4,\"flags\":1,\"flags_new\":\"42\",\"verify_key\":\"42\"},\"expires\":\"2026-01-01T00:00:00\\u002B00:00\",\"scopes\":[]}"
+      },
+      "get_my_user": {
+        "method": "GET",
+        "path": "/users/@me",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"username\":\"42\",\"avatar\":\"42\",\"discriminator\":\"42\",\"public_flags\":1,\"flags\":1,\"global_name\":\"42\",\"mfa_enabled\":true,\"locale\":\"ar\"}"
+      },
+      "get_openid_connect_userinfo": {
+        "method": "GET",
+        "path": "/oauth2/userinfo",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"sub\":\"42\"}"
+      },
+      "get_original_webhook_message": {
+        "method": "GET",
+        "path": "/webhooks/webhook_id%20test/webhook_token%20test/messages/@original",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"type\":0,\"content\":\"42\",\"mentions\":[],\"mention_roles\":[],\"attachments\":[],\"embeds\":[],\"timestamp\":\"2026-01-01T00:00:00\\u002B00:00\",\"edited_timestamp\":\"2026-01-01T00:00:00\\u002B00:00\",\"flags\":1,\"components\":[],\"id\":\"42\",\"channel_id\":\"42\",\"author\":{\"id\":\"42\",\"username\":\"42\",\"avatar\":\"42\",\"discriminator\":\"42\",\"public_flags\":1,\"flags\":1,\"global_name\":\"42\",\"primary_guild\":{\"identity_guild_id\":\"42\",\"identity_enabled\":true,\"tag\":\"42\",\"badge\":\"42\"}},\"pinned\":true,\"mention_everyone\":true,\"tts\":true}"
+      },
+      "get_public_keys": {
+        "method": "GET",
+        "path": "/oauth2/keys",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"keys\":[]}"
+      },
+      "get_self_voice_state": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/voice-states/@me",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"channel_id\":\"42\",\"deaf\":true,\"guild_id\":\"42\",\"mute\":true,\"request_to_speak_timestamp\":\"2026-01-01T00:00:00\\u002B00:00\",\"suppress\":true,\"self_stream\":true,\"self_deaf\":true,\"self_mute\":true,\"self_video\":true,\"session_id\":\"42\",\"user_id\":\"42\"}"
+      },
+      "get_sku_subscription": {
+        "method": "GET",
+        "path": "/skus/sku_id%20test/subscriptions/subscription_id%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"user_id\":\"42\",\"sku_ids\":[],\"renewal_sku_ids\":[],\"entitlement_ids\":[],\"current_period_start\":\"2026-01-01T00:00:00\\u002B00:00\",\"current_period_end\":\"2026-01-01T00:00:00\\u002B00:00\",\"status\":0,\"canceled_at\":\"2026-01-01T00:00:00\\u002B00:00\"}"
+      },
+      "get_sku_subscriptions": {
+        "method": "GET",
+        "path": "/skus/sku_id%20test/subscriptions",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "get_soundboard_default_sounds": {
+        "method": "GET",
+        "path": "/soundboard-default-sounds",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "get_stage_instance": {
+        "method": "GET",
+        "path": "/stage-instances/channel_id%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"guild_id\":\"42\",\"channel_id\":\"42\",\"topic\":\"42\",\"privacy_level\":1,\"id\":\"42\",\"discoverable_disabled\":true,\"guild_scheduled_event_id\":\"42\"}"
+      },
+      "get_sticker": {
+        "method": "GET",
+        "path": "/stickers/sticker_id%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"name\":\"42\",\"tags\":\"42\",\"type\":2,\"format_type\":1,\"description\":\"42\",\"available\":true,\"guild_id\":\"42\"}"
+      },
+      "get_sticker_pack": {
+        "method": "GET",
+        "path": "/sticker-packs/pack_id%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"sku_id\":\"42\",\"name\":\"42\",\"description\":\"42\",\"stickers\":[]}"
+      },
+      "get_thread_member": {
+        "method": "GET",
+        "path": "/channels/channel_id%20test/thread-members/user_id%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"user_id\":\"42\",\"join_timestamp\":\"2026-01-01T00:00:00\\u002B00:00\",\"flags\":1}"
+      },
+      "get_user": {
+        "method": "GET",
+        "path": "/users/user_id%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"username\":\"42\",\"avatar\":\"42\",\"discriminator\":\"42\",\"public_flags\":1,\"flags\":1,\"global_name\":\"42\",\"primary_guild\":{\"identity_guild_id\":\"42\",\"identity_enabled\":true,\"tag\":\"42\",\"badge\":\"42\"}}"
+      },
+      "get_voice_state": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/voice-states/user_id%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"channel_id\":\"42\",\"deaf\":true,\"guild_id\":\"42\",\"mute\":true,\"request_to_speak_timestamp\":\"2026-01-01T00:00:00\\u002B00:00\",\"suppress\":true,\"self_stream\":true,\"self_deaf\":true,\"self_mute\":true,\"self_video\":true,\"session_id\":\"42\",\"user_id\":\"42\"}"
+      },
+      "get_webhook": {
+        "method": "GET",
+        "path": "/webhooks/webhook_id%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"application_id\":\"42\",\"avatar\":\"42\",\"channel_id\":\"42\",\"id\":\"42\",\"name\":\"42\",\"type\":3}"
+      },
+      "get_webhook_by_token": {
+        "method": "GET",
+        "path": "/webhooks/webhook_id%20test/webhook_token%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"application_id\":\"42\",\"avatar\":\"42\",\"channel_id\":\"42\",\"id\":\"42\",\"name\":\"42\",\"type\":3}"
+      },
+      "get_webhook_message": {
+        "method": "GET",
+        "path": "/webhooks/webhook_id%20test/webhook_token%20test/messages/message_id%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"type\":0,\"content\":\"42\",\"mentions\":[],\"mention_roles\":[],\"attachments\":[],\"embeds\":[],\"timestamp\":\"2026-01-01T00:00:00\\u002B00:00\",\"edited_timestamp\":\"2026-01-01T00:00:00\\u002B00:00\",\"flags\":1,\"components\":[],\"id\":\"42\",\"channel_id\":\"42\",\"author\":{\"id\":\"42\",\"username\":\"42\",\"avatar\":\"42\",\"discriminator\":\"42\",\"public_flags\":1,\"flags\":1,\"global_name\":\"42\",\"primary_guild\":{\"identity_guild_id\":\"42\",\"identity_enabled\":true,\"tag\":\"42\",\"badge\":\"42\"}},\"pinned\":true,\"mention_everyone\":true,\"tts\":true}"
+      },
+      "guild_role_member_counts": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/roles/member-counts",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{}"
+      },
+      "guild_search": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/messages/search",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"messages\":[],\"doing_deep_historical_index\":true,\"total_results\":1}"
+      },
+      "invite_resolve": {
+        "method": "GET",
+        "path": "/invites/code%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"type\":2,\"code\":\"42\",\"expires_at\":\"2026-01-01T00:00:00\\u002B00:00\",\"channel\":{\"id\":\"42\",\"type\":1,\"name\":\"42\"}}"
+      },
+      "invite_revoke": {
+        "method": "DELETE",
+        "path": "/invites/code%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"type\":2,\"code\":\"42\",\"expires_at\":\"2026-01-01T00:00:00\\u002B00:00\",\"channel\":{\"id\":\"42\",\"type\":1,\"name\":\"42\"}}"
+      },
+      "join_thread": {
+        "method": "PUT",
+        "path": "/channels/channel_id%20test/thread-members/@me",
+        "status": 204
+      },
+      "leave_guild": {
+        "method": "DELETE",
+        "path": "/users/@me/guilds/guild_id%20test",
+        "status": 204
+      },
+      "leave_lobby": {
+        "method": "DELETE",
+        "path": "/lobbies/lobby_id%20test/members/@me",
+        "status": 204
+      },
+      "leave_thread": {
+        "method": "DELETE",
+        "path": "/channels/channel_id%20test/thread-members/@me",
+        "status": 204
+      },
+      "list_application_commands": {
+        "method": "GET",
+        "path": "/applications/application_id%20test/commands",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "list_application_emojis": {
+        "method": "GET",
+        "path": "/applications/application_id%20test/emojis",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"items\":[]}"
+      },
+      "list_auto_moderation_rules": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/auto-moderation/rules",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "list_channel_invites": {
+        "method": "GET",
+        "path": "/channels/channel_id%20test/invites",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "list_channel_webhooks": {
+        "method": "GET",
+        "path": "/channels/channel_id%20test/webhooks",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "list_guild_application_command_permissions": {
+        "method": "GET",
+        "path": "/applications/application_id%20test/guilds/guild_id%20test/commands/permissions",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "list_guild_application_commands": {
+        "method": "GET",
+        "path": "/applications/application_id%20test/guilds/guild_id%20test/commands",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "list_guild_audit_log_entries": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/audit-logs",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"audit_log_entries\":[],\"users\":[],\"integrations\":[],\"webhooks\":[],\"guild_scheduled_events\":[],\"threads\":[],\"application_commands\":[],\"auto_moderation_rules\":[]}"
+      },
+      "list_guild_bans": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/bans",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "list_guild_channels": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/channels",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "list_guild_emojis": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/emojis",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "list_guild_integrations": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/integrations",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "list_guild_invites": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/invites",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "list_guild_members": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/members",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "list_guild_roles": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/roles",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "list_guild_scheduled_event_exception_users": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/scheduled-events/guild_scheduled_event_id%20test/guild_scheduled_event_exception_id%20test/users",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "list_guild_scheduled_event_users": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/scheduled-events/guild_scheduled_event_id%20test/users",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "list_guild_scheduled_events": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/scheduled-events",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "list_guild_soundboard_sounds": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/soundboard-sounds",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"items\":[]}"
+      },
+      "list_guild_stickers": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/stickers",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "list_guild_templates": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/templates",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "list_guild_voice_regions": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/regions",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "list_message_reactions_by_emoji": {
+        "method": "GET",
+        "path": "/channels/channel_id%20test/messages/message_id%20test/reactions/emoji_name%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "list_messages": {
+        "method": "GET",
+        "path": "/channels/channel_id%20test/messages",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "list_my_connections": {
+        "method": "GET",
+        "path": "/users/@me/connections",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "list_my_guilds": {
+        "method": "GET",
+        "path": "/users/@me/guilds",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "list_my_private_archived_threads": {
+        "method": "GET",
+        "path": "/channels/channel_id%20test/users/@me/threads/archived/private",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"threads\":[],\"members\":[],\"has_more\":true}"
+      },
+      "list_pins": {
+        "method": "GET",
+        "path": "/channels/channel_id%20test/messages/pins",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"items\":[],\"has_more\":true}"
+      },
+      "list_private_archived_threads": {
+        "method": "GET",
+        "path": "/channels/channel_id%20test/threads/archived/private",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"threads\":[],\"members\":[],\"has_more\":true}"
+      },
+      "list_public_archived_threads": {
+        "method": "GET",
+        "path": "/channels/channel_id%20test/threads/archived/public",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"threads\":[],\"members\":[],\"has_more\":true}"
+      },
+      "list_sticker_packs": {
+        "method": "GET",
+        "path": "/sticker-packs",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"sticker_packs\":[]}"
+      },
+      "list_thread_members": {
+        "method": "GET",
+        "path": "/channels/channel_id%20test/thread-members",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "list_voice_regions": {
+        "method": "GET",
+        "path": "/voice/regions",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "partner_sdk_token": {
+        "method": "POST",
+        "path": "/partner-sdk/token",
+        "status": 200,
+        "requestType": "PartnerSdkUnmergeProvisionalAccountRequest",
+        "requestJson": "{\"client_id\":\"42\",\"external_auth_token\":\"42\",\"external_auth_type\":\"OIDC\"}",
+        "responseType": "application/json",
+        "responseBody": "{\"token_type\":\"42\",\"access_token\":\"42\",\"expires_in\":1,\"scope\":\"42\",\"id_token\":\"42\"}"
+      },
+      "partner_sdk_unmerge_provisional_account": {
+        "method": "POST",
+        "path": "/partner-sdk/provisional-accounts/unmerge",
+        "status": 204,
+        "requestType": "PartnerSdkUnmergeProvisionalAccountRequest",
+        "requestJson": "{\"client_id\":\"42\",\"external_auth_token\":\"42\",\"external_auth_type\":\"OIDC\"}"
+      },
+      "poll_expire": {
+        "method": "POST",
+        "path": "/channels/channel_id%20test/polls/message_id%20test/expire",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"type\":0,\"content\":\"42\",\"mentions\":[],\"mention_roles\":[],\"attachments\":[],\"embeds\":[],\"timestamp\":\"2026-01-01T00:00:00\\u002B00:00\",\"edited_timestamp\":\"2026-01-01T00:00:00\\u002B00:00\",\"flags\":1,\"components\":[],\"id\":\"42\",\"channel_id\":\"42\",\"author\":{\"id\":\"42\",\"username\":\"42\",\"avatar\":\"42\",\"discriminator\":\"42\",\"public_flags\":1,\"flags\":1,\"global_name\":\"42\",\"primary_guild\":{\"identity_guild_id\":\"42\",\"identity_enabled\":true,\"tag\":\"42\",\"badge\":\"42\"}},\"pinned\":true,\"mention_everyone\":true,\"tts\":true}"
+      },
+      "preview_prune_guild": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/prune",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"pruned\":1}"
+      },
+      "prune_guild": {
+        "method": "POST",
+        "path": "/guilds/guild_id%20test/prune",
+        "status": 200,
+        "requestType": "PruneGuildRequest",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"pruned\":1}"
+      },
+      "put_guilds_onboarding": {
+        "method": "PUT",
+        "path": "/guilds/guild_id%20test/onboarding",
+        "status": 200,
+        "requestType": "UpdateGuildOnboardingRequest",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"guild_id\":\"42\",\"prompts\":[],\"default_channel_ids\":[],\"enabled\":true,\"mode\":0}"
+      },
+      "remove_invite_target_user": {
+        "method": "DELETE",
+        "path": "/invites/code%20test/target-users/user_id%20test",
+        "status": 204
+      },
+      "search_guild_members": {
+        "method": "GET",
+        "path": "/guilds/guild_id%20test/members/search",
+        "status": 200,
+        "query": "query=query%20test",
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "send_soundboard_sound": {
+        "method": "POST",
+        "path": "/channels/channel_id%20test/send-soundboard-sound",
+        "status": 204,
+        "requestType": "SoundboardSoundSendRequest",
+        "requestJson": "{\"sound_id\":\"42\"}"
+      },
+      "set_channel_permission_overwrite": {
+        "method": "PUT",
+        "path": "/channels/channel_id%20test/permissions/overwrite_id%20test",
+        "status": 204,
+        "requestType": "SetChannelPermissionOverwriteRequest",
+        "requestJson": "{}"
+      },
+      "set_guild_application_command_permissions": {
+        "method": "PUT",
+        "path": "/applications/application_id%20test/guilds/guild_id%20test/commands/command_id%20test/permissions",
+        "status": 200,
+        "requestType": "SetGuildApplicationCommandPermissionsRequest",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"application_id\":\"42\",\"guild_id\":\"42\",\"permissions\":[]}"
+      },
+      "sync_guild_template": {
+        "method": "PUT",
+        "path": "/guilds/guild_id%20test/templates/code%20test",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"code\":\"42\",\"name\":\"42\",\"description\":\"42\",\"usage_count\":1,\"creator_id\":\"42\",\"creator\":{\"id\":\"42\",\"username\":\"42\",\"avatar\":\"42\",\"discriminator\":\"42\",\"public_flags\":1,\"flags\":1,\"global_name\":\"42\",\"primary_guild\":{\"identity_guild_id\":\"42\",\"identity_enabled\":true,\"tag\":\"42\",\"badge\":\"42\"}},\"created_at\":\"2026-01-01T00:00:00\\u002B00:00\",\"updated_at\":\"2026-01-01T00:00:00\\u002B00:00\",\"source_guild_id\":\"42\",\"serialized_source_guild\":{\"name\":\"42\",\"description\":\"42\",\"region\":\"42\",\"verification_level\":0,\"default_message_notifications\":0,\"explicit_content_filter\":0,\"preferred_locale\":\"ar\",\"afk_channel_id\":\"42\",\"afk_timeout\":60,\"system_channel_id\":\"42\",\"system_channel_flags\":1,\"roles\":[],\"channels\":[]},\"is_dirty\":true}"
+      },
+      "thread_search": {
+        "method": "GET",
+        "path": "/channels/channel_id%20test/threads/search",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"threads\":[],\"members\":[],\"has_more\":true,\"total_results\":1}"
+      },
+      "trigger_typing_indicator": {
+        "method": "POST",
+        "path": "/channels/channel_id%20test/typing",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{}"
+      },
+      "unban_user_from_guild": {
+        "method": "DELETE",
+        "path": "/guilds/guild_id%20test/bans/user_id%20test",
+        "status": 204,
+        "requestType": "Object",
+        "requestJson": "{}"
+      },
+      "update_application": {
+        "method": "PATCH",
+        "path": "/applications/application_id%20test",
+        "status": 200,
+        "requestType": "ApplicationUpdateFormPartial",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"name\":\"42\",\"icon\":\"42\",\"description\":\"42\",\"type\":4,\"flags\":1,\"flags_new\":\"42\",\"verify_key\":\"42\",\"redirect_uris\":[],\"interactions_endpoint_url\":\"https://example.com/\",\"role_connections_verification_url\":\"https://example.com/\",\"owner\":{\"id\":\"42\",\"username\":\"42\",\"avatar\":\"42\",\"discriminator\":\"42\",\"public_flags\":1,\"flags\":1,\"global_name\":\"42\",\"primary_guild\":{\"identity_guild_id\":\"42\",\"identity_enabled\":true,\"tag\":\"42\",\"badge\":\"42\"}},\"approximate_guild_count\":1,\"approximate_user_install_count\":1,\"approximate_user_authorization_count\":1,\"explicit_content_filter\":0,\"team\":{\"id\":\"42\",\"icon\":\"42\",\"name\":\"42\",\"owner_user_id\":\"42\",\"members\":[]},\"eligible_oauth2_scopes\":[]}"
+      },
+      "update_application_command": {
+        "method": "PATCH",
+        "path": "/applications/application_id%20test/commands/command_id%20test",
+        "status": 200,
+        "requestType": "ApplicationCommandPatchRequestPartial",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"application_id\":\"42\",\"version\":\"42\",\"default_member_permissions\":\"42\",\"type\":1,\"name\":\"42\",\"description\":\"42\"}"
+      },
+      "update_application_emoji": {
+        "method": "PATCH",
+        "path": "/applications/application_id%20test/emojis/emoji_id%20test",
+        "status": 200,
+        "requestType": "UpdateApplicationEmojiRequest",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"name\":\"42\",\"roles\":[],\"require_colons\":true,\"managed\":true,\"animated\":true,\"available\":true}"
+      },
+      "update_application_role_connections_metadata": {
+        "method": "PUT",
+        "path": "/applications/application_id%20test/role-connections/metadata",
+        "status": 200,
+        "requestType": "List<ApplicationRoleConnectionsMetadataItemRequest>",
+        "requestJson": "[]",
+        "responseType": "application/json",
+        "responseBody": "[]"
+      },
+      "update_application_user_role_connection": {
+        "method": "PUT",
+        "path": "/users/@me/applications/application_id%20test/role-connection",
+        "status": 200,
+        "requestType": "UpdateApplicationUserRoleConnectionRequest",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{}"
+      },
+      "update_auto_moderation_rule": {
+        "method": "PATCH",
+        "path": "/guilds/guild_id%20test/auto-moderation/rules/rule_id%20test",
+        "status": 200,
+        "requestType": "DefaultKeywordListUpsertRequestPartial",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"guild_id\":\"42\",\"creator_id\":\"42\",\"name\":\"42\",\"event_type\":1,\"actions\":[],\"trigger_type\":4,\"enabled\":true,\"exempt_roles\":[],\"exempt_channels\":[],\"trigger_metadata\":{\"allow_list\":[],\"presets\":[]}}"
+      },
+      "update_channel": {
+        "method": "PATCH",
+        "path": "/channels/channel_id%20test",
+        "status": 200,
+        "requestType": "UpdateDMRequestPartial",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"type\":0,\"flags\":1,\"guild_id\":\"42\",\"name\":\"42\",\"position\":1}"
+      },
+      "update_guild": {
+        "method": "PATCH",
+        "path": "/guilds/guild_id%20test",
+        "status": 200,
+        "requestType": "GuildPatchRequestPartial",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"name\":\"42\",\"icon\":\"42\",\"description\":\"42\",\"home_header\":\"42\",\"splash\":\"42\",\"discovery_splash\":\"42\",\"features\":[],\"banner\":\"42\",\"owner_id\":\"42\",\"application_id\":\"42\",\"region\":\"42\",\"afk_channel_id\":\"42\",\"afk_timeout\":60,\"system_channel_id\":\"42\",\"system_channel_flags\":1,\"widget_enabled\":true,\"widget_channel_id\":\"42\",\"verification_level\":0,\"roles\":[],\"default_message_notifications\":0,\"mfa_level\":0,\"explicit_content_filter\":0,\"max_presences\":1,\"max_members\":1,\"max_stage_video_channel_users\":1,\"max_video_channel_users\":1,\"vanity_url_code\":\"42\",\"premium_tier\":0,\"premium_subscription_count\":1,\"preferred_locale\":\"ar\",\"rules_channel_id\":\"42\",\"safety_alerts_channel_id\":\"42\",\"public_updates_channel_id\":\"42\",\"premium_progress_bar_enabled\":true,\"nsfw\":true,\"nsfw_level\":0,\"emojis\":[],\"stickers\":[],\"incidents_data\":{\"invites_disabled_until\":\"2026-01-01T00:00:00\\u002B00:00\",\"dms_disabled_until\":\"2026-01-01T00:00:00\\u002B00:00\"}}"
+      },
+      "update_guild_application_command": {
+        "method": "PATCH",
+        "path": "/applications/application_id%20test/guilds/guild_id%20test/commands/command_id%20test",
+        "status": 200,
+        "requestType": "ApplicationCommandPatchRequestPartial",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"application_id\":\"42\",\"version\":\"42\",\"default_member_permissions\":\"42\",\"type\":1,\"name\":\"42\",\"description\":\"42\"}"
+      },
+      "update_guild_emoji": {
+        "method": "PATCH",
+        "path": "/guilds/guild_id%20test/emojis/emoji_id%20test",
+        "status": 200,
+        "requestType": "UpdateGuildEmojiRequest",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"name\":\"42\",\"roles\":[],\"require_colons\":true,\"managed\":true,\"animated\":true,\"available\":true}"
+      },
+      "update_guild_incident_actions": {
+        "method": "PUT",
+        "path": "/guilds/guild_id%20test/incident-actions",
+        "status": 200,
+        "requestType": "GuildIncidentActionsRequest",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"invites_disabled_until\":\"2026-01-01T00:00:00\\u002B00:00\",\"dms_disabled_until\":\"2026-01-01T00:00:00\\u002B00:00\"}"
+      },
+      "update_guild_member": {
+        "method": "PATCH",
+        "path": "/guilds/guild_id%20test/members/user_id%20test",
+        "status": 200,
+        "requestType": "UpdateGuildMemberRequest",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"avatar\":\"42\",\"banner\":\"42\",\"communication_disabled_until\":\"2026-01-01T00:00:00\\u002B00:00\",\"flags\":1,\"joined_at\":\"2026-01-01T00:00:00\\u002B00:00\",\"nick\":\"42\",\"pending\":true,\"premium_since\":\"2026-01-01T00:00:00\\u002B00:00\",\"roles\":[],\"user\":{\"id\":\"42\",\"username\":\"42\",\"avatar\":\"42\",\"discriminator\":\"42\",\"public_flags\":1,\"flags\":1,\"global_name\":\"42\",\"primary_guild\":{\"identity_guild_id\":\"42\",\"identity_enabled\":true,\"tag\":\"42\",\"badge\":\"42\"}},\"mute\":true,\"deaf\":true}"
+      },
+      "update_guild_role": {
+        "method": "PATCH",
+        "path": "/guilds/guild_id%20test/roles/role_id%20test",
+        "status": 200,
+        "requestType": "UpdateRoleRequestPartial",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"name\":\"42\",\"permissions\":\"42\",\"position\":1,\"color\":1,\"colors\":{\"primary_color\":1,\"secondary_color\":1,\"tertiary_color\":1},\"hoist\":true,\"managed\":true,\"mentionable\":true,\"icon\":\"42\",\"unicode_emoji\":\"42\",\"flags\":1}"
+      },
+      "update_guild_scheduled_event": {
+        "method": "PATCH",
+        "path": "/guilds/guild_id%20test/scheduled-events/guild_scheduled_event_id%20test",
+        "status": 200,
+        "requestType": "ExternalScheduledEventPatchRequestPartial",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"guild_id\":\"42\",\"name\":\"42\",\"description\":\"42\",\"channel_id\":\"42\",\"creator_id\":\"42\",\"image\":\"42\",\"scheduled_start_time\":\"2026-01-01T00:00:00\\u002B00:00\",\"scheduled_end_time\":\"2026-01-01T00:00:00\\u002B00:00\",\"status\":1,\"entity_type\":3,\"entity_id\":\"42\",\"recurrence_rule\":{\"start\":\"2026-01-01T00:00:00\\u002B00:00\",\"frequency\":3,\"interval\":1,\"by_weekday\":[],\"by_n_weekday\":[],\"by_month\":[],\"by_month_day\":[]},\"privacy_level\":2,\"guild_scheduled_event_exceptions\":[],\"entity_metadata\":{\"location\":\"42\"}}"
+      },
+      "update_guild_scheduled_event_exception": {
+        "method": "PATCH",
+        "path": "/guilds/guild_id%20test/scheduled-events/guild_scheduled_event_id%20test/exceptions/exception_id%20test",
+        "status": 200,
+        "requestType": "GuildScheduledEventExceptionPatchRequestPartial",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"event_id\":\"42\",\"event_exception_id\":\"42\",\"scheduled_start_time\":\"2026-01-01T00:00:00\\u002B00:00\",\"scheduled_end_time\":\"2026-01-01T00:00:00\\u002B00:00\",\"is_canceled\":true}"
+      },
+      "update_guild_soundboard_sound": {
+        "method": "PATCH",
+        "path": "/guilds/guild_id%20test/soundboard-sounds/sound_id%20test",
+        "status": 200,
+        "requestType": "SoundboardPatchRequestPartial",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"name\":\"42\",\"sound_id\":\"42\",\"volume\":1,\"emoji_id\":\"42\",\"emoji_name\":\"42\",\"available\":true}"
+      },
+      "update_guild_sticker": {
+        "method": "PATCH",
+        "path": "/guilds/guild_id%20test/stickers/sticker_id%20test",
+        "status": 200,
+        "requestType": "UpdateGuildStickerRequest",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"name\":\"42\",\"tags\":\"42\",\"type\":2,\"format_type\":1,\"description\":\"42\",\"available\":true,\"guild_id\":\"42\"}"
+      },
+      "update_guild_template": {
+        "method": "PATCH",
+        "path": "/guilds/guild_id%20test/templates/code%20test",
+        "status": 200,
+        "requestType": "UpdateGuildTemplateRequest",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"code\":\"42\",\"name\":\"42\",\"description\":\"42\",\"usage_count\":1,\"creator_id\":\"42\",\"creator\":{\"id\":\"42\",\"username\":\"42\",\"avatar\":\"42\",\"discriminator\":\"42\",\"public_flags\":1,\"flags\":1,\"global_name\":\"42\",\"primary_guild\":{\"identity_guild_id\":\"42\",\"identity_enabled\":true,\"tag\":\"42\",\"badge\":\"42\"}},\"created_at\":\"2026-01-01T00:00:00\\u002B00:00\",\"updated_at\":\"2026-01-01T00:00:00\\u002B00:00\",\"source_guild_id\":\"42\",\"serialized_source_guild\":{\"name\":\"42\",\"description\":\"42\",\"region\":\"42\",\"verification_level\":0,\"default_message_notifications\":0,\"explicit_content_filter\":0,\"preferred_locale\":\"ar\",\"afk_channel_id\":\"42\",\"afk_timeout\":60,\"system_channel_id\":\"42\",\"system_channel_flags\":1,\"roles\":[],\"channels\":[]},\"is_dirty\":true}"
+      },
+      "update_guild_welcome_screen": {
+        "method": "PATCH",
+        "path": "/guilds/guild_id%20test/welcome-screen",
+        "status": 200,
+        "requestType": "WelcomeScreenPatchRequestPartial",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"description\":\"42\",\"welcome_channels\":[]}"
+      },
+      "update_guild_widget_settings": {
+        "method": "PATCH",
+        "path": "/guilds/guild_id%20test/widget",
+        "status": 200,
+        "requestType": "UpdateGuildWidgetSettingsRequest",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"enabled\":true,\"channel_id\":\"42\"}"
+      },
+      "update_invite_target_users": {
+        "method": "PUT",
+        "path": "/invites/code%20test/target-users",
+        "status": 204,
+        "filePart": "target_users_file"
+      },
+      "update_lobby_message_external_moderation_metadata": {
+        "method": "PUT",
+        "path": "/lobbies/lobby_id%20test/messages/message_id%20test/moderation-metadata",
+        "status": 204,
+        "requestType": "Dictionary<string, string>",
+        "requestJson": "{}"
+      },
+      "update_message": {
+        "method": "PATCH",
+        "path": "/channels/channel_id%20test/messages/message_id%20test",
+        "status": 200,
+        "requestType": "MessageEditRequestPartial",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"type\":0,\"content\":\"42\",\"mentions\":[],\"mention_roles\":[],\"attachments\":[],\"embeds\":[],\"timestamp\":\"2026-01-01T00:00:00\\u002B00:00\",\"edited_timestamp\":\"2026-01-01T00:00:00\\u002B00:00\",\"flags\":1,\"components\":[],\"id\":\"42\",\"channel_id\":\"42\",\"author\":{\"id\":\"42\",\"username\":\"42\",\"avatar\":\"42\",\"discriminator\":\"42\",\"public_flags\":1,\"flags\":1,\"global_name\":\"42\",\"primary_guild\":{\"identity_guild_id\":\"42\",\"identity_enabled\":true,\"tag\":\"42\",\"badge\":\"42\"}},\"pinned\":true,\"mention_everyone\":true,\"tts\":true}"
+      },
+      "update_my_application": {
+        "method": "PATCH",
+        "path": "/applications/@me",
+        "status": 200,
+        "requestType": "ApplicationUpdateFormPartial",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"name\":\"42\",\"icon\":\"42\",\"description\":\"42\",\"type\":4,\"flags\":1,\"flags_new\":\"42\",\"verify_key\":\"42\",\"redirect_uris\":[],\"interactions_endpoint_url\":\"https://example.com/\",\"role_connections_verification_url\":\"https://example.com/\",\"owner\":{\"id\":\"42\",\"username\":\"42\",\"avatar\":\"42\",\"discriminator\":\"42\",\"public_flags\":1,\"flags\":1,\"global_name\":\"42\",\"primary_guild\":{\"identity_guild_id\":\"42\",\"identity_enabled\":true,\"tag\":\"42\",\"badge\":\"42\"}},\"approximate_guild_count\":1,\"approximate_user_install_count\":1,\"approximate_user_authorization_count\":1,\"explicit_content_filter\":0,\"team\":{\"id\":\"42\",\"icon\":\"42\",\"name\":\"42\",\"owner_user_id\":\"42\",\"members\":[]},\"eligible_oauth2_scopes\":[]}"
+      },
+      "update_my_guild_member": {
+        "method": "PATCH",
+        "path": "/guilds/guild_id%20test/members/@me",
+        "status": 200,
+        "requestType": "UpdateMyGuildMemberRequest",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"avatar\":\"42\",\"banner\":\"42\",\"communication_disabled_until\":\"2026-01-01T00:00:00\\u002B00:00\",\"flags\":1,\"joined_at\":\"2026-01-01T00:00:00\\u002B00:00\",\"nick\":\"42\",\"pending\":true,\"premium_since\":\"2026-01-01T00:00:00\\u002B00:00\",\"roles\":[],\"user\":{\"id\":\"42\",\"username\":\"42\",\"avatar\":\"42\",\"discriminator\":\"42\",\"public_flags\":1,\"flags\":1,\"global_name\":\"42\",\"primary_guild\":{\"identity_guild_id\":\"42\",\"identity_enabled\":true,\"tag\":\"42\",\"badge\":\"42\"}},\"mute\":true,\"deaf\":true}"
+      },
+      "update_my_user": {
+        "method": "PATCH",
+        "path": "/users/@me",
+        "status": 200,
+        "requestType": "BotAccountPatchRequest",
+        "requestJson": "{\"username\":\"42\"}",
+        "responseType": "application/json",
+        "responseBody": "{\"id\":\"42\",\"username\":\"42\",\"avatar\":\"42\",\"discriminator\":\"42\",\"public_flags\":1,\"flags\":1,\"global_name\":\"42\",\"mfa_enabled\":true,\"locale\":\"ar\"}"
+      },
+      "update_original_webhook_message": {
+        "method": "PATCH",
+        "path": "/webhooks/webhook_id%20test/webhook_token%20test/messages/@original",
+        "status": 200,
+        "requestType": "IncomingWebhookUpdateRequestPartial",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"type\":0,\"content\":\"42\",\"mentions\":[],\"mention_roles\":[],\"attachments\":[],\"embeds\":[],\"timestamp\":\"2026-01-01T00:00:00\\u002B00:00\",\"edited_timestamp\":\"2026-01-01T00:00:00\\u002B00:00\",\"flags\":1,\"components\":[],\"id\":\"42\",\"channel_id\":\"42\",\"author\":{\"id\":\"42\",\"username\":\"42\",\"avatar\":\"42\",\"discriminator\":\"42\",\"public_flags\":1,\"flags\":1,\"global_name\":\"42\",\"primary_guild\":{\"identity_guild_id\":\"42\",\"identity_enabled\":true,\"tag\":\"42\",\"badge\":\"42\"}},\"pinned\":true,\"mention_everyone\":true,\"tts\":true}"
+      },
+      "update_self_voice_state": {
+        "method": "PATCH",
+        "path": "/guilds/guild_id%20test/voice-states/@me",
+        "status": 204,
+        "requestType": "UpdateSelfVoiceStateRequestPartial",
+        "requestJson": "{}"
+      },
+      "update_stage_instance": {
+        "method": "PATCH",
+        "path": "/stage-instances/channel_id%20test",
+        "status": 200,
+        "requestType": "UpdateStageInstanceRequest",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"guild_id\":\"42\",\"channel_id\":\"42\",\"topic\":\"42\",\"privacy_level\":1,\"id\":\"42\",\"discoverable_disabled\":true,\"guild_scheduled_event_id\":\"42\"}"
+      },
+      "update_user_message_external_moderation_metadata": {
+        "method": "PUT",
+        "path": "/partner-sdk/dms/user_id_1%20test/user_id_2%20test/messages/message_id%20test/moderation-metadata",
+        "status": 204,
+        "requestType": "Dictionary<string, string>",
+        "requestJson": "{}"
+      },
+      "update_voice_channel_status": {
+        "method": "PUT",
+        "path": "/channels/channel_id%20test/voice-status",
+        "status": 204,
+        "requestType": "UpdateVoiceChannelStatusRequest",
+        "requestJson": "{}"
+      },
+      "update_voice_state": {
+        "method": "PATCH",
+        "path": "/guilds/guild_id%20test/voice-states/user_id%20test",
+        "status": 204,
+        "requestType": "UpdateVoiceStateRequestPartial",
+        "requestJson": "{}"
+      },
+      "update_webhook": {
+        "method": "PATCH",
+        "path": "/webhooks/webhook_id%20test",
+        "status": 200,
+        "requestType": "UpdateWebhookRequest",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"application_id\":\"42\",\"avatar\":\"42\",\"channel_id\":\"42\",\"id\":\"42\",\"name\":\"42\",\"type\":3}"
+      },
+      "update_webhook_by_token": {
+        "method": "PATCH",
+        "path": "/webhooks/webhook_id%20test/webhook_token%20test",
+        "status": 200,
+        "requestType": "UpdateWebhookByTokenRequest",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"application_id\":\"42\",\"avatar\":\"42\",\"channel_id\":\"42\",\"id\":\"42\",\"name\":\"42\",\"type\":3}"
+      },
+      "update_webhook_message": {
+        "method": "PATCH",
+        "path": "/webhooks/webhook_id%20test/webhook_token%20test/messages/message_id%20test",
+        "status": 200,
+        "requestType": "IncomingWebhookUpdateRequestPartial",
+        "requestJson": "{}",
+        "responseType": "application/json",
+        "responseBody": "{\"type\":0,\"content\":\"42\",\"mentions\":[],\"mention_roles\":[],\"attachments\":[],\"embeds\":[],\"timestamp\":\"2026-01-01T00:00:00\\u002B00:00\",\"edited_timestamp\":\"2026-01-01T00:00:00\\u002B00:00\",\"flags\":1,\"components\":[],\"id\":\"42\",\"channel_id\":\"42\",\"author\":{\"id\":\"42\",\"username\":\"42\",\"avatar\":\"42\",\"discriminator\":\"42\",\"public_flags\":1,\"flags\":1,\"global_name\":\"42\",\"primary_guild\":{\"identity_guild_id\":\"42\",\"identity_enabled\":true,\"tag\":\"42\",\"badge\":\"42\"}},\"pinned\":true,\"mention_everyone\":true,\"tts\":true}"
+      },
+      "upload_application_attachment": {
+        "method": "POST",
+        "path": "/applications/application_id%20test/attachment",
+        "status": 200,
+        "responseType": "application/json",
+        "responseBody": "{\"attachment\":{\"id\":\"42\",\"filename\":\"42\",\"size\":1,\"url\":\"https://example.com/\",\"proxy_url\":\"https://example.com/\"}}",
+        "filePart": "file"
+      }
+    }
+  },
+  "files": {
+    "contractTests.hbs": {
+      "templateType": "SupportingFiles",
+      "folder": "tests/DiscordClient.Tests/Gen",
+      "destinationFilename": "DiscordRestContractTests.g.cs"
+    }
+  }
+}
