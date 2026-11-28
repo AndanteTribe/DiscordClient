@@ -9,7 +9,13 @@
         <OutputType>Library</OutputType>
         <Version>0.1.0</Version>
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    </PropertyGroup>
 
+    <PropertyGroup Condition="'$(TargetFramework)' != 'netstandard2.1'">
+        <IsAotCompatible>true</IsAotCompatible>
+    </PropertyGroup>
+
+    <PropertyGroup>
         <!-- NuGet Packaging -->
         <PackageId>AndanteTribe.DiscordClient</PackageId>
         <PackageVersion>$(Version)</PackageVersion>

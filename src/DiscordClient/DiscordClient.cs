@@ -1,5 +1,4 @@
 using System.Diagnostics;
-using System.Diagnostics.CodeAnalysis;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Runtime.CompilerServices;
@@ -177,7 +176,8 @@ public partial class DiscordClient : IDisposable
                 }
                 catch (HttpRequestException e)
                 {
-                    ThrowDiscordApiException(e.Message, response.StatusCode, response.Content);
+                    ThrowIfResponseHasDetails(e.Message, response.StatusCode, response.Content);
+                    throw;
                 }
             }
             catch (OperationCanceledException e) when (timeoutTokenSource.IsCancellationRequested)
@@ -203,9 +203,8 @@ public partial class DiscordClient : IDisposable
         throw new InvalidOperationException("MaxRetries must be greater than zero.");
     }
 
-    [DoesNotReturn]
     [MethodImpl(MethodImplOptions.NoInlining)]
-    partial void ThrowDiscordApiException(string message, HttpStatusCode statusCode, HttpContent? content);
+    partial void ThrowIfResponseHasDetails(string message, HttpStatusCode statusCode, HttpContent? content);
 
     /// <inheritdoc />
     public void Dispose()

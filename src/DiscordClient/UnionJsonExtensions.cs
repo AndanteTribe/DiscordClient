@@ -65,7 +65,7 @@ internal static class UnionJsonExtensions
 
         try
         {
-            value = JsonSerializer.Deserialize<T>(ref propertyReader, options);
+            value = JsonSerializer.Deserialize<T>(ref propertyReader, options.GetTypeInfo<T>());
         }
         catch (JsonException ex)
         {
@@ -116,7 +116,7 @@ internal static class UnionJsonExtensions
         }
         else
         {
-            JsonSerializer.Serialize(writer, value, value.GetType(), options);
+            JsonSerializer.Serialize(writer, value, options.GetTypeInfo(value.GetType()));
         }
     }
 }
