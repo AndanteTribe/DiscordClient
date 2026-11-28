@@ -48,8 +48,7 @@ public partial class DiscordClient : IInvitesApi
             var user_id = Uri.EscapeDataString(userIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/invites/{code}/target-users/{user_id}");
             uri = route.ToString();
-        }
-        using var response = await SendCoreAsync(HttpMethod.Put, uri, cancellationToken).ConfigureAwait(false);
+        }        using var response = await SendCoreAsync(HttpMethod.Put, uri, cancellationToken).ConfigureAwait(false);
     }
 
     async ValueTask IInvitesApi.BulkAddInviteTargetUsersAsync(string codeRaw, BulkAddInviteTargetUsersRequest bulkAddInviteTargetUsersRequest, CancellationToken cancellationToken)
@@ -60,8 +59,7 @@ public partial class DiscordClient : IInvitesApi
             var code = Uri.EscapeDataString(codeRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/invites/{code}/target-users/bulk-add");
             uri = route.ToString();
-        }
-        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<BulkAddInviteTargetUsersRequest>();
+        }        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<BulkAddInviteTargetUsersRequest>();
         using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(bulkAddInviteTargetUsersRequest, requestTypeInfo));
         requestContent.Headers.Add("Content-Type", "application/json");
         using var response = await SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
@@ -75,8 +73,7 @@ public partial class DiscordClient : IInvitesApi
             var code = Uri.EscapeDataString(codeRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/invites/{code}/target-users/bulk-delete");
             uri = route.ToString();
-        }
-        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<BulkRemoveInviteTargetUsersRequest>();
+        }        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<BulkRemoveInviteTargetUsersRequest>();
         using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(bulkRemoveInviteTargetUsersRequest, requestTypeInfo));
         requestContent.Headers.Add("Content-Type", "application/json");
         using var response = await SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
@@ -90,8 +87,7 @@ public partial class DiscordClient : IInvitesApi
             var code = Uri.EscapeDataString(codeRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/invites/{code}/target-users");
             uri = route.ToString();
-        }
-        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+        }        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
         return await response.Content.ReadAsStringAsync().ConfigureAwait(false);
     }
 
@@ -103,8 +99,7 @@ public partial class DiscordClient : IInvitesApi
             var code = Uri.EscapeDataString(codeRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/invites/{code}/target-users/job-status");
             uri = route.ToString();
-        }
-        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+        }        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
         var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
         var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<TargetUsersJobStatusResponse>();
         return (await JsonSerializer.DeserializeAsync<TargetUsersJobStatusResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
@@ -147,8 +142,7 @@ public partial class DiscordClient : IInvitesApi
                 separator = '&';
             }
             uri = route.ToString();
-        }
-        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+        }        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
         var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
         var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<CreateChannelInvite200Response>();
         return (await JsonSerializer.DeserializeAsync<CreateChannelInvite200Response>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
@@ -162,8 +156,7 @@ public partial class DiscordClient : IInvitesApi
             var code = Uri.EscapeDataString(codeRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/invites/{code}");
             uri = route.ToString();
-        }
-        using var response = await SendCoreAsync(HttpMethod.Delete, uri, cancellationToken).ConfigureAwait(false);
+        }        using var response = await SendCoreAsync(HttpMethod.Delete, uri, cancellationToken).ConfigureAwait(false);
         var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
         var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<CreateChannelInvite200Response>();
         return (await JsonSerializer.DeserializeAsync<CreateChannelInvite200Response>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
@@ -178,8 +171,7 @@ public partial class DiscordClient : IInvitesApi
             var user_id = Uri.EscapeDataString(userIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/invites/{code}/target-users/{user_id}");
             uri = route.ToString();
-        }
-        using var response = await SendCoreAsync(HttpMethod.Delete, uri, cancellationToken).ConfigureAwait(false);
+        }        using var response = await SendCoreAsync(HttpMethod.Delete, uri, cancellationToken).ConfigureAwait(false);
     }
 
 }

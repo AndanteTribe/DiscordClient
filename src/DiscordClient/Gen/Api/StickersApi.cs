@@ -26,8 +26,7 @@ public partial class DiscordClient : IStickersApi
             var sticker_id = Uri.EscapeDataString(stickerIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/stickers/{sticker_id}");
             uri = route.ToString();
-        }
-        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+        }        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
         var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
         var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<GetSticker200Response>();
         return (await JsonSerializer.DeserializeAsync<GetSticker200Response>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;

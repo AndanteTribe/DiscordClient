@@ -65,7 +65,6 @@ public partial record CreateOrJoinLobbyRequest
         /// </summary>
         NUMBER_1 = 1
         }
-
     /// <summary>
     /// Flags
     /// </summary>

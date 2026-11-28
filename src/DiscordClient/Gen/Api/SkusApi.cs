@@ -38,8 +38,7 @@ public partial class DiscordClient : ISkusApi
                 separator = '&';
             }
             uri = route.ToString();
-        }
-        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+        }        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
         var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
         var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<SubscriptionResponse>();
         return (await JsonSerializer.DeserializeAsync<SubscriptionResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
@@ -82,8 +81,7 @@ public partial class DiscordClient : ISkusApi
                 separator = '&';
             }
             uri = route.ToString();
-        }
-        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+        }        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
         var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
         var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<List<SubscriptionResponse>>();
         return (await JsonSerializer.DeserializeAsync<List<SubscriptionResponse>>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
