@@ -53,7 +53,18 @@ public partial union {{op.operationId}}Result({{#if (lt op.returnType other.data
         }
 
         public override void Write(Utf8JsonWriter writer, {{op.operationId}}Result value, JsonSerializerOptions options)
-            => writer.WriteUnion(value, options);
+        {
+            switch (value.Value)
+            {
+                {{> unionWriteCase candidate=op.returnType}}
+                {{> unionWriteCase candidate=other.dataType}}
+                case null:
+                    writer.WriteNullValue();
+                    break;
+                default:
+                    throw new JsonException("Unexpected {{op.operationId}}Result case.");
+            }
+        }
     }
 }
 {{/with~}}

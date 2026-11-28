@@ -105,18 +105,4 @@ internal static class UnionJsonExtensions
             return propertyReader;
         }
     }
-
-    internal static void WriteUnion<TUnion>(this Utf8JsonWriter writer, TUnion union, JsonSerializerOptions options)
-        where TUnion : struct, IUnion
-    {
-        var value = union.Value;
-        if (value is null)
-        {
-            writer.WriteNullValue();
-        }
-        else
-        {
-            JsonSerializer.Serialize(writer, value, options.GetTypeInfo(value.GetType()));
-        }
-    }
 }

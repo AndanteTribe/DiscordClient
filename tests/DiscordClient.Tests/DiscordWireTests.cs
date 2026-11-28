@@ -51,6 +51,16 @@ public class DiscordWireTests
         Assert.Equal("news", Assert.IsType<IncomingWebhookRequestPartial>(value.Value).Username);
     }
 
+    private sealed record DerivedWebhookRequest(string Extra) : IncomingWebhookRequestPartial;
+
+    [Fact]
+    public void DerivedWebhookRequestWritesOnlyDeclaredCaseProperties()
+    {
+        var request = new ExecuteWebhookRequest(new DerivedWebhookRequest("local") { Username = "news" });
+        var json = JsonSerializer.Serialize(request, DiscordClientJsonSerializerContext.Default.ExecuteWebhookRequest);
+        Assert.Equal("""{"username":"news"}""", json);
+    }
+
     [Theory]
     [InlineData("""{"max_age":0}""", 0)]
     [InlineData("""{"max_age":2592001}""", 2592001)]

@@ -169,7 +169,19 @@ public partial union {{m.classname}}
         }
 
         public override void Write(Utf8JsonWriter writer, {{m.classname}} value, JsonSerializerOptions options)
-            => writer.WriteUnion(value, options);
+        {
+            switch (value.Value)
+            {
+                {{~#each cases as |candidate|}}
+                {{> unionWriteCase candidate=candidate}}
+                {{~/each}}
+                case null:
+                    writer.WriteNullValue();
+                    break;
+                default:
+                    throw new JsonException("Unexpected {{m.classname}} case.");
+            }
+        }
     }
 }
 
