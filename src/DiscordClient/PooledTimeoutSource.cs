@@ -6,6 +6,7 @@ namespace AndanteTribe.Api.Discord;
 
 internal sealed class PooledTimeoutSource : IDisposable
 {
+    private readonly object _gate = new();
     private Timer? _timer;
     private long _deadline = Timeout.Infinite;
     private bool _canceling;
@@ -16,12 +17,12 @@ internal sealed class PooledTimeoutSource : IDisposable
 
     public void CancelAfter(TimeSpan timeout)
     {
-        lock (this)
+        lock (_gate)
         {
             if (timeout == Timeout.InfiniteTimeSpan)
             {
                 _deadline = Timeout.Infinite;
-                _ = (_timer?.Change(Timeout.Infinite, Timeout.Infinite));
+                _ = _timer?.Change(Timeout.Infinite, Timeout.Infinite);
                 return;
             }
 
@@ -48,7 +49,7 @@ internal sealed class PooledTimeoutSource : IDisposable
 
     private void OnTimer()
     {
-        lock (this)
+        lock (_gate)
         {
             if (_deadline == Timeout.Infinite)
             {
@@ -73,7 +74,7 @@ internal sealed class PooledTimeoutSource : IDisposable
         }
         finally
         {
-            lock (this)
+            lock (_gate)
             {
                 _canceling = false;
                 if (_timer is null)
@@ -87,7 +88,7 @@ internal sealed class PooledTimeoutSource : IDisposable
 
     public bool TryReset()
     {
-        lock (this)
+        lock (_gate)
         {
             if (_canceling || Source.IsCancellationRequested)
             {
@@ -95,14 +96,14 @@ internal sealed class PooledTimeoutSource : IDisposable
             }
 
             _deadline = Timeout.Infinite;
-            _ = (_timer?.Change(Timeout.Infinite, Timeout.Infinite));
+            _ = _timer?.Change(Timeout.Infinite, Timeout.Infinite);
             return true;
         }
     }
 
     public void Dispose()
     {
-        lock (this)
+        lock (_gate)
         {
             _deadline = Timeout.Infinite;
             _timer?.Dispose();

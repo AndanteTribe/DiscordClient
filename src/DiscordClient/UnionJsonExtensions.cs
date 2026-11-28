@@ -86,12 +86,9 @@ internal static class UnionJsonExtensions
         static Utf8JsonReader FindPropertyCore(Utf8JsonReader reader, scoped ReadOnlySpan<byte> propertyName, JsonSerializerOptions options)
         {
             var propertyReader = default(Utf8JsonReader);
-            string? name = null;
             while (reader.Read() && reader.TokenType == JsonTokenType.PropertyName)
             {
-                var isMatch = reader.ValueTextEquals(propertyName)
-                              || (options.PropertyNameCaseInsensitive
-                                  && string.Equals(reader.GetString(), name ??= Encoding.UTF8.GetString(propertyName), StringComparison.OrdinalIgnoreCase));
+                var isMatch = reader.ValueTextEquals(propertyName);
                 if (!reader.Read())
                 {
                     throw new JsonException();
