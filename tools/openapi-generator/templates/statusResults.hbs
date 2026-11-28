@@ -56,8 +56,8 @@ public partial union {{op.operationId}}Result({{#if (lt op.returnType other.data
         {
             switch (value.Value)
             {
-                {{> unionWriteCase candidate=op.returnType}}
-                {{> unionWriteCase candidate=other.dataType}}
+{{> unionWriteCase candidate=op.returnType}}
+{{> unionWriteCase candidate=other.dataType}}
                 case null:
                     writer.WriteNullValue();
                     break;
