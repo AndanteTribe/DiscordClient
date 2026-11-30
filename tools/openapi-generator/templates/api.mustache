@@ -30,9 +30,13 @@ public partial class {{clientClassName}} : I{{classname}}
 
     {{#operation}}
     {{^hasFormParams}}
-    async ValueTask{{#returnType}}<{{>apiResultType}}>{{/returnType}} I{{classname}}.{{operationId}}Async({{#allParams}}{{#isFile}}{{clientPackage}}.FileParameter{{/isFile}}{{^isFile}}{{{dataType}}}{{/isFile}}{{>NullConditionalProperty}} {{paramName}}{{#isPathParam}}Raw{{/isPathParam}}, {{/allParams}}CancellationToken cancellationToken)
+    ValueTask{{#returnType}}<{{>apiResultType}}>{{/returnType}} I{{classname}}.{{operationId}}Async({{#allParams}}{{#isFile}}{{clientPackage}}.FileParameter{{/isFile}}{{^isFile}}{{{dataType}}}{{/isFile}}{{>NullConditionalProperty}} {{paramName}}{{#isPathParam}}Raw{{/isPathParam}}, {{/allParams}}CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask{{#returnType}}<{{>apiResultType}}>{{/returnType}}(Task.FromCanceled{{#returnType}}<{{>apiResultType}}>{{/returnType}}(cancellationToken));
+        }
+
         {{#hasQueryParams}}
 {{>apiUri}}
         {{/hasQueryParams}}
@@ -44,74 +48,19 @@ public partial class {{clientClassName}} : I{{classname}}
         const string uri = "{{{basePath}}}{{{path}}}";
         {{/hasPathParams}}
         {{/hasQueryParams}}
-        {{#bodyParam}}
-        var requestTypeInfo = {{clientClassName}}JsonSerializerContext.Default.Options.GetTypeInfo<{{{dataType}}}{{>NullConditionalProperty}}>();
-        using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes({{paramName}}, requestTypeInfo));
-        requestContent.Headers.Add("Content-Type", "application/json");
-        {{/bodyParam}}
-        using var response = await SendCoreAsync(HttpMethod.{{#lambda.titlecase}}{{#lambda.lowercase}}{{httpMethod}}{{/lambda.lowercase}}{{/lambda.titlecase}}, uri, {{#bodyParam}}requestContent, {{/bodyParam}}cancellationToken).ConfigureAwait(false);
+
+        {{^returnType}}
+        {{^hasBodyParam}}
+        return SendCoreAsync(HttpMethod.{{#lambda.titlecase}}{{#lambda.lowercase}}{{httpMethod}}{{/lambda.lowercase}}{{/lambda.titlecase}}, uri, content: null, disposeResponse: true, cancellationToken).AsValueTask();
+        {{/hasBodyParam}}
+        {{#hasBodyParam}}
+{{>apiSend}}
+
+        {{/hasBodyParam}}
+        {{/returnType}}
         {{#returnType}}
-        {{#isResponseOptional}}
-        {{#responses}}
-        {{#is2xx}}
-        {{^dataType}}
-        if (response.StatusCode == System.Net.HttpStatusCode.{{vendorExtensions.x-http-status}})
-        {
-            return null;
-        }
-        {{/dataType}}
-        {{/is2xx}}
-        {{/responses}}
-        {{/isResponseOptional}}
-        {{#returnProperty.isString}}
-        {{#responses}}
-        {{#is2xx}}
-        {{#content.image/png}}
-        return await response.Content.ReadAsByteArrayAsync().ConfigureAwait(false);
-        {{/content.image/png}}
-        {{#content.text/csv}}
-        return await response.Content.ReadAsStringAsync().ConfigureAwait(false);
-        {{/content.text/csv}}
-        {{#content.application/json}}
-        const string operationId = "{{operationIdOriginal}}";
-        if (operationId == "execute_slack_compatible_webhook" && response.StatusCode == System.Net.HttpStatusCode.OK &&
-            string.Equals(response.Content.Headers.ContentType?.MediaType, "text/html", StringComparison.OrdinalIgnoreCase))
-        {
-            // Discord acknowledges a Slack-compatible webhook with the two unquoted bytes "ok".
-            var body = await response.Content.ReadAsByteArrayAsync().ConfigureAwait(false);
-            if (body.AsSpan().SequenceEqual("ok"u8))
-            {
-                return "ok";
-            }
-        }
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        return (await JsonSerializer.DeserializeAsync(stream, {{clientClassName}}JsonSerializerContext.Default.String, cancellationToken).ConfigureAwait(false))!;
-        {{/content.application/json}}
-        {{/is2xx}}
-        {{/responses}}
-        {{/returnProperty.isString}}
-        {{^returnProperty.isString}}
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        {{#discordStatusResult}}
-        var options = {{clientClassName}}JsonSerializerContext.Default.Options;
-        return (int)response.StatusCode switch
-        {
-            {{#responses}}
-            {{#is2xx}}
-            {{#dataType}}
-            {{code}} => new {{operationId}}Result(await JsonSerializer.DeserializeAsync<{{{dataType}}}>(
-                stream, options.GetTypeInfo<{{{dataType}}}>(), cancellationToken).ConfigureAwait(false) ?? throw new JsonException("Expected a {{dataType}} response.")),
-            {{/dataType}}
-            {{/is2xx}}
-            {{/responses}}
-            _ => throw new System.Net.Http.HttpRequestException($"Unexpected HTTP status {(int)response.StatusCode}.")
-        };
-        {{/discordStatusResult}}
-        {{^discordStatusResult}}
-        var responseTypeInfo = {{clientClassName}}JsonSerializerContext.Default.Options.GetTypeInfo<{{{returnType}}}>();
-        return (await JsonSerializer.DeserializeAsync<{{{returnType}}}>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
-        {{/discordStatusResult}}
-        {{/returnProperty.isString}}
+{{>apiSend}}
+
         {{/returnType}}
     }
 

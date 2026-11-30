@@ -18,18 +18,34 @@ public partial class DiscordClient : IStickersApi
     /// <summary>Discord Stickers operations.</summary>
     public IStickersApi StickersApi => this;
 
-    async ValueTask<GetSticker200Response> IStickersApi.GetStickerAsync(string stickerIdRaw, CancellationToken cancellationToken)
+    ValueTask<GetSticker200Response> IStickersApi.GetStickerAsync(string stickerIdRaw, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<GetSticker200Response>(Task.FromCanceled<GetSticker200Response>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var sticker_id = Uri.EscapeDataString(stickerIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/stickers/{sticker_id}");
             uri = route.ToString();
-        }        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<GetSticker200Response>();
-        return (await JsonSerializer.DeserializeAsync<GetSticker200Response>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask<GetSticker200Response>(Task.FromException<GetSticker200Response>(ex));
+        }
+        return SendAsync(this, uri, cancellationToken);
+
+        static async ValueTask<GetSticker200Response> SendAsync(
+            DiscordClient client, string uri, CancellationToken cancellationToken)
+        {
+            using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<GetSticker200Response>();
+            return (await JsonSerializer.DeserializeAsync<GetSticker200Response>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
 }
