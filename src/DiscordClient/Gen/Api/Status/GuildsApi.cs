@@ -16,10 +16,15 @@ public partial interface IGuildsApi
 public partial class DiscordClient : IGuildsApi
 {
 
-    async ValueTask<GuildSearchResult> IGuildsApi.GuildSearchAsync(string guildIdRaw, SortingMode? sortBy, SortingOrder? sortOrder, string? content, int? slop, List<string>? authorId, List<AuthorType>? authorType, List<string>? mentions, List<string>? mentionsRoleId, List<string>? repliedToUserId, List<string>? repliedToMessageId, bool? mentionEveryone, string? minId, string? maxId, int? limit, int? offset, List<HasOption>? has, List<string>? linkHostname, List<string>? embedProvider, List<SearchableEmbedType>? embedType, List<string>? attachmentExtension, List<string>? attachmentFilename, bool? pinned, bool? includeNsfw, List<string>? channelId, CancellationToken cancellationToken)
+    ValueTask<GuildSearchResult> IGuildsApi.GuildSearchAsync(string guildIdRaw, SortingMode? sortBy, SortingOrder? sortOrder, string? content, int? slop, List<string>? authorId, List<AuthorType>? authorType, List<string>? mentions, List<string>? mentionsRoleId, List<string>? repliedToUserId, List<string>? repliedToMessageId, bool? mentionEveryone, string? minId, string? maxId, int? limit, int? offset, List<HasOption>? has, List<string>? linkHostname, List<string>? embedProvider, List<SearchableEmbedType>? embedType, List<string>? attachmentExtension, List<string>? attachmentFilename, bool? pinned, bool? includeNsfw, List<string>? channelId, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<GuildSearchResult>(Task.FromCanceled<GuildSearchResult>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var guild_id = Uri.EscapeDataString(guildIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/guilds/{guild_id}/messages/search");
@@ -232,17 +237,28 @@ public partial class DiscordClient : IGuildsApi
                 }
             }
             uri = route.ToString();
-        }        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var options = DiscordClientJsonSerializerContext.Default.Options;
-        return (int)response.StatusCode switch
+        }
+        catch (Exception ex)
         {
-            200 => new GuildSearchResult(await JsonSerializer.DeserializeAsync<GuildSearchResponse>(
-                stream, options.GetTypeInfo<GuildSearchResponse>(), cancellationToken).ConfigureAwait(false) ?? throw new JsonException("Expected a GuildSearchResponse response.")),
-            202 => new GuildSearchResult(await JsonSerializer.DeserializeAsync<SearchIndexNotReadyResponse>(
-                stream, options.GetTypeInfo<SearchIndexNotReadyResponse>(), cancellationToken).ConfigureAwait(false) ?? throw new JsonException("Expected a SearchIndexNotReadyResponse response.")),
-            _ => throw new System.Net.Http.HttpRequestException($"Unexpected HTTP status {(int)response.StatusCode}.")
-        };
+            return new ValueTask<GuildSearchResult>(Task.FromException<GuildSearchResult>(ex));
+        }
+        return SendAsync(this, uri, cancellationToken);
+
+        static async ValueTask<GuildSearchResult> SendAsync(
+            DiscordClient client, string uri, CancellationToken cancellationToken)
+        {
+            using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var options = DiscordClientJsonSerializerContext.Default.Options;
+            return (int)response.StatusCode switch
+            {
+                200 => new GuildSearchResult(await JsonSerializer.DeserializeAsync<GuildSearchResponse>(
+                    stream, options.GetTypeInfo<GuildSearchResponse>(), cancellationToken).ConfigureAwait(false) ?? throw new JsonException("Expected a GuildSearchResponse response.")),
+                202 => new GuildSearchResult(await JsonSerializer.DeserializeAsync<SearchIndexNotReadyResponse>(
+                    stream, options.GetTypeInfo<SearchIndexNotReadyResponse>(), cancellationToken).ConfigureAwait(false) ?? throw new JsonException("Expected a SearchIndexNotReadyResponse response.")),
+                _ => throw new System.Net.Http.HttpRequestException($"Unexpected HTTP status {(int)response.StatusCode}.")
+            };
+        }
     }
 
 }

@@ -16,10 +16,15 @@ public partial interface IChannelsApi
 public partial class DiscordClient : IChannelsApi
 {
 
-    async ValueTask<ThreadSearchResult> IChannelsApi.ThreadSearchAsync(string channelIdRaw, string? name, int? slop, string? minId, string? maxId, ThreadSearchTagParameter? tag, ThreadSearchTagSetting? tagSetting, bool? archived, ThreadSortingMode? sortBy, SortingOrder? sortOrder, int? limit, int? offset, CancellationToken cancellationToken)
+    ValueTask<ThreadSearchResult> IChannelsApi.ThreadSearchAsync(string channelIdRaw, string? name, int? slop, string? minId, string? maxId, ThreadSearchTagParameter? tag, ThreadSearchTagSetting? tagSetting, bool? archived, ThreadSortingMode? sortBy, SortingOrder? sortOrder, int? limit, int? offset, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<ThreadSearchResult>(Task.FromCanceled<ThreadSearchResult>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var channel_id = Uri.EscapeDataString(channelIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/channels/{channel_id}/threads/search");
@@ -116,17 +121,28 @@ public partial class DiscordClient : IChannelsApi
                 separator = '&';
             }
             uri = route.ToString();
-        }        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var options = DiscordClientJsonSerializerContext.Default.Options;
-        return (int)response.StatusCode switch
+        }
+        catch (Exception ex)
         {
-            200 => new ThreadSearchResult(await JsonSerializer.DeserializeAsync<ThreadSearchResponse>(
-                stream, options.GetTypeInfo<ThreadSearchResponse>(), cancellationToken).ConfigureAwait(false) ?? throw new JsonException("Expected a ThreadSearchResponse response.")),
-            202 => new ThreadSearchResult(await JsonSerializer.DeserializeAsync<SearchIndexNotReadyResponse>(
-                stream, options.GetTypeInfo<SearchIndexNotReadyResponse>(), cancellationToken).ConfigureAwait(false) ?? throw new JsonException("Expected a SearchIndexNotReadyResponse response.")),
-            _ => throw new System.Net.Http.HttpRequestException($"Unexpected HTTP status {(int)response.StatusCode}.")
-        };
+            return new ValueTask<ThreadSearchResult>(Task.FromException<ThreadSearchResult>(ex));
+        }
+        return SendAsync(this, uri, cancellationToken);
+
+        static async ValueTask<ThreadSearchResult> SendAsync(
+            DiscordClient client, string uri, CancellationToken cancellationToken)
+        {
+            using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var options = DiscordClientJsonSerializerContext.Default.Options;
+            return (int)response.StatusCode switch
+            {
+                200 => new ThreadSearchResult(await JsonSerializer.DeserializeAsync<ThreadSearchResponse>(
+                    stream, options.GetTypeInfo<ThreadSearchResponse>(), cancellationToken).ConfigureAwait(false) ?? throw new JsonException("Expected a ThreadSearchResponse response.")),
+                202 => new ThreadSearchResult(await JsonSerializer.DeserializeAsync<SearchIndexNotReadyResponse>(
+                    stream, options.GetTypeInfo<SearchIndexNotReadyResponse>(), cancellationToken).ConfigureAwait(false) ?? throw new JsonException("Expected a SearchIndexNotReadyResponse response.")),
+                _ => throw new System.Net.Http.HttpRequestException($"Unexpected HTTP status {(int)response.StatusCode}.")
+            };
+        }
     }
 
 }
