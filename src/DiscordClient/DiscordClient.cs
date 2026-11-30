@@ -114,10 +114,14 @@ public partial class DiscordClient : IDisposable
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private ValueTask<HttpResponseMessage> SendCoreAsync(HttpMethod method, string uri, CancellationToken cancellationToken)
-        => SendCoreAsync(method, uri, null, cancellationToken);
+        => SendCoreAsync(method, uri, null, false, cancellationToken);
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private ValueTask<HttpResponseMessage> SendCoreAsync(HttpMethod method, string uri, HttpContent? content, CancellationToken cancellationToken)
+        => SendCoreAsync(method, uri, content, false, cancellationToken);
 
     private async ValueTask<HttpResponseMessage> SendCoreAsync(
-        HttpMethod method, string uri, HttpContent? content, CancellationToken cancellationToken)
+        HttpMethod method, string uri, HttpContent? content, bool disposeResponse, CancellationToken cancellationToken)
     {
         var retryDelay = TimeSpan.Zero;
         for (var i = MaxRetries; i > 0; i--)
@@ -193,7 +197,7 @@ public partial class DiscordClient : IDisposable
             }
             finally
             {
-                if (response is { IsSuccessStatusCode: false })
+                if (response != null && (disposeResponse || !response.IsSuccessStatusCode))
                 {
                     response.Dispose();
                 }

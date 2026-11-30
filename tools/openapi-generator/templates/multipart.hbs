@@ -1,15 +1,18 @@
 {{#*inline "interfaceName"}}I{{> groupName firstSegment=(capitalizeFirst (substring op.path 1))}}Api{{/inline~}}
-{{#*inline "result"}}ValueTask{{#if op.returnType}}<{{{op.returnType}}}{{#if (or op.isResponseOptional op.returnProperty.isNullable)}}?{{/if}}>{{/if}}{{/inline~}}
+{{#*inline "resultTypeArgs"}}{{#if op.returnType}}<{{{op.returnType}}}{{#if (or op.isResponseOptional op.returnProperty.isNullable)}}?{{/if}}>{{/if}}{{/inline~}}
+{{#*inline "result"}}ValueTask{{> resultTypeArgs}}{{/inline~}}
 {{#*inline "parameters"}}
 {{~#each op.allParams~}}
-  {{~#if isBodyParam}}{{#if csv}}Client.FileParameter targetUsersFile{{else}}IReadOnlyList<Client.FileParameter> files{{/if}}, {{/if~}}
+  {{~#if (or (not sendOnly) isBodyParam isFormParam)~}}
+  {{~#if isBodyParam}}{{#if csv}}{{#unless namesOnly}}Client.FileParameter {{/unless}}targetUsersFile{{else}}{{#unless namesOnly}}IReadOnlyList<Client.FileParameter> {{/unless}}files{{/if}}, {{/if~}}
+  {{~#unless namesOnly~}}
   {{~#if (and isFormParam (eq (lookup form.properties (stringFormat "[%s].contentEncoding" baseName)) "binary"))~}}
     Client.FileParameter
   {{~else~}}
     {{{dataType}}}
   {{~/if~}}
-  {{#if (or isNullable (not required))}}?{{/if}} {{paramName}}{{#if (and defaults (not required))}} = default{{/if}}, {{/each~}}
-CancellationToken cancellationToken{{#if defaults}} = default{{/if}}
+  {{#if (or isNullable (not required))}}?{{/if}} {{/unless}}{{paramName}}{{#if (and defaults (not required))}} = default{{/if}}, {{/if}}{{/each~}}
+{{#unless namesOnly}}CancellationToken {{/unless}}cancellationToken{{#if defaults}} = default{{/if}}
 {{~/inline~}}
 {{#*inline "method"}}
 public partial interface {{> interfaceName}}
@@ -29,11 +32,16 @@ public partial interface {{> interfaceName}}
 
 public partial class {{@root.clientClassName}}
 {
-    async {{> result}} {{> interfaceName}}.{{op.operationId}}Async({{> parameters defaults=false}})
+    {{> result}} {{> interfaceName}}.{{op.operationId}}Async({{> parameters defaults=false}})
     {
-        cancellationToken.ThrowIfCancellationRequested();
-        {{~#if op.hasPathParams}}
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new {{> result}}(Task.FromCanceled{{> resultTypeArgs}}(cancellationToken));
+        }
+
+        {{#if (or op.hasPathParams op.hasQueryParams)}}
         string uri;
+        try
         {
             {{~#each op.pathParams}}
             var path_{{baseName}} = {{#if isString}}Uri.EscapeDataString({{paramName}}){{else}}{{paramName}}{{/if}};
@@ -61,76 +69,87 @@ public partial class {{@root.clientClassName}}
             {{~/if}}
             uri = route.ToString();
         }
+        catch (Exception ex)
+        {
+            return new {{> result}}(Task.FromException{{> resultTypeArgs}}(ex));
+        }
         {{~else}}
         const string uri = "{{{@root.basePath}}}{{{op.path}}}";
         {{~/if}}
-        {{~#if csv}}
-        if ({{op.bodyParam.paramName}}.Value is not CreateGuildInviteRequest { TargetUserIds: null })
+
+        return SendAsync(this, uri, {{> parameters sendOnly=true namesOnly=true}});
+
+        static async {{> result}} SendAsync(
+            {{@root.clientClassName}} client, string uri, {{> parameters sendOnly=true}})
         {
-            throw new ArgumentException("A target users file requires a guild invite without target_user_ids.", nameof({{op.bodyParam.paramName}}));
-        }
-        {{~else if (eq op.operationIdOriginal "create_thread")}}
-        if ({{op.bodyParam.paramName}}.Value is not CreateForumThreadRequest)
-        {
-            throw new ArgumentException("Files require an initial forum or media thread message.", nameof({{op.bodyParam.paramName}}));
-        }
-        {{~else if (eq op.operationIdOriginal "create_interaction_response")}}
-        if ({{op.bodyParam.paramName}}.Value is not (CreateMessageInteractionCallbackRequest { Type: InteractionCallbackTypes.ChannelMessageWithSource }
-            or UpdateMessageInteractionCallbackRequest { Type: InteractionCallbackTypes.UpdateMessage }))
-        {
-            throw new ArgumentException("Files require a message creation or update callback.", nameof({{op.bodyParam.paramName}}));
-        }
-        {{~/if}}
-        using var requestContent = new MultipartFormDataContent(Guid.NewGuid().ToString("N"));
-        {{~#if op.bodyParam}}
-        var payload = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes({{op.bodyParam.paramName}}, {{@root.clientClassName}}JsonSerializerContext.Default.{{op.bodyParam.dataType}}));
-        payload.Headers.ContentType = new MediaTypeHeaderValue("application/json");
-        requestContent.Add(payload, "payload_json");
-        {{~#if csv}}
-        AddMultipartFile(requestContent, "target_users_file", targetUsersFile);
-        {{~else}}
-        AddMessageFiles(requestContent, files);
-        {{~/if}}
-        {{~/if}}
-        {{~#each op.formParams}}
-        {{~#unless (eq (lookup form.properties (stringFormat "[%s].contentEncoding" baseName)) "binary")}}
-        {{~#if (or isNullable (not required))}}
-        if ({{paramName}} != null)
-        {
+            {{~#if csv}}
+            if ({{op.bodyParam.paramName}}.Value is not CreateGuildInviteRequest { TargetUserIds: null })
+            {
+                throw new ArgumentException("A target users file requires a guild invite without target_user_ids.", nameof({{op.bodyParam.paramName}}));
+            }
+            {{~else if (eq op.operationIdOriginal "create_thread")}}
+            if ({{op.bodyParam.paramName}}.Value is not CreateForumThreadRequest)
+            {
+                throw new ArgumentException("Files require an initial forum or media thread message.", nameof({{op.bodyParam.paramName}}));
+            }
+            {{~else if (eq op.operationIdOriginal "create_interaction_response")}}
+            if ({{op.bodyParam.paramName}}.Value is not (CreateMessageInteractionCallbackRequest { Type: InteractionCallbackTypes.ChannelMessageWithSource }
+                or UpdateMessageInteractionCallbackRequest { Type: InteractionCallbackTypes.UpdateMessage }))
+            {
+                throw new ArgumentException("Files require a message creation or update callback.", nameof({{op.bodyParam.paramName}}));
+            }
+            {{~/if}}
+            using var requestContent = new MultipartFormDataContent(Guid.NewGuid().ToString("N"));
+            {{~#if op.bodyParam}}
+            var payload = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes({{op.bodyParam.paramName}}, {{@root.clientClassName}}JsonSerializerContext.Default.{{op.bodyParam.dataType}}));
+            payload.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+            requestContent.Add(payload, "payload_json");
+            {{~#if csv}}
+            AddMultipartFile(requestContent, "target_users_file", targetUsersFile);
+            {{~else}}
+            AddMessageFiles(requestContent, files);
+            {{~/if}}
+            {{~/if}}
+            {{~#each op.formParams}}
+            {{~#unless (eq (lookup form.properties (stringFormat "[%s].contentEncoding" baseName)) "binary")}}
+            {{~#if (or isNullable (not required))}}
+            if ({{paramName}} != null)
+            {
+                requestContent.Add(new StringContent({{paramName}}), "{{baseName}}");
+            }
+            {{~else}}
             requestContent.Add(new StringContent({{paramName}}), "{{baseName}}");
-        }
-        {{~else}}
-        requestContent.Add(new StringContent({{paramName}}), "{{baseName}}");
-        {{~/if}}
-        {{~/unless}}
-        {{~/each}}
-        {{~#each op.formParams}}
-        {{~#if (eq (lookup form.properties (stringFormat "[%s].contentEncoding" baseName)) "binary")}}
-        {{~#if (or isNullable (not required))}}
-        if ({{paramName}} != null)
-        {
+            {{~/if}}
+            {{~/unless}}
+            {{~/each}}
+            {{~#each op.formParams}}
+            {{~#if (eq (lookup form.properties (stringFormat "[%s].contentEncoding" baseName)) "binary")}}
+            {{~#if (or isNullable (not required))}}
+            if ({{paramName}} != null)
+            {
+                AddMultipartFile(requestContent, "{{baseName}}", {{paramName}});
+            }
+            {{~else}}
             AddMultipartFile(requestContent, "{{baseName}}", {{paramName}});
+            {{~/if}}
+            {{~/if}}
+            {{~/each}}
+            using var response = await client.SendCoreAsync(HttpMethod.{{capitalizeFirst (lower op.httpMethod)}}, uri, requestContent, cancellationToken).ConfigureAwait(false);
+            {{~#if op.returnType}}
+            {{~#if op.isResponseOptional}}
+            {{~#each op.responses}}
+            {{~#if (and is2xx (not dataType))}}
+            if ((int)response.StatusCode == {{code}})
+            {
+                return null;
+            }
+            {{~/if}}
+            {{~/each}}
+            {{~/if}}
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            return (await JsonSerializer.DeserializeAsync(stream, {{@root.clientClassName}}JsonSerializerContext.Default.{{op.returnType}}, cancellationToken).ConfigureAwait(false))!;
+            {{~/if}}
         }
-        {{~else}}
-        AddMultipartFile(requestContent, "{{baseName}}", {{paramName}});
-        {{~/if}}
-        {{~/if}}
-        {{~/each}}
-        using var response = await SendCoreAsync(HttpMethod.{{capitalizeFirst (lower op.httpMethod)}}, uri, requestContent, cancellationToken).ConfigureAwait(false);
-        {{~#if op.returnType}}
-        {{~#if op.isResponseOptional}}
-        {{~#each op.responses}}
-        {{~#if (and is2xx (not dataType))}}
-        if ((int)response.StatusCode == {{code}})
-        {
-            return null;
-        }
-        {{~/if}}
-        {{~/each}}
-        {{~/if}}
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        return (await JsonSerializer.DeserializeAsync(stream, {{@root.clientClassName}}JsonSerializerContext.Default.{{op.returnType}}, cancellationToken).ConfigureAwait(false))!;
-        {{~/if}}
     }
 }
 

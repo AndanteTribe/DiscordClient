@@ -1,4 +1,5 @@
         string uri;
+        try
         {
             {{! The spec path interpolates the wire names. Escape before the handler can rent a buffer. }}
             {{#pathParams}}
@@ -52,4 +53,8 @@
             }
             {{/queryParams}}
             uri = route.ToString();
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask{{#returnType}}<{{>apiResultType}}>{{/returnType}}(Task.FromException{{#returnType}}<{{>apiResultType}}>{{/returnType}}(ex));
         }
