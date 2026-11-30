@@ -55,12 +55,13 @@ public partial class {{clientClassName}} : I{{classname}}
         {{/hasBodyParam}}
         {{#hasBodyParam}}
 {{>apiSend}}
+
         {{/hasBodyParam}}
         {{/returnType}}
         {{#returnType}}
 {{>apiSend}}
-        {{/returnType}}
 
+        {{/returnType}}
     }
 
     {{/hasFormParams}}

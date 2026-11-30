@@ -37,9 +37,8 @@ public partial class {{@root.clientClassName}}
         if (cancellationToken.IsCancellationRequested)
         {
             return new {{> result}}(Task.FromCanceled{{> resultTypeArgs}}(cancellationToken));
-        }
+        }{{#if (or op.hasPathParams op.hasQueryParams)}}
 
-        {{#if (or op.hasPathParams op.hasQueryParams)}}
         string uri;
         try
         {
@@ -74,6 +73,7 @@ public partial class {{@root.clientClassName}}
             return new {{> result}}(Task.FromException{{> resultTypeArgs}}(ex));
         }
         {{~else}}
+
         const string uri = "{{{@root.basePath}}}{{{op.path}}}";
         {{~/if}}
 
