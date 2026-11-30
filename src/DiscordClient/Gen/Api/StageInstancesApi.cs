@@ -27,59 +27,113 @@ public partial class DiscordClient : IStageInstancesApi
     /// <summary>Discord StageInstances operations.</summary>
     public IStageInstancesApi StageInstancesApi => this;
 
-    async ValueTask<StageInstanceResponse> IStageInstancesApi.CreateStageInstanceAsync(CreateStageInstanceRequest createStageInstanceRequest, CancellationToken cancellationToken)
+    ValueTask<StageInstanceResponse> IStageInstancesApi.CreateStageInstanceAsync(CreateStageInstanceRequest createStageInstanceRequest, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<StageInstanceResponse>(Task.FromCanceled<StageInstanceResponse>(cancellationToken));
+        }
+
         const string uri = "https://discord.com/api/v10/stage-instances";
-        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<CreateStageInstanceRequest>();
-        using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(createStageInstanceRequest, requestTypeInfo));
-        requestContent.Headers.Add("Content-Type", "application/json");
-        using var response = await SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<StageInstanceResponse>();
-        return (await JsonSerializer.DeserializeAsync<StageInstanceResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+
+        return SendAsync(this, uri, createStageInstanceRequest, cancellationToken);
+
+        static async ValueTask<StageInstanceResponse> SendAsync(
+            DiscordClient client, string uri, CreateStageInstanceRequest createStageInstanceRequest, CancellationToken cancellationToken)
+        {
+            var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<CreateStageInstanceRequest>();
+            using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(createStageInstanceRequest, requestTypeInfo));
+            requestContent.Headers.Add("Content-Type", "application/json");
+            using var response = await client.SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<StageInstanceResponse>();
+            return (await JsonSerializer.DeserializeAsync<StageInstanceResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask IStageInstancesApi.DeleteStageInstanceAsync(string channelIdRaw, CancellationToken cancellationToken)
+    ValueTask IStageInstancesApi.DeleteStageInstanceAsync(string channelIdRaw, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask(Task.FromCanceled(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var channel_id = Uri.EscapeDataString(channelIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/stage-instances/{channel_id}");
             uri = route.ToString();
-        }        using var response = await SendCoreAsync(HttpMethod.Delete, uri, cancellationToken).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask(Task.FromException(ex));
+        }
+        return SendCoreAsync(HttpMethod.Delete, uri, content: null, disposeResponse: true, cancellationToken).AsValueTask();
+
     }
 
-    async ValueTask<StageInstanceResponse> IStageInstancesApi.GetStageInstanceAsync(string channelIdRaw, CancellationToken cancellationToken)
+    ValueTask<StageInstanceResponse> IStageInstancesApi.GetStageInstanceAsync(string channelIdRaw, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<StageInstanceResponse>(Task.FromCanceled<StageInstanceResponse>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var channel_id = Uri.EscapeDataString(channelIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/stage-instances/{channel_id}");
             uri = route.ToString();
-        }        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<StageInstanceResponse>();
-        return (await JsonSerializer.DeserializeAsync<StageInstanceResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask<StageInstanceResponse>(Task.FromException<StageInstanceResponse>(ex));
+        }
+        return SendAsync(this, uri, cancellationToken);
+
+        static async ValueTask<StageInstanceResponse> SendAsync(
+            DiscordClient client, string uri, CancellationToken cancellationToken)
+        {
+            using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<StageInstanceResponse>();
+            return (await JsonSerializer.DeserializeAsync<StageInstanceResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask<StageInstanceResponse> IStageInstancesApi.UpdateStageInstanceAsync(string channelIdRaw, UpdateStageInstanceRequest updateStageInstanceRequest, CancellationToken cancellationToken)
+    ValueTask<StageInstanceResponse> IStageInstancesApi.UpdateStageInstanceAsync(string channelIdRaw, UpdateStageInstanceRequest updateStageInstanceRequest, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<StageInstanceResponse>(Task.FromCanceled<StageInstanceResponse>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var channel_id = Uri.EscapeDataString(channelIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/stage-instances/{channel_id}");
             uri = route.ToString();
-        }        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<UpdateStageInstanceRequest>();
-        using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(updateStageInstanceRequest, requestTypeInfo));
-        requestContent.Headers.Add("Content-Type", "application/json");
-        using var response = await SendCoreAsync(HttpMethod.Patch, uri, requestContent, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<StageInstanceResponse>();
-        return (await JsonSerializer.DeserializeAsync<StageInstanceResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask<StageInstanceResponse>(Task.FromException<StageInstanceResponse>(ex));
+        }
+        return SendAsync(this, uri, updateStageInstanceRequest, cancellationToken);
+
+        static async ValueTask<StageInstanceResponse> SendAsync(
+            DiscordClient client, string uri, UpdateStageInstanceRequest updateStageInstanceRequest, CancellationToken cancellationToken)
+        {
+            var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<UpdateStageInstanceRequest>();
+            using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(updateStageInstanceRequest, requestTypeInfo));
+            requestContent.Headers.Add("Content-Type", "application/json");
+            using var response = await client.SendCoreAsync(HttpMethod.Patch, uri, requestContent, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<StageInstanceResponse>();
+            return (await JsonSerializer.DeserializeAsync<StageInstanceResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
 }

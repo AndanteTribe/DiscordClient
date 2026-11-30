@@ -39,76 +39,156 @@ public partial class DiscordClient : IInvitesApi
     /// <summary>Discord Invites operations.</summary>
     public IInvitesApi InvitesApi => this;
 
-    async ValueTask IInvitesApi.AddInviteTargetUserAsync(string codeRaw, string userIdRaw, CancellationToken cancellationToken)
+    ValueTask IInvitesApi.AddInviteTargetUserAsync(string codeRaw, string userIdRaw, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask(Task.FromCanceled(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var code = Uri.EscapeDataString(codeRaw);
             var user_id = Uri.EscapeDataString(userIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/invites/{code}/target-users/{user_id}");
             uri = route.ToString();
-        }        using var response = await SendCoreAsync(HttpMethod.Put, uri, cancellationToken).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask(Task.FromException(ex));
+        }
+        return SendCoreAsync(HttpMethod.Put, uri, content: null, disposeResponse: true, cancellationToken).AsValueTask();
+
     }
 
-    async ValueTask IInvitesApi.BulkAddInviteTargetUsersAsync(string codeRaw, BulkAddInviteTargetUsersRequest bulkAddInviteTargetUsersRequest, CancellationToken cancellationToken)
+    ValueTask IInvitesApi.BulkAddInviteTargetUsersAsync(string codeRaw, BulkAddInviteTargetUsersRequest bulkAddInviteTargetUsersRequest, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask(Task.FromCanceled(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var code = Uri.EscapeDataString(codeRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/invites/{code}/target-users/bulk-add");
             uri = route.ToString();
-        }        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<BulkAddInviteTargetUsersRequest>();
-        using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(bulkAddInviteTargetUsersRequest, requestTypeInfo));
-        requestContent.Headers.Add("Content-Type", "application/json");
-        using var response = await SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask(Task.FromException(ex));
+        }
+        return SendAsync(this, uri, bulkAddInviteTargetUsersRequest, cancellationToken);
+
+        static async ValueTask SendAsync(
+            DiscordClient client, string uri, BulkAddInviteTargetUsersRequest bulkAddInviteTargetUsersRequest, CancellationToken cancellationToken)
+        {
+            var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<BulkAddInviteTargetUsersRequest>();
+            using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(bulkAddInviteTargetUsersRequest, requestTypeInfo));
+            requestContent.Headers.Add("Content-Type", "application/json");
+            using var response = await client.SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
+        }
     }
 
-    async ValueTask IInvitesApi.BulkRemoveInviteTargetUsersAsync(string codeRaw, BulkRemoveInviteTargetUsersRequest bulkRemoveInviteTargetUsersRequest, CancellationToken cancellationToken)
+    ValueTask IInvitesApi.BulkRemoveInviteTargetUsersAsync(string codeRaw, BulkRemoveInviteTargetUsersRequest bulkRemoveInviteTargetUsersRequest, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask(Task.FromCanceled(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var code = Uri.EscapeDataString(codeRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/invites/{code}/target-users/bulk-delete");
             uri = route.ToString();
-        }        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<BulkRemoveInviteTargetUsersRequest>();
-        using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(bulkRemoveInviteTargetUsersRequest, requestTypeInfo));
-        requestContent.Headers.Add("Content-Type", "application/json");
-        using var response = await SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask(Task.FromException(ex));
+        }
+        return SendAsync(this, uri, bulkRemoveInviteTargetUsersRequest, cancellationToken);
+
+        static async ValueTask SendAsync(
+            DiscordClient client, string uri, BulkRemoveInviteTargetUsersRequest bulkRemoveInviteTargetUsersRequest, CancellationToken cancellationToken)
+        {
+            var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<BulkRemoveInviteTargetUsersRequest>();
+            using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(bulkRemoveInviteTargetUsersRequest, requestTypeInfo));
+            requestContent.Headers.Add("Content-Type", "application/json");
+            using var response = await client.SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
+        }
     }
 
-    async ValueTask<string> IInvitesApi.GetInviteTargetUsersAsync(string codeRaw, CancellationToken cancellationToken)
+    ValueTask<string> IInvitesApi.GetInviteTargetUsersAsync(string codeRaw, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<string>(Task.FromCanceled<string>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var code = Uri.EscapeDataString(codeRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/invites/{code}/target-users");
             uri = route.ToString();
-        }        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
-        return await response.Content.ReadAsStringAsync().ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask<string>(Task.FromException<string>(ex));
+        }
+        return SendAsync(this, uri, cancellationToken);
+
+        static async ValueTask<string> SendAsync(
+            DiscordClient client, string uri, CancellationToken cancellationToken)
+        {
+            using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+            return await response.Content.ReadAsStringAsync().ConfigureAwait(false);
+        }
     }
 
-    async ValueTask<TargetUsersJobStatusResponse> IInvitesApi.GetInviteTargetUsersJobStatusAsync(string codeRaw, CancellationToken cancellationToken)
+    ValueTask<TargetUsersJobStatusResponse> IInvitesApi.GetInviteTargetUsersJobStatusAsync(string codeRaw, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<TargetUsersJobStatusResponse>(Task.FromCanceled<TargetUsersJobStatusResponse>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var code = Uri.EscapeDataString(codeRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/invites/{code}/target-users/job-status");
             uri = route.ToString();
-        }        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<TargetUsersJobStatusResponse>();
-        return (await JsonSerializer.DeserializeAsync<TargetUsersJobStatusResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask<TargetUsersJobStatusResponse>(Task.FromException<TargetUsersJobStatusResponse>(ex));
+        }
+        return SendAsync(this, uri, cancellationToken);
+
+        static async ValueTask<TargetUsersJobStatusResponse> SendAsync(
+            DiscordClient client, string uri, CancellationToken cancellationToken)
+        {
+            using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<TargetUsersJobStatusResponse>();
+            return (await JsonSerializer.DeserializeAsync<TargetUsersJobStatusResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask<CreateChannelInvite200Response> IInvitesApi.InviteResolveAsync(string codeRaw, bool? withCounts, string? guildScheduledEventId, string? targetChannelId, string? targetMessageId, CancellationToken cancellationToken)
+    ValueTask<CreateChannelInvite200Response> IInvitesApi.InviteResolveAsync(string codeRaw, bool? withCounts, string? guildScheduledEventId, string? targetChannelId, string? targetMessageId, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<CreateChannelInvite200Response>(Task.FromCanceled<CreateChannelInvite200Response>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var code = Uri.EscapeDataString(codeRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/invites/{code}");
@@ -142,36 +222,74 @@ public partial class DiscordClient : IInvitesApi
                 separator = '&';
             }
             uri = route.ToString();
-        }        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<CreateChannelInvite200Response>();
-        return (await JsonSerializer.DeserializeAsync<CreateChannelInvite200Response>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask<CreateChannelInvite200Response>(Task.FromException<CreateChannelInvite200Response>(ex));
+        }
+        return SendAsync(this, uri, cancellationToken);
+
+        static async ValueTask<CreateChannelInvite200Response> SendAsync(
+            DiscordClient client, string uri, CancellationToken cancellationToken)
+        {
+            using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<CreateChannelInvite200Response>();
+            return (await JsonSerializer.DeserializeAsync<CreateChannelInvite200Response>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask<CreateChannelInvite200Response> IInvitesApi.InviteRevokeAsync(string codeRaw, CancellationToken cancellationToken)
+    ValueTask<CreateChannelInvite200Response> IInvitesApi.InviteRevokeAsync(string codeRaw, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<CreateChannelInvite200Response>(Task.FromCanceled<CreateChannelInvite200Response>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var code = Uri.EscapeDataString(codeRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/invites/{code}");
             uri = route.ToString();
-        }        using var response = await SendCoreAsync(HttpMethod.Delete, uri, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<CreateChannelInvite200Response>();
-        return (await JsonSerializer.DeserializeAsync<CreateChannelInvite200Response>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask<CreateChannelInvite200Response>(Task.FromException<CreateChannelInvite200Response>(ex));
+        }
+        return SendAsync(this, uri, cancellationToken);
+
+        static async ValueTask<CreateChannelInvite200Response> SendAsync(
+            DiscordClient client, string uri, CancellationToken cancellationToken)
+        {
+            using var response = await client.SendCoreAsync(HttpMethod.Delete, uri, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<CreateChannelInvite200Response>();
+            return (await JsonSerializer.DeserializeAsync<CreateChannelInvite200Response>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask IInvitesApi.RemoveInviteTargetUserAsync(string codeRaw, string userIdRaw, CancellationToken cancellationToken)
+    ValueTask IInvitesApi.RemoveInviteTargetUserAsync(string codeRaw, string userIdRaw, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask(Task.FromCanceled(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var code = Uri.EscapeDataString(codeRaw);
             var user_id = Uri.EscapeDataString(userIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/invites/{code}/target-users/{user_id}");
             uri = route.ToString();
-        }        using var response = await SendCoreAsync(HttpMethod.Delete, uri, cancellationToken).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask(Task.FromException(ex));
+        }
+        return SendCoreAsync(HttpMethod.Delete, uri, content: null, disposeResponse: true, cancellationToken).AsValueTask();
+
     }
 
 }

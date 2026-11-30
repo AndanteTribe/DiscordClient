@@ -46,31 +46,48 @@ public partial interface IChannelsApi
 
 public partial class DiscordClient
 {
-    async ValueTask<CreateChannelInvite200Response?> IChannelsApi.CreateChannelInviteAsync(string channelId, Client.FileParameter targetUsersFile, CreateChannelInviteRequest createChannelInviteRequest, CancellationToken cancellationToken)
+    ValueTask<CreateChannelInvite200Response?> IChannelsApi.CreateChannelInviteAsync(string channelId, Client.FileParameter targetUsersFile, CreateChannelInviteRequest createChannelInviteRequest, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<CreateChannelInvite200Response?>(Task.FromCanceled<CreateChannelInvite200Response?>(cancellationToken));
+        }
+
+        
         string uri;
+        try
         {
             var path_channel_id = Uri.EscapeDataString(channelId);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/channels/{path_channel_id}/invites");
             uri = route.ToString();
         }
-        if (createChannelInviteRequest.Value is not CreateGuildInviteRequest { TargetUserIds: null })
+        catch (Exception ex)
         {
-            throw new ArgumentException("A target users file requires a guild invite without target_user_ids.", nameof(createChannelInviteRequest));
+            return new ValueTask<CreateChannelInvite200Response?>(Task.FromException<CreateChannelInvite200Response?>(ex));
         }
-        using var requestContent = new MultipartFormDataContent(Guid.NewGuid().ToString("N"));
-        var payload = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(createChannelInviteRequest, DiscordClientJsonSerializerContext.Default.CreateChannelInviteRequest));
-        payload.Headers.ContentType = new MediaTypeHeaderValue("application/json");
-        requestContent.Add(payload, "payload_json");
-        AddMultipartFile(requestContent, "target_users_file", targetUsersFile);
-        using var response = await SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
-        if ((int)response.StatusCode == 204)
+
+        return SendAsync(this, uri, targetUsersFile, createChannelInviteRequest, cancellationToken);
+
+        static async ValueTask<CreateChannelInvite200Response?> SendAsync(
+            DiscordClient client, string uri, Client.FileParameter targetUsersFile, CreateChannelInviteRequest createChannelInviteRequest, CancellationToken cancellationToken)
         {
-            return null;
+            if (createChannelInviteRequest.Value is not CreateGuildInviteRequest { TargetUserIds: null })
+            {
+                throw new ArgumentException("A target users file requires a guild invite without target_user_ids.", nameof(createChannelInviteRequest));
+            }
+            using var requestContent = new MultipartFormDataContent(Guid.NewGuid().ToString("N"));
+            var payload = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(createChannelInviteRequest, DiscordClientJsonSerializerContext.Default.CreateChannelInviteRequest));
+            payload.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+            requestContent.Add(payload, "payload_json");
+            AddMultipartFile(requestContent, "target_users_file", targetUsersFile);
+            using var response = await client.SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
+            if ((int)response.StatusCode == 204)
+            {
+                return null;
+            }
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            return (await JsonSerializer.DeserializeAsync(stream, DiscordClientJsonSerializerContext.Default.CreateChannelInvite200Response, cancellationToken).ConfigureAwait(false))!;
         }
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        return (await JsonSerializer.DeserializeAsync(stream, DiscordClientJsonSerializerContext.Default.CreateChannelInvite200Response, cancellationToken).ConfigureAwait(false))!;
     }
 }
 
@@ -83,26 +100,43 @@ public partial interface IGuildsApi
 
 public partial class DiscordClient
 {
-    async ValueTask<GuildStickerResponse> IGuildsApi.CreateGuildStickerAsync(string guildId, string name, string tags, Client.FileParameter file, string? description, CancellationToken cancellationToken)
+    ValueTask<GuildStickerResponse> IGuildsApi.CreateGuildStickerAsync(string guildId, string name, string tags, Client.FileParameter file, string? description, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<GuildStickerResponse>(Task.FromCanceled<GuildStickerResponse>(cancellationToken));
+        }
+
+        
         string uri;
+        try
         {
             var path_guild_id = Uri.EscapeDataString(guildId);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/guilds/{path_guild_id}/stickers");
             uri = route.ToString();
         }
-        using var requestContent = new MultipartFormDataContent(Guid.NewGuid().ToString("N"));
-        requestContent.Add(new StringContent(name), "name");
-        requestContent.Add(new StringContent(tags), "tags");
-        if (description != null)
+        catch (Exception ex)
         {
-            requestContent.Add(new StringContent(description), "description");
+            return new ValueTask<GuildStickerResponse>(Task.FromException<GuildStickerResponse>(ex));
         }
-        AddMultipartFile(requestContent, "file", file);
-        using var response = await SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        return (await JsonSerializer.DeserializeAsync(stream, DiscordClientJsonSerializerContext.Default.GuildStickerResponse, cancellationToken).ConfigureAwait(false))!;
+
+        return SendAsync(this, uri, name, tags, file, description, cancellationToken);
+
+        static async ValueTask<GuildStickerResponse> SendAsync(
+            DiscordClient client, string uri, string name, string tags, Client.FileParameter file, string? description, CancellationToken cancellationToken)
+        {
+            using var requestContent = new MultipartFormDataContent(Guid.NewGuid().ToString("N"));
+            requestContent.Add(new StringContent(name), "name");
+            requestContent.Add(new StringContent(tags), "tags");
+            if (description != null)
+            {
+                requestContent.Add(new StringContent(description), "description");
+            }
+            AddMultipartFile(requestContent, "file", file);
+            using var response = await client.SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            return (await JsonSerializer.DeserializeAsync(stream, DiscordClientJsonSerializerContext.Default.GuildStickerResponse, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 }
 
@@ -118,10 +152,16 @@ public partial interface IInteractionsApi
 
 public partial class DiscordClient
 {
-    async ValueTask<InteractionCallbackResponse?> IInteractionsApi.CreateInteractionResponseAsync(string interactionId, string interactionToken, IReadOnlyList<Client.FileParameter> files, CreateInteractionResponseRequest createInteractionResponseRequest, bool? withResponse, CancellationToken cancellationToken)
+    ValueTask<InteractionCallbackResponse?> IInteractionsApi.CreateInteractionResponseAsync(string interactionId, string interactionToken, IReadOnlyList<Client.FileParameter> files, CreateInteractionResponseRequest createInteractionResponseRequest, bool? withResponse, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<InteractionCallbackResponse?>(Task.FromCanceled<InteractionCallbackResponse?>(cancellationToken));
+        }
+
+        
         string uri;
+        try
         {
             var path_interaction_id = Uri.EscapeDataString(interactionId);
             var path_interaction_token = Uri.EscapeDataString(interactionToken);
@@ -135,23 +175,34 @@ public partial class DiscordClient
             }
             uri = route.ToString();
         }
-        if (createInteractionResponseRequest.Value is not (CreateMessageInteractionCallbackRequest { Type: InteractionCallbackTypes.ChannelMessageWithSource }
-            or UpdateMessageInteractionCallbackRequest { Type: InteractionCallbackTypes.UpdateMessage }))
+        catch (Exception ex)
         {
-            throw new ArgumentException("Files require a message creation or update callback.", nameof(createInteractionResponseRequest));
+            return new ValueTask<InteractionCallbackResponse?>(Task.FromException<InteractionCallbackResponse?>(ex));
         }
-        using var requestContent = new MultipartFormDataContent(Guid.NewGuid().ToString("N"));
-        var payload = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(createInteractionResponseRequest, DiscordClientJsonSerializerContext.Default.CreateInteractionResponseRequest));
-        payload.Headers.ContentType = new MediaTypeHeaderValue("application/json");
-        requestContent.Add(payload, "payload_json");
-        AddMessageFiles(requestContent, files);
-        using var response = await SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
-        if ((int)response.StatusCode == 204)
+
+        return SendAsync(this, uri, files, createInteractionResponseRequest, cancellationToken);
+
+        static async ValueTask<InteractionCallbackResponse?> SendAsync(
+            DiscordClient client, string uri, IReadOnlyList<Client.FileParameter> files, CreateInteractionResponseRequest createInteractionResponseRequest, CancellationToken cancellationToken)
         {
-            return null;
+            if (createInteractionResponseRequest.Value is not (CreateMessageInteractionCallbackRequest { Type: InteractionCallbackTypes.ChannelMessageWithSource }
+                or UpdateMessageInteractionCallbackRequest { Type: InteractionCallbackTypes.UpdateMessage }))
+            {
+                throw new ArgumentException("Files require a message creation or update callback.", nameof(createInteractionResponseRequest));
+            }
+            using var requestContent = new MultipartFormDataContent(Guid.NewGuid().ToString("N"));
+            var payload = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(createInteractionResponseRequest, DiscordClientJsonSerializerContext.Default.CreateInteractionResponseRequest));
+            payload.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+            requestContent.Add(payload, "payload_json");
+            AddMessageFiles(requestContent, files);
+            using var response = await client.SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
+            if ((int)response.StatusCode == 204)
+            {
+                return null;
+            }
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            return (await JsonSerializer.DeserializeAsync(stream, DiscordClientJsonSerializerContext.Default.InteractionCallbackResponse, cancellationToken).ConfigureAwait(false))!;
         }
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        return (await JsonSerializer.DeserializeAsync(stream, DiscordClientJsonSerializerContext.Default.InteractionCallbackResponse, cancellationToken).ConfigureAwait(false))!;
     }
 }
 
@@ -166,23 +217,40 @@ public partial interface IChannelsApi
 
 public partial class DiscordClient
 {
-    async ValueTask<MessageResponse> IChannelsApi.CreateMessageAsync(string channelId, IReadOnlyList<Client.FileParameter> files, MessageCreateRequest messageCreateRequest, CancellationToken cancellationToken)
+    ValueTask<MessageResponse> IChannelsApi.CreateMessageAsync(string channelId, IReadOnlyList<Client.FileParameter> files, MessageCreateRequest messageCreateRequest, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<MessageResponse>(Task.FromCanceled<MessageResponse>(cancellationToken));
+        }
+
+        
         string uri;
+        try
         {
             var path_channel_id = Uri.EscapeDataString(channelId);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/channels/{path_channel_id}/messages");
             uri = route.ToString();
         }
-        using var requestContent = new MultipartFormDataContent(Guid.NewGuid().ToString("N"));
-        var payload = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(messageCreateRequest, DiscordClientJsonSerializerContext.Default.MessageCreateRequest));
-        payload.Headers.ContentType = new MediaTypeHeaderValue("application/json");
-        requestContent.Add(payload, "payload_json");
-        AddMessageFiles(requestContent, files);
-        using var response = await SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        return (await JsonSerializer.DeserializeAsync(stream, DiscordClientJsonSerializerContext.Default.MessageResponse, cancellationToken).ConfigureAwait(false))!;
+        catch (Exception ex)
+        {
+            return new ValueTask<MessageResponse>(Task.FromException<MessageResponse>(ex));
+        }
+
+        return SendAsync(this, uri, files, messageCreateRequest, cancellationToken);
+
+        static async ValueTask<MessageResponse> SendAsync(
+            DiscordClient client, string uri, IReadOnlyList<Client.FileParameter> files, MessageCreateRequest messageCreateRequest, CancellationToken cancellationToken)
+        {
+            using var requestContent = new MultipartFormDataContent(Guid.NewGuid().ToString("N"));
+            var payload = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(messageCreateRequest, DiscordClientJsonSerializerContext.Default.MessageCreateRequest));
+            payload.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+            requestContent.Add(payload, "payload_json");
+            AddMessageFiles(requestContent, files);
+            using var response = await client.SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            return (await JsonSerializer.DeserializeAsync(stream, DiscordClientJsonSerializerContext.Default.MessageResponse, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 }
 
@@ -198,27 +266,44 @@ public partial interface IChannelsApi
 
 public partial class DiscordClient
 {
-    async ValueTask<CreatedThreadResponse> IChannelsApi.CreateThreadAsync(string channelId, IReadOnlyList<Client.FileParameter> files, CreateThreadRequest createThreadRequest, CancellationToken cancellationToken)
+    ValueTask<CreatedThreadResponse> IChannelsApi.CreateThreadAsync(string channelId, IReadOnlyList<Client.FileParameter> files, CreateThreadRequest createThreadRequest, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<CreatedThreadResponse>(Task.FromCanceled<CreatedThreadResponse>(cancellationToken));
+        }
+
+        
         string uri;
+        try
         {
             var path_channel_id = Uri.EscapeDataString(channelId);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/channels/{path_channel_id}/threads");
             uri = route.ToString();
         }
-        if (createThreadRequest.Value is not CreateForumThreadRequest)
+        catch (Exception ex)
         {
-            throw new ArgumentException("Files require an initial forum or media thread message.", nameof(createThreadRequest));
+            return new ValueTask<CreatedThreadResponse>(Task.FromException<CreatedThreadResponse>(ex));
         }
-        using var requestContent = new MultipartFormDataContent(Guid.NewGuid().ToString("N"));
-        var payload = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(createThreadRequest, DiscordClientJsonSerializerContext.Default.CreateThreadRequest));
-        payload.Headers.ContentType = new MediaTypeHeaderValue("application/json");
-        requestContent.Add(payload, "payload_json");
-        AddMessageFiles(requestContent, files);
-        using var response = await SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        return (await JsonSerializer.DeserializeAsync(stream, DiscordClientJsonSerializerContext.Default.CreatedThreadResponse, cancellationToken).ConfigureAwait(false))!;
+
+        return SendAsync(this, uri, files, createThreadRequest, cancellationToken);
+
+        static async ValueTask<CreatedThreadResponse> SendAsync(
+            DiscordClient client, string uri, IReadOnlyList<Client.FileParameter> files, CreateThreadRequest createThreadRequest, CancellationToken cancellationToken)
+        {
+            if (createThreadRequest.Value is not CreateForumThreadRequest)
+            {
+                throw new ArgumentException("Files require an initial forum or media thread message.", nameof(createThreadRequest));
+            }
+            using var requestContent = new MultipartFormDataContent(Guid.NewGuid().ToString("N"));
+            var payload = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(createThreadRequest, DiscordClientJsonSerializerContext.Default.CreateThreadRequest));
+            payload.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+            requestContent.Add(payload, "payload_json");
+            AddMessageFiles(requestContent, files);
+            using var response = await client.SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            return (await JsonSerializer.DeserializeAsync(stream, DiscordClientJsonSerializerContext.Default.CreatedThreadResponse, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 }
 
@@ -234,10 +319,16 @@ public partial interface IWebhooksApi
 
 public partial class DiscordClient
 {
-    async ValueTask<MessageResponse?> IWebhooksApi.ExecuteWebhookAsync(string webhookId, string webhookToken, IReadOnlyList<Client.FileParameter> files, ExecuteWebhookRequest executeWebhookRequest, bool? wait, string? threadId, bool? withComponents, CancellationToken cancellationToken)
+    ValueTask<MessageResponse?> IWebhooksApi.ExecuteWebhookAsync(string webhookId, string webhookToken, IReadOnlyList<Client.FileParameter> files, ExecuteWebhookRequest executeWebhookRequest, bool? wait, string? threadId, bool? withComponents, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<MessageResponse?>(Task.FromCanceled<MessageResponse?>(cancellationToken));
+        }
+
+        
         string uri;
+        try
         {
             var path_webhook_id = Uri.EscapeDataString(webhookId);
             var path_webhook_token = Uri.EscapeDataString(webhookToken);
@@ -265,18 +356,29 @@ public partial class DiscordClient
             }
             uri = route.ToString();
         }
-        using var requestContent = new MultipartFormDataContent(Guid.NewGuid().ToString("N"));
-        var payload = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(executeWebhookRequest, DiscordClientJsonSerializerContext.Default.ExecuteWebhookRequest));
-        payload.Headers.ContentType = new MediaTypeHeaderValue("application/json");
-        requestContent.Add(payload, "payload_json");
-        AddMessageFiles(requestContent, files);
-        using var response = await SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
-        if ((int)response.StatusCode == 204)
+        catch (Exception ex)
         {
-            return null;
+            return new ValueTask<MessageResponse?>(Task.FromException<MessageResponse?>(ex));
         }
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        return (await JsonSerializer.DeserializeAsync(stream, DiscordClientJsonSerializerContext.Default.MessageResponse, cancellationToken).ConfigureAwait(false))!;
+
+        return SendAsync(this, uri, files, executeWebhookRequest, cancellationToken);
+
+        static async ValueTask<MessageResponse?> SendAsync(
+            DiscordClient client, string uri, IReadOnlyList<Client.FileParameter> files, ExecuteWebhookRequest executeWebhookRequest, CancellationToken cancellationToken)
+        {
+            using var requestContent = new MultipartFormDataContent(Guid.NewGuid().ToString("N"));
+            var payload = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(executeWebhookRequest, DiscordClientJsonSerializerContext.Default.ExecuteWebhookRequest));
+            payload.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+            requestContent.Add(payload, "payload_json");
+            AddMessageFiles(requestContent, files);
+            using var response = await client.SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
+            if ((int)response.StatusCode == 204)
+            {
+                return null;
+            }
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            return (await JsonSerializer.DeserializeAsync(stream, DiscordClientJsonSerializerContext.Default.MessageResponse, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 }
 
@@ -289,18 +391,35 @@ public partial interface IInvitesApi
 
 public partial class DiscordClient
 {
-    async ValueTask IInvitesApi.UpdateInviteTargetUsersAsync(string code, Client.FileParameter targetUsersFile, CancellationToken cancellationToken)
+    ValueTask IInvitesApi.UpdateInviteTargetUsersAsync(string code, Client.FileParameter targetUsersFile, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask(Task.FromCanceled(cancellationToken));
+        }
+
+        
         string uri;
+        try
         {
             var path_code = Uri.EscapeDataString(code);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/invites/{path_code}/target-users");
             uri = route.ToString();
         }
-        using var requestContent = new MultipartFormDataContent(Guid.NewGuid().ToString("N"));
-        AddMultipartFile(requestContent, "target_users_file", targetUsersFile);
-        using var response = await SendCoreAsync(HttpMethod.Put, uri, requestContent, cancellationToken).ConfigureAwait(false);
+        catch (Exception ex)
+        {
+            return new ValueTask(Task.FromException(ex));
+        }
+
+        return SendAsync(this, uri, targetUsersFile, cancellationToken);
+
+        static async ValueTask SendAsync(
+            DiscordClient client, string uri, Client.FileParameter targetUsersFile, CancellationToken cancellationToken)
+        {
+            using var requestContent = new MultipartFormDataContent(Guid.NewGuid().ToString("N"));
+            AddMultipartFile(requestContent, "target_users_file", targetUsersFile);
+            using var response = await client.SendCoreAsync(HttpMethod.Put, uri, requestContent, cancellationToken).ConfigureAwait(false);
+        }
     }
 }
 
@@ -315,24 +434,41 @@ public partial interface IChannelsApi
 
 public partial class DiscordClient
 {
-    async ValueTask<MessageResponse> IChannelsApi.UpdateMessageAsync(string channelId, string messageId, IReadOnlyList<Client.FileParameter> files, MessageEditRequestPartial messageEditRequestPartial, CancellationToken cancellationToken)
+    ValueTask<MessageResponse> IChannelsApi.UpdateMessageAsync(string channelId, string messageId, IReadOnlyList<Client.FileParameter> files, MessageEditRequestPartial messageEditRequestPartial, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<MessageResponse>(Task.FromCanceled<MessageResponse>(cancellationToken));
+        }
+
+        
         string uri;
+        try
         {
             var path_channel_id = Uri.EscapeDataString(channelId);
             var path_message_id = Uri.EscapeDataString(messageId);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/channels/{path_channel_id}/messages/{path_message_id}");
             uri = route.ToString();
         }
-        using var requestContent = new MultipartFormDataContent(Guid.NewGuid().ToString("N"));
-        var payload = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(messageEditRequestPartial, DiscordClientJsonSerializerContext.Default.MessageEditRequestPartial));
-        payload.Headers.ContentType = new MediaTypeHeaderValue("application/json");
-        requestContent.Add(payload, "payload_json");
-        AddMessageFiles(requestContent, files);
-        using var response = await SendCoreAsync(HttpMethod.Patch, uri, requestContent, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        return (await JsonSerializer.DeserializeAsync(stream, DiscordClientJsonSerializerContext.Default.MessageResponse, cancellationToken).ConfigureAwait(false))!;
+        catch (Exception ex)
+        {
+            return new ValueTask<MessageResponse>(Task.FromException<MessageResponse>(ex));
+        }
+
+        return SendAsync(this, uri, files, messageEditRequestPartial, cancellationToken);
+
+        static async ValueTask<MessageResponse> SendAsync(
+            DiscordClient client, string uri, IReadOnlyList<Client.FileParameter> files, MessageEditRequestPartial messageEditRequestPartial, CancellationToken cancellationToken)
+        {
+            using var requestContent = new MultipartFormDataContent(Guid.NewGuid().ToString("N"));
+            var payload = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(messageEditRequestPartial, DiscordClientJsonSerializerContext.Default.MessageEditRequestPartial));
+            payload.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+            requestContent.Add(payload, "payload_json");
+            AddMessageFiles(requestContent, files);
+            using var response = await client.SendCoreAsync(HttpMethod.Patch, uri, requestContent, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            return (await JsonSerializer.DeserializeAsync(stream, DiscordClientJsonSerializerContext.Default.MessageResponse, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 }
 
@@ -347,10 +483,16 @@ public partial interface IWebhooksApi
 
 public partial class DiscordClient
 {
-    async ValueTask<MessageResponse> IWebhooksApi.UpdateOriginalWebhookMessageAsync(string webhookId, string webhookToken, IReadOnlyList<Client.FileParameter> files, IncomingWebhookUpdateRequestPartial incomingWebhookUpdateRequestPartial, string? threadId, bool? withComponents, CancellationToken cancellationToken)
+    ValueTask<MessageResponse> IWebhooksApi.UpdateOriginalWebhookMessageAsync(string webhookId, string webhookToken, IReadOnlyList<Client.FileParameter> files, IncomingWebhookUpdateRequestPartial incomingWebhookUpdateRequestPartial, string? threadId, bool? withComponents, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<MessageResponse>(Task.FromCanceled<MessageResponse>(cancellationToken));
+        }
+
+        
         string uri;
+        try
         {
             var path_webhook_id = Uri.EscapeDataString(webhookId);
             var path_webhook_token = Uri.EscapeDataString(webhookToken);
@@ -371,14 +513,25 @@ public partial class DiscordClient
             }
             uri = route.ToString();
         }
-        using var requestContent = new MultipartFormDataContent(Guid.NewGuid().ToString("N"));
-        var payload = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(incomingWebhookUpdateRequestPartial, DiscordClientJsonSerializerContext.Default.IncomingWebhookUpdateRequestPartial));
-        payload.Headers.ContentType = new MediaTypeHeaderValue("application/json");
-        requestContent.Add(payload, "payload_json");
-        AddMessageFiles(requestContent, files);
-        using var response = await SendCoreAsync(HttpMethod.Patch, uri, requestContent, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        return (await JsonSerializer.DeserializeAsync(stream, DiscordClientJsonSerializerContext.Default.MessageResponse, cancellationToken).ConfigureAwait(false))!;
+        catch (Exception ex)
+        {
+            return new ValueTask<MessageResponse>(Task.FromException<MessageResponse>(ex));
+        }
+
+        return SendAsync(this, uri, files, incomingWebhookUpdateRequestPartial, cancellationToken);
+
+        static async ValueTask<MessageResponse> SendAsync(
+            DiscordClient client, string uri, IReadOnlyList<Client.FileParameter> files, IncomingWebhookUpdateRequestPartial incomingWebhookUpdateRequestPartial, CancellationToken cancellationToken)
+        {
+            using var requestContent = new MultipartFormDataContent(Guid.NewGuid().ToString("N"));
+            var payload = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(incomingWebhookUpdateRequestPartial, DiscordClientJsonSerializerContext.Default.IncomingWebhookUpdateRequestPartial));
+            payload.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+            requestContent.Add(payload, "payload_json");
+            AddMessageFiles(requestContent, files);
+            using var response = await client.SendCoreAsync(HttpMethod.Patch, uri, requestContent, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            return (await JsonSerializer.DeserializeAsync(stream, DiscordClientJsonSerializerContext.Default.MessageResponse, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 }
 
@@ -393,10 +546,16 @@ public partial interface IWebhooksApi
 
 public partial class DiscordClient
 {
-    async ValueTask<MessageResponse> IWebhooksApi.UpdateWebhookMessageAsync(string webhookId, string webhookToken, string messageId, IReadOnlyList<Client.FileParameter> files, IncomingWebhookUpdateRequestPartial incomingWebhookUpdateRequestPartial, string? threadId, bool? withComponents, CancellationToken cancellationToken)
+    ValueTask<MessageResponse> IWebhooksApi.UpdateWebhookMessageAsync(string webhookId, string webhookToken, string messageId, IReadOnlyList<Client.FileParameter> files, IncomingWebhookUpdateRequestPartial incomingWebhookUpdateRequestPartial, string? threadId, bool? withComponents, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<MessageResponse>(Task.FromCanceled<MessageResponse>(cancellationToken));
+        }
+
+        
         string uri;
+        try
         {
             var path_webhook_id = Uri.EscapeDataString(webhookId);
             var path_webhook_token = Uri.EscapeDataString(webhookToken);
@@ -418,14 +577,25 @@ public partial class DiscordClient
             }
             uri = route.ToString();
         }
-        using var requestContent = new MultipartFormDataContent(Guid.NewGuid().ToString("N"));
-        var payload = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(incomingWebhookUpdateRequestPartial, DiscordClientJsonSerializerContext.Default.IncomingWebhookUpdateRequestPartial));
-        payload.Headers.ContentType = new MediaTypeHeaderValue("application/json");
-        requestContent.Add(payload, "payload_json");
-        AddMessageFiles(requestContent, files);
-        using var response = await SendCoreAsync(HttpMethod.Patch, uri, requestContent, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        return (await JsonSerializer.DeserializeAsync(stream, DiscordClientJsonSerializerContext.Default.MessageResponse, cancellationToken).ConfigureAwait(false))!;
+        catch (Exception ex)
+        {
+            return new ValueTask<MessageResponse>(Task.FromException<MessageResponse>(ex));
+        }
+
+        return SendAsync(this, uri, files, incomingWebhookUpdateRequestPartial, cancellationToken);
+
+        static async ValueTask<MessageResponse> SendAsync(
+            DiscordClient client, string uri, IReadOnlyList<Client.FileParameter> files, IncomingWebhookUpdateRequestPartial incomingWebhookUpdateRequestPartial, CancellationToken cancellationToken)
+        {
+            using var requestContent = new MultipartFormDataContent(Guid.NewGuid().ToString("N"));
+            var payload = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(incomingWebhookUpdateRequestPartial, DiscordClientJsonSerializerContext.Default.IncomingWebhookUpdateRequestPartial));
+            payload.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+            requestContent.Add(payload, "payload_json");
+            AddMessageFiles(requestContent, files);
+            using var response = await client.SendCoreAsync(HttpMethod.Patch, uri, requestContent, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            return (await JsonSerializer.DeserializeAsync(stream, DiscordClientJsonSerializerContext.Default.MessageResponse, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 }
 
@@ -438,20 +608,37 @@ public partial interface IApplicationsApi
 
 public partial class DiscordClient
 {
-    async ValueTask<ActivitiesAttachmentResponse> IApplicationsApi.UploadApplicationAttachmentAsync(string applicationId, Client.FileParameter file, CancellationToken cancellationToken)
+    ValueTask<ActivitiesAttachmentResponse> IApplicationsApi.UploadApplicationAttachmentAsync(string applicationId, Client.FileParameter file, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<ActivitiesAttachmentResponse>(Task.FromCanceled<ActivitiesAttachmentResponse>(cancellationToken));
+        }
+
+        
         string uri;
+        try
         {
             var path_application_id = Uri.EscapeDataString(applicationId);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/applications/{path_application_id}/attachment");
             uri = route.ToString();
         }
-        using var requestContent = new MultipartFormDataContent(Guid.NewGuid().ToString("N"));
-        AddMultipartFile(requestContent, "file", file);
-        using var response = await SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        return (await JsonSerializer.DeserializeAsync(stream, DiscordClientJsonSerializerContext.Default.ActivitiesAttachmentResponse, cancellationToken).ConfigureAwait(false))!;
+        catch (Exception ex)
+        {
+            return new ValueTask<ActivitiesAttachmentResponse>(Task.FromException<ActivitiesAttachmentResponse>(ex));
+        }
+
+        return SendAsync(this, uri, file, cancellationToken);
+
+        static async ValueTask<ActivitiesAttachmentResponse> SendAsync(
+            DiscordClient client, string uri, Client.FileParameter file, CancellationToken cancellationToken)
+        {
+            using var requestContent = new MultipartFormDataContent(Guid.NewGuid().ToString("N"));
+            AddMultipartFile(requestContent, "file", file);
+            using var response = await client.SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            return (await JsonSerializer.DeserializeAsync(stream, DiscordClientJsonSerializerContext.Default.ActivitiesAttachmentResponse, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 }
 

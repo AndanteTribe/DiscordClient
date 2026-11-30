@@ -21,10 +21,15 @@ public partial class DiscordClient : ISkusApi
     /// <summary>Discord Skus operations.</summary>
     public ISkusApi SkusApi => this;
 
-    async ValueTask<SubscriptionResponse> ISkusApi.GetSkuSubscriptionAsync(string skuIdRaw, string subscriptionIdRaw, string? userId, CancellationToken cancellationToken)
+    ValueTask<SubscriptionResponse> ISkusApi.GetSkuSubscriptionAsync(string skuIdRaw, string subscriptionIdRaw, string? userId, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<SubscriptionResponse>(Task.FromCanceled<SubscriptionResponse>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var sku_id = Uri.EscapeDataString(skuIdRaw);
             var subscription_id = Uri.EscapeDataString(subscriptionIdRaw);
@@ -38,16 +43,32 @@ public partial class DiscordClient : ISkusApi
                 separator = '&';
             }
             uri = route.ToString();
-        }        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<SubscriptionResponse>();
-        return (await JsonSerializer.DeserializeAsync<SubscriptionResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask<SubscriptionResponse>(Task.FromException<SubscriptionResponse>(ex));
+        }
+        return SendAsync(this, uri, cancellationToken);
+
+        static async ValueTask<SubscriptionResponse> SendAsync(
+            DiscordClient client, string uri, CancellationToken cancellationToken)
+        {
+            using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<SubscriptionResponse>();
+            return (await JsonSerializer.DeserializeAsync<SubscriptionResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask<List<SubscriptionResponse>> ISkusApi.GetSkuSubscriptionsAsync(string skuIdRaw, string? before, string? after, int? limit, string? userId, CancellationToken cancellationToken)
+    ValueTask<List<SubscriptionResponse>> ISkusApi.GetSkuSubscriptionsAsync(string skuIdRaw, string? before, string? after, int? limit, string? userId, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<List<SubscriptionResponse>>(Task.FromCanceled<List<SubscriptionResponse>>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var sku_id = Uri.EscapeDataString(skuIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/skus/{sku_id}/subscriptions");
@@ -81,10 +102,21 @@ public partial class DiscordClient : ISkusApi
                 separator = '&';
             }
             uri = route.ToString();
-        }        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<List<SubscriptionResponse>>();
-        return (await JsonSerializer.DeserializeAsync<List<SubscriptionResponse>>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask<List<SubscriptionResponse>>(Task.FromException<List<SubscriptionResponse>>(ex));
+        }
+        return SendAsync(this, uri, cancellationToken);
+
+        static async ValueTask<List<SubscriptionResponse>> SendAsync(
+            DiscordClient client, string uri, CancellationToken cancellationToken)
+        {
+            using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<List<SubscriptionResponse>>();
+            return (await JsonSerializer.DeserializeAsync<List<SubscriptionResponse>>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
 }

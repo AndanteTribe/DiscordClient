@@ -21,28 +21,55 @@ public partial class DiscordClient : IStickerPacksApi
     /// <summary>Discord StickerPacks operations.</summary>
     public IStickerPacksApi StickerPacksApi => this;
 
-    async ValueTask<StickerPackResponse> IStickerPacksApi.GetStickerPackAsync(string packIdRaw, CancellationToken cancellationToken)
+    ValueTask<StickerPackResponse> IStickerPacksApi.GetStickerPackAsync(string packIdRaw, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<StickerPackResponse>(Task.FromCanceled<StickerPackResponse>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var pack_id = Uri.EscapeDataString(packIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/sticker-packs/{pack_id}");
             uri = route.ToString();
-        }        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<StickerPackResponse>();
-        return (await JsonSerializer.DeserializeAsync<StickerPackResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask<StickerPackResponse>(Task.FromException<StickerPackResponse>(ex));
+        }
+        return SendAsync(this, uri, cancellationToken);
+
+        static async ValueTask<StickerPackResponse> SendAsync(
+            DiscordClient client, string uri, CancellationToken cancellationToken)
+        {
+            using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<StickerPackResponse>();
+            return (await JsonSerializer.DeserializeAsync<StickerPackResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask<StickerPackCollectionResponse> IStickerPacksApi.ListStickerPacksAsync(CancellationToken cancellationToken)
+    ValueTask<StickerPackCollectionResponse> IStickerPacksApi.ListStickerPacksAsync(CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<StickerPackCollectionResponse>(Task.FromCanceled<StickerPackCollectionResponse>(cancellationToken));
+        }
+
         const string uri = "https://discord.com/api/v10/sticker-packs";
-        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<StickerPackCollectionResponse>();
-        return (await JsonSerializer.DeserializeAsync<StickerPackCollectionResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+
+        return SendAsync(this, uri, cancellationToken);
+
+        static async ValueTask<StickerPackCollectionResponse> SendAsync(
+            DiscordClient client, string uri, CancellationToken cancellationToken)
+        {
+            using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<StickerPackCollectionResponse>();
+            return (await JsonSerializer.DeserializeAsync<StickerPackCollectionResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
 }

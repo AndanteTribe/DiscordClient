@@ -30,66 +30,126 @@ public partial class DiscordClient : IPartnerSdkApi
     /// <summary>Discord PartnerSdk operations.</summary>
     public IPartnerSdkApi PartnerSdkApi => this;
 
-    async ValueTask<ProvisionalTokenResponse> IPartnerSdkApi.BotPartnerSdkTokenAsync(BotPartnerSdkTokenRequest botPartnerSdkTokenRequest, CancellationToken cancellationToken)
+    ValueTask<ProvisionalTokenResponse> IPartnerSdkApi.BotPartnerSdkTokenAsync(BotPartnerSdkTokenRequest botPartnerSdkTokenRequest, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<ProvisionalTokenResponse>(Task.FromCanceled<ProvisionalTokenResponse>(cancellationToken));
+        }
+
         const string uri = "https://discord.com/api/v10/partner-sdk/token/bot";
-        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<BotPartnerSdkTokenRequest>();
-        using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(botPartnerSdkTokenRequest, requestTypeInfo));
-        requestContent.Headers.Add("Content-Type", "application/json");
-        using var response = await SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<ProvisionalTokenResponse>();
-        return (await JsonSerializer.DeserializeAsync<ProvisionalTokenResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+
+        return SendAsync(this, uri, botPartnerSdkTokenRequest, cancellationToken);
+
+        static async ValueTask<ProvisionalTokenResponse> SendAsync(
+            DiscordClient client, string uri, BotPartnerSdkTokenRequest botPartnerSdkTokenRequest, CancellationToken cancellationToken)
+        {
+            var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<BotPartnerSdkTokenRequest>();
+            using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(botPartnerSdkTokenRequest, requestTypeInfo));
+            requestContent.Headers.Add("Content-Type", "application/json");
+            using var response = await client.SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<ProvisionalTokenResponse>();
+            return (await JsonSerializer.DeserializeAsync<ProvisionalTokenResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask IPartnerSdkApi.BotPartnerSdkUnmergeProvisionalAccountAsync(BotPartnerSdkUnmergeProvisionalAccountRequest botPartnerSdkUnmergeProvisionalAccountRequest, CancellationToken cancellationToken)
+    ValueTask IPartnerSdkApi.BotPartnerSdkUnmergeProvisionalAccountAsync(BotPartnerSdkUnmergeProvisionalAccountRequest botPartnerSdkUnmergeProvisionalAccountRequest, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask(Task.FromCanceled(cancellationToken));
+        }
+
         const string uri = "https://discord.com/api/v10/partner-sdk/provisional-accounts/unmerge/bot";
-        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<BotPartnerSdkUnmergeProvisionalAccountRequest>();
-        using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(botPartnerSdkUnmergeProvisionalAccountRequest, requestTypeInfo));
-        requestContent.Headers.Add("Content-Type", "application/json");
-        using var response = await SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
+
+        return SendAsync(this, uri, botPartnerSdkUnmergeProvisionalAccountRequest, cancellationToken);
+
+        static async ValueTask SendAsync(
+            DiscordClient client, string uri, BotPartnerSdkUnmergeProvisionalAccountRequest botPartnerSdkUnmergeProvisionalAccountRequest, CancellationToken cancellationToken)
+        {
+            var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<BotPartnerSdkUnmergeProvisionalAccountRequest>();
+            using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(botPartnerSdkUnmergeProvisionalAccountRequest, requestTypeInfo));
+            requestContent.Headers.Add("Content-Type", "application/json");
+            using var response = await client.SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
+        }
     }
 
-    async ValueTask<ProvisionalTokenResponse> IPartnerSdkApi.PartnerSdkTokenAsync(PartnerSdkUnmergeProvisionalAccountRequest partnerSdkUnmergeProvisionalAccountRequest, CancellationToken cancellationToken)
+    ValueTask<ProvisionalTokenResponse> IPartnerSdkApi.PartnerSdkTokenAsync(PartnerSdkUnmergeProvisionalAccountRequest partnerSdkUnmergeProvisionalAccountRequest, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<ProvisionalTokenResponse>(Task.FromCanceled<ProvisionalTokenResponse>(cancellationToken));
+        }
+
         const string uri = "https://discord.com/api/v10/partner-sdk/token";
-        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<PartnerSdkUnmergeProvisionalAccountRequest>();
-        using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(partnerSdkUnmergeProvisionalAccountRequest, requestTypeInfo));
-        requestContent.Headers.Add("Content-Type", "application/json");
-        using var response = await SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<ProvisionalTokenResponse>();
-        return (await JsonSerializer.DeserializeAsync<ProvisionalTokenResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+
+        return SendAsync(this, uri, partnerSdkUnmergeProvisionalAccountRequest, cancellationToken);
+
+        static async ValueTask<ProvisionalTokenResponse> SendAsync(
+            DiscordClient client, string uri, PartnerSdkUnmergeProvisionalAccountRequest partnerSdkUnmergeProvisionalAccountRequest, CancellationToken cancellationToken)
+        {
+            var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<PartnerSdkUnmergeProvisionalAccountRequest>();
+            using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(partnerSdkUnmergeProvisionalAccountRequest, requestTypeInfo));
+            requestContent.Headers.Add("Content-Type", "application/json");
+            using var response = await client.SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<ProvisionalTokenResponse>();
+            return (await JsonSerializer.DeserializeAsync<ProvisionalTokenResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask IPartnerSdkApi.PartnerSdkUnmergeProvisionalAccountAsync(PartnerSdkUnmergeProvisionalAccountRequest partnerSdkUnmergeProvisionalAccountRequest, CancellationToken cancellationToken)
+    ValueTask IPartnerSdkApi.PartnerSdkUnmergeProvisionalAccountAsync(PartnerSdkUnmergeProvisionalAccountRequest partnerSdkUnmergeProvisionalAccountRequest, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask(Task.FromCanceled(cancellationToken));
+        }
+
         const string uri = "https://discord.com/api/v10/partner-sdk/provisional-accounts/unmerge";
-        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<PartnerSdkUnmergeProvisionalAccountRequest>();
-        using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(partnerSdkUnmergeProvisionalAccountRequest, requestTypeInfo));
-        requestContent.Headers.Add("Content-Type", "application/json");
-        using var response = await SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
+
+        return SendAsync(this, uri, partnerSdkUnmergeProvisionalAccountRequest, cancellationToken);
+
+        static async ValueTask SendAsync(
+            DiscordClient client, string uri, PartnerSdkUnmergeProvisionalAccountRequest partnerSdkUnmergeProvisionalAccountRequest, CancellationToken cancellationToken)
+        {
+            var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<PartnerSdkUnmergeProvisionalAccountRequest>();
+            using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(partnerSdkUnmergeProvisionalAccountRequest, requestTypeInfo));
+            requestContent.Headers.Add("Content-Type", "application/json");
+            using var response = await client.SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
+        }
     }
 
-    async ValueTask IPartnerSdkApi.UpdateUserMessageExternalModerationMetadataAsync(string userId1Raw, string userId2Raw, string messageIdRaw, Dictionary<string, string> requestBody, CancellationToken cancellationToken)
+    ValueTask IPartnerSdkApi.UpdateUserMessageExternalModerationMetadataAsync(string userId1Raw, string userId2Raw, string messageIdRaw, Dictionary<string, string> requestBody, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask(Task.FromCanceled(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var user_id_1 = Uri.EscapeDataString(userId1Raw);
             var user_id_2 = Uri.EscapeDataString(userId2Raw);
             var message_id = Uri.EscapeDataString(messageIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/partner-sdk/dms/{user_id_1}/{user_id_2}/messages/{message_id}/moderation-metadata");
             uri = route.ToString();
-        }        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<Dictionary<string, string>>();
-        using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(requestBody, requestTypeInfo));
-        requestContent.Headers.Add("Content-Type", "application/json");
-        using var response = await SendCoreAsync(HttpMethod.Put, uri, requestContent, cancellationToken).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask(Task.FromException(ex));
+        }
+        return SendAsync(this, uri, requestBody, cancellationToken);
+
+        static async ValueTask SendAsync(
+            DiscordClient client, string uri, Dictionary<string, string> requestBody, CancellationToken cancellationToken)
+        {
+            var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<Dictionary<string, string>>();
+            using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(requestBody, requestTypeInfo));
+            requestContent.Headers.Add("Content-Type", "application/json");
+            using var response = await client.SendCoreAsync(HttpMethod.Put, uri, requestContent, cancellationToken).ConfigureAwait(false);
+        }
     }
 
 }

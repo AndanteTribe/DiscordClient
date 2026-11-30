@@ -18,14 +18,25 @@ public partial class DiscordClient : ISoundboardDefaultSoundsApi
     /// <summary>Discord SoundboardDefaultSounds operations.</summary>
     public ISoundboardDefaultSoundsApi SoundboardDefaultSoundsApi => this;
 
-    async ValueTask<List<SoundboardSoundResponse>> ISoundboardDefaultSoundsApi.GetSoundboardDefaultSoundsAsync(CancellationToken cancellationToken)
+    ValueTask<List<SoundboardSoundResponse>> ISoundboardDefaultSoundsApi.GetSoundboardDefaultSoundsAsync(CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<List<SoundboardSoundResponse>>(Task.FromCanceled<List<SoundboardSoundResponse>>(cancellationToken));
+        }
+
         const string uri = "https://discord.com/api/v10/soundboard-default-sounds";
-        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<List<SoundboardSoundResponse>>();
-        return (await JsonSerializer.DeserializeAsync<List<SoundboardSoundResponse>>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+
+        return SendAsync(this, uri, cancellationToken);
+
+        static async ValueTask<List<SoundboardSoundResponse>> SendAsync(
+            DiscordClient client, string uri, CancellationToken cancellationToken)
+        {
+            using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<List<SoundboardSoundResponse>>();
+            return (await JsonSerializer.DeserializeAsync<List<SoundboardSoundResponse>>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
 }

@@ -60,188 +60,365 @@ public partial class DiscordClient : ILobbiesApi
     /// <summary>Discord Lobbies operations.</summary>
     public ILobbiesApi LobbiesApi => this;
 
-    async ValueTask<LobbyMemberResponse> ILobbiesApi.AddLobbyMemberAsync(string lobbyIdRaw, string userIdRaw, AddLobbyMemberRequest addLobbyMemberRequest, CancellationToken cancellationToken)
+    ValueTask<LobbyMemberResponse> ILobbiesApi.AddLobbyMemberAsync(string lobbyIdRaw, string userIdRaw, AddLobbyMemberRequest addLobbyMemberRequest, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<LobbyMemberResponse>(Task.FromCanceled<LobbyMemberResponse>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var lobby_id = Uri.EscapeDataString(lobbyIdRaw);
             var user_id = Uri.EscapeDataString(userIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/lobbies/{lobby_id}/members/{user_id}");
             uri = route.ToString();
-        }        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<AddLobbyMemberRequest>();
-        using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(addLobbyMemberRequest, requestTypeInfo));
-        requestContent.Headers.Add("Content-Type", "application/json");
-        using var response = await SendCoreAsync(HttpMethod.Put, uri, requestContent, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<LobbyMemberResponse>();
-        return (await JsonSerializer.DeserializeAsync<LobbyMemberResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask<LobbyMemberResponse>(Task.FromException<LobbyMemberResponse>(ex));
+        }
+        return SendAsync(this, uri, addLobbyMemberRequest, cancellationToken);
+
+        static async ValueTask<LobbyMemberResponse> SendAsync(
+            DiscordClient client, string uri, AddLobbyMemberRequest addLobbyMemberRequest, CancellationToken cancellationToken)
+        {
+            var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<AddLobbyMemberRequest>();
+            using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(addLobbyMemberRequest, requestTypeInfo));
+            requestContent.Headers.Add("Content-Type", "application/json");
+            using var response = await client.SendCoreAsync(HttpMethod.Put, uri, requestContent, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<LobbyMemberResponse>();
+            return (await JsonSerializer.DeserializeAsync<LobbyMemberResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask<List<LobbyMemberResponse>?> ILobbiesApi.BulkUpdateLobbyMembersAsync(string lobbyIdRaw, List<BulkLobbyMemberRequest>? bulkLobbyMemberRequest, CancellationToken cancellationToken)
+    ValueTask<List<LobbyMemberResponse>?> ILobbiesApi.BulkUpdateLobbyMembersAsync(string lobbyIdRaw, List<BulkLobbyMemberRequest>? bulkLobbyMemberRequest, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<List<LobbyMemberResponse>?>(Task.FromCanceled<List<LobbyMemberResponse>?>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var lobby_id = Uri.EscapeDataString(lobbyIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/lobbies/{lobby_id}/members/bulk");
             uri = route.ToString();
-        }        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<List<BulkLobbyMemberRequest>?>();
-        using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(bulkLobbyMemberRequest, requestTypeInfo));
-        requestContent.Headers.Add("Content-Type", "application/json");
-        using var response = await SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<List<LobbyMemberResponse>>();
-        return (await JsonSerializer.DeserializeAsync<List<LobbyMemberResponse>>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask<List<LobbyMemberResponse>?>(Task.FromException<List<LobbyMemberResponse>?>(ex));
+        }
+        return SendAsync(this, uri, bulkLobbyMemberRequest, cancellationToken);
+
+        static async ValueTask<List<LobbyMemberResponse>?> SendAsync(
+            DiscordClient client, string uri, List<BulkLobbyMemberRequest>? bulkLobbyMemberRequest, CancellationToken cancellationToken)
+        {
+            var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<List<BulkLobbyMemberRequest>?>();
+            using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(bulkLobbyMemberRequest, requestTypeInfo));
+            requestContent.Headers.Add("Content-Type", "application/json");
+            using var response = await client.SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<List<LobbyMemberResponse>>();
+            return (await JsonSerializer.DeserializeAsync<List<LobbyMemberResponse>>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask<LobbyGuildInviteResponse> ILobbiesApi.CreateLinkedLobbyGuildInviteForSelfAsync(string lobbyIdRaw, CancellationToken cancellationToken)
+    ValueTask<LobbyGuildInviteResponse> ILobbiesApi.CreateLinkedLobbyGuildInviteForSelfAsync(string lobbyIdRaw, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<LobbyGuildInviteResponse>(Task.FromCanceled<LobbyGuildInviteResponse>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var lobby_id = Uri.EscapeDataString(lobbyIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/lobbies/{lobby_id}/members/@me/invites");
             uri = route.ToString();
-        }        using var response = await SendCoreAsync(HttpMethod.Post, uri, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<LobbyGuildInviteResponse>();
-        return (await JsonSerializer.DeserializeAsync<LobbyGuildInviteResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask<LobbyGuildInviteResponse>(Task.FromException<LobbyGuildInviteResponse>(ex));
+        }
+        return SendAsync(this, uri, cancellationToken);
+
+        static async ValueTask<LobbyGuildInviteResponse> SendAsync(
+            DiscordClient client, string uri, CancellationToken cancellationToken)
+        {
+            using var response = await client.SendCoreAsync(HttpMethod.Post, uri, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<LobbyGuildInviteResponse>();
+            return (await JsonSerializer.DeserializeAsync<LobbyGuildInviteResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask<LobbyGuildInviteResponse> ILobbiesApi.CreateLinkedLobbyGuildInviteForUserAsync(string lobbyIdRaw, string userIdRaw, CancellationToken cancellationToken)
+    ValueTask<LobbyGuildInviteResponse> ILobbiesApi.CreateLinkedLobbyGuildInviteForUserAsync(string lobbyIdRaw, string userIdRaw, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<LobbyGuildInviteResponse>(Task.FromCanceled<LobbyGuildInviteResponse>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var lobby_id = Uri.EscapeDataString(lobbyIdRaw);
             var user_id = Uri.EscapeDataString(userIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/lobbies/{lobby_id}/members/{user_id}/invites");
             uri = route.ToString();
-        }        using var response = await SendCoreAsync(HttpMethod.Post, uri, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<LobbyGuildInviteResponse>();
-        return (await JsonSerializer.DeserializeAsync<LobbyGuildInviteResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask<LobbyGuildInviteResponse>(Task.FromException<LobbyGuildInviteResponse>(ex));
+        }
+        return SendAsync(this, uri, cancellationToken);
+
+        static async ValueTask<LobbyGuildInviteResponse> SendAsync(
+            DiscordClient client, string uri, CancellationToken cancellationToken)
+        {
+            using var response = await client.SendCoreAsync(HttpMethod.Post, uri, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<LobbyGuildInviteResponse>();
+            return (await JsonSerializer.DeserializeAsync<LobbyGuildInviteResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask<LobbyResponse> ILobbiesApi.CreateLobbyAsync(CreateLobbyRequest createLobbyRequest, CancellationToken cancellationToken)
+    ValueTask<LobbyResponse> ILobbiesApi.CreateLobbyAsync(CreateLobbyRequest createLobbyRequest, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<LobbyResponse>(Task.FromCanceled<LobbyResponse>(cancellationToken));
+        }
+
         const string uri = "https://discord.com/api/v10/lobbies";
-        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<CreateLobbyRequest>();
-        using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(createLobbyRequest, requestTypeInfo));
-        requestContent.Headers.Add("Content-Type", "application/json");
-        using var response = await SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<LobbyResponse>();
-        return (await JsonSerializer.DeserializeAsync<LobbyResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+
+        return SendAsync(this, uri, createLobbyRequest, cancellationToken);
+
+        static async ValueTask<LobbyResponse> SendAsync(
+            DiscordClient client, string uri, CreateLobbyRequest createLobbyRequest, CancellationToken cancellationToken)
+        {
+            var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<CreateLobbyRequest>();
+            using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(createLobbyRequest, requestTypeInfo));
+            requestContent.Headers.Add("Content-Type", "application/json");
+            using var response = await client.SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<LobbyResponse>();
+            return (await JsonSerializer.DeserializeAsync<LobbyResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask<LobbyMessageResponse> ILobbiesApi.CreateLobbyMessageAsync(string lobbyIdRaw, SDKMessageRequest sDKMessageRequest, CancellationToken cancellationToken)
+    ValueTask<LobbyMessageResponse> ILobbiesApi.CreateLobbyMessageAsync(string lobbyIdRaw, SDKMessageRequest sDKMessageRequest, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<LobbyMessageResponse>(Task.FromCanceled<LobbyMessageResponse>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var lobby_id = Uri.EscapeDataString(lobbyIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/lobbies/{lobby_id}/messages");
             uri = route.ToString();
-        }        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<SDKMessageRequest>();
-        using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(sDKMessageRequest, requestTypeInfo));
-        requestContent.Headers.Add("Content-Type", "application/json");
-        using var response = await SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<LobbyMessageResponse>();
-        return (await JsonSerializer.DeserializeAsync<LobbyMessageResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask<LobbyMessageResponse>(Task.FromException<LobbyMessageResponse>(ex));
+        }
+        return SendAsync(this, uri, sDKMessageRequest, cancellationToken);
+
+        static async ValueTask<LobbyMessageResponse> SendAsync(
+            DiscordClient client, string uri, SDKMessageRequest sDKMessageRequest, CancellationToken cancellationToken)
+        {
+            var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<SDKMessageRequest>();
+            using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(sDKMessageRequest, requestTypeInfo));
+            requestContent.Headers.Add("Content-Type", "application/json");
+            using var response = await client.SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<LobbyMessageResponse>();
+            return (await JsonSerializer.DeserializeAsync<LobbyMessageResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask<LobbyResponse> ILobbiesApi.CreateOrJoinLobbyAsync(CreateOrJoinLobbyRequest createOrJoinLobbyRequest, CancellationToken cancellationToken)
+    ValueTask<LobbyResponse> ILobbiesApi.CreateOrJoinLobbyAsync(CreateOrJoinLobbyRequest createOrJoinLobbyRequest, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<LobbyResponse>(Task.FromCanceled<LobbyResponse>(cancellationToken));
+        }
+
         const string uri = "https://discord.com/api/v10/lobbies";
-        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<CreateOrJoinLobbyRequest>();
-        using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(createOrJoinLobbyRequest, requestTypeInfo));
-        requestContent.Headers.Add("Content-Type", "application/json");
-        using var response = await SendCoreAsync(HttpMethod.Put, uri, requestContent, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<LobbyResponse>();
-        return (await JsonSerializer.DeserializeAsync<LobbyResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+
+        return SendAsync(this, uri, createOrJoinLobbyRequest, cancellationToken);
+
+        static async ValueTask<LobbyResponse> SendAsync(
+            DiscordClient client, string uri, CreateOrJoinLobbyRequest createOrJoinLobbyRequest, CancellationToken cancellationToken)
+        {
+            var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<CreateOrJoinLobbyRequest>();
+            using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(createOrJoinLobbyRequest, requestTypeInfo));
+            requestContent.Headers.Add("Content-Type", "application/json");
+            using var response = await client.SendCoreAsync(HttpMethod.Put, uri, requestContent, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<LobbyResponse>();
+            return (await JsonSerializer.DeserializeAsync<LobbyResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask ILobbiesApi.DeleteLobbyAsync(string lobbyIdRaw, CancellationToken cancellationToken)
+    ValueTask ILobbiesApi.DeleteLobbyAsync(string lobbyIdRaw, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask(Task.FromCanceled(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var lobby_id = Uri.EscapeDataString(lobbyIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/lobbies/{lobby_id}");
             uri = route.ToString();
-        }        using var response = await SendCoreAsync(HttpMethod.Delete, uri, cancellationToken).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask(Task.FromException(ex));
+        }
+        return SendCoreAsync(HttpMethod.Delete, uri, content: null, disposeResponse: true, cancellationToken).AsValueTask();
+
     }
 
-    async ValueTask ILobbiesApi.DeleteLobbyMemberAsync(string lobbyIdRaw, string userIdRaw, CancellationToken cancellationToken)
+    ValueTask ILobbiesApi.DeleteLobbyMemberAsync(string lobbyIdRaw, string userIdRaw, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask(Task.FromCanceled(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var lobby_id = Uri.EscapeDataString(lobbyIdRaw);
             var user_id = Uri.EscapeDataString(userIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/lobbies/{lobby_id}/members/{user_id}");
             uri = route.ToString();
-        }        using var response = await SendCoreAsync(HttpMethod.Delete, uri, cancellationToken).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask(Task.FromException(ex));
+        }
+        return SendCoreAsync(HttpMethod.Delete, uri, content: null, disposeResponse: true, cancellationToken).AsValueTask();
+
     }
 
-    async ValueTask<LobbyResponse> ILobbiesApi.EditLobbyAsync(string lobbyIdRaw, EditLobbyRequest editLobbyRequest, CancellationToken cancellationToken)
+    ValueTask<LobbyResponse> ILobbiesApi.EditLobbyAsync(string lobbyIdRaw, EditLobbyRequest editLobbyRequest, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<LobbyResponse>(Task.FromCanceled<LobbyResponse>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var lobby_id = Uri.EscapeDataString(lobbyIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/lobbies/{lobby_id}");
             uri = route.ToString();
-        }        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<EditLobbyRequest>();
-        using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(editLobbyRequest, requestTypeInfo));
-        requestContent.Headers.Add("Content-Type", "application/json");
-        using var response = await SendCoreAsync(HttpMethod.Patch, uri, requestContent, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<LobbyResponse>();
-        return (await JsonSerializer.DeserializeAsync<LobbyResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask<LobbyResponse>(Task.FromException<LobbyResponse>(ex));
+        }
+        return SendAsync(this, uri, editLobbyRequest, cancellationToken);
+
+        static async ValueTask<LobbyResponse> SendAsync(
+            DiscordClient client, string uri, EditLobbyRequest editLobbyRequest, CancellationToken cancellationToken)
+        {
+            var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<EditLobbyRequest>();
+            using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(editLobbyRequest, requestTypeInfo));
+            requestContent.Headers.Add("Content-Type", "application/json");
+            using var response = await client.SendCoreAsync(HttpMethod.Patch, uri, requestContent, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<LobbyResponse>();
+            return (await JsonSerializer.DeserializeAsync<LobbyResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask<LobbyResponse> ILobbiesApi.EditLobbyChannelLinkAsync(string lobbyIdRaw, EditLobbyChannelLinkRequest editLobbyChannelLinkRequest, CancellationToken cancellationToken)
+    ValueTask<LobbyResponse> ILobbiesApi.EditLobbyChannelLinkAsync(string lobbyIdRaw, EditLobbyChannelLinkRequest editLobbyChannelLinkRequest, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<LobbyResponse>(Task.FromCanceled<LobbyResponse>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var lobby_id = Uri.EscapeDataString(lobbyIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/lobbies/{lobby_id}/channel-linking");
             uri = route.ToString();
-        }        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<EditLobbyChannelLinkRequest>();
-        using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(editLobbyChannelLinkRequest, requestTypeInfo));
-        requestContent.Headers.Add("Content-Type", "application/json");
-        using var response = await SendCoreAsync(HttpMethod.Patch, uri, requestContent, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<LobbyResponse>();
-        return (await JsonSerializer.DeserializeAsync<LobbyResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask<LobbyResponse>(Task.FromException<LobbyResponse>(ex));
+        }
+        return SendAsync(this, uri, editLobbyChannelLinkRequest, cancellationToken);
+
+        static async ValueTask<LobbyResponse> SendAsync(
+            DiscordClient client, string uri, EditLobbyChannelLinkRequest editLobbyChannelLinkRequest, CancellationToken cancellationToken)
+        {
+            var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<EditLobbyChannelLinkRequest>();
+            using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(editLobbyChannelLinkRequest, requestTypeInfo));
+            requestContent.Headers.Add("Content-Type", "application/json");
+            using var response = await client.SendCoreAsync(HttpMethod.Patch, uri, requestContent, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<LobbyResponse>();
+            return (await JsonSerializer.DeserializeAsync<LobbyResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask<LobbyResponse> ILobbiesApi.GetLobbyAsync(string lobbyIdRaw, CancellationToken cancellationToken)
+    ValueTask<LobbyResponse> ILobbiesApi.GetLobbyAsync(string lobbyIdRaw, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<LobbyResponse>(Task.FromCanceled<LobbyResponse>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var lobby_id = Uri.EscapeDataString(lobbyIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/lobbies/{lobby_id}");
             uri = route.ToString();
-        }        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<LobbyResponse>();
-        return (await JsonSerializer.DeserializeAsync<LobbyResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask<LobbyResponse>(Task.FromException<LobbyResponse>(ex));
+        }
+        return SendAsync(this, uri, cancellationToken);
+
+        static async ValueTask<LobbyResponse> SendAsync(
+            DiscordClient client, string uri, CancellationToken cancellationToken)
+        {
+            using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<LobbyResponse>();
+            return (await JsonSerializer.DeserializeAsync<LobbyResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask<List<LobbyMessageResponse>?> ILobbiesApi.GetLobbyMessagesAsync(string lobbyIdRaw, int? limit, CancellationToken cancellationToken)
+    ValueTask<List<LobbyMessageResponse>?> ILobbiesApi.GetLobbyMessagesAsync(string lobbyIdRaw, int? limit, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<List<LobbyMessageResponse>?>(Task.FromCanceled<List<LobbyMessageResponse>?>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var lobby_id = Uri.EscapeDataString(lobbyIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/lobbies/{lobby_id}/messages");
@@ -254,36 +431,74 @@ public partial class DiscordClient : ILobbiesApi
                 separator = '&';
             }
             uri = route.ToString();
-        }        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<List<LobbyMessageResponse>>();
-        return (await JsonSerializer.DeserializeAsync<List<LobbyMessageResponse>>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask<List<LobbyMessageResponse>?>(Task.FromException<List<LobbyMessageResponse>?>(ex));
+        }
+        return SendAsync(this, uri, cancellationToken);
+
+        static async ValueTask<List<LobbyMessageResponse>?> SendAsync(
+            DiscordClient client, string uri, CancellationToken cancellationToken)
+        {
+            using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<List<LobbyMessageResponse>>();
+            return (await JsonSerializer.DeserializeAsync<List<LobbyMessageResponse>>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask ILobbiesApi.LeaveLobbyAsync(string lobbyIdRaw, CancellationToken cancellationToken)
+    ValueTask ILobbiesApi.LeaveLobbyAsync(string lobbyIdRaw, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask(Task.FromCanceled(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var lobby_id = Uri.EscapeDataString(lobbyIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/lobbies/{lobby_id}/members/@me");
             uri = route.ToString();
-        }        using var response = await SendCoreAsync(HttpMethod.Delete, uri, cancellationToken).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask(Task.FromException(ex));
+        }
+        return SendCoreAsync(HttpMethod.Delete, uri, content: null, disposeResponse: true, cancellationToken).AsValueTask();
+
     }
 
-    async ValueTask ILobbiesApi.UpdateLobbyMessageExternalModerationMetadataAsync(string lobbyIdRaw, string messageIdRaw, Dictionary<string, string> requestBody, CancellationToken cancellationToken)
+    ValueTask ILobbiesApi.UpdateLobbyMessageExternalModerationMetadataAsync(string lobbyIdRaw, string messageIdRaw, Dictionary<string, string> requestBody, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask(Task.FromCanceled(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var lobby_id = Uri.EscapeDataString(lobbyIdRaw);
             var message_id = Uri.EscapeDataString(messageIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/lobbies/{lobby_id}/messages/{message_id}/moderation-metadata");
             uri = route.ToString();
-        }        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<Dictionary<string, string>>();
-        using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(requestBody, requestTypeInfo));
-        requestContent.Headers.Add("Content-Type", "application/json");
-        using var response = await SendCoreAsync(HttpMethod.Put, uri, requestContent, cancellationToken).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask(Task.FromException(ex));
+        }
+        return SendAsync(this, uri, requestBody, cancellationToken);
+
+        static async ValueTask SendAsync(
+            DiscordClient client, string uri, Dictionary<string, string> requestBody, CancellationToken cancellationToken)
+        {
+            var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<Dictionary<string, string>>();
+            using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(requestBody, requestTypeInfo));
+            requestContent.Headers.Add("Content-Type", "application/json");
+            using var response = await client.SendCoreAsync(HttpMethod.Put, uri, requestContent, cancellationToken).ConfigureAwait(false);
+        }
     }
 
 }

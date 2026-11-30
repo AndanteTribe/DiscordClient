@@ -21,24 +21,46 @@ public partial class DiscordClient : IGatewayApi
     /// <summary>Discord Gateway operations.</summary>
     public IGatewayApi GatewayApi => this;
 
-    async ValueTask<GatewayBotResponse> IGatewayApi.GetBotGatewayAsync(CancellationToken cancellationToken)
+    ValueTask<GatewayBotResponse> IGatewayApi.GetBotGatewayAsync(CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<GatewayBotResponse>(Task.FromCanceled<GatewayBotResponse>(cancellationToken));
+        }
+
         const string uri = "https://discord.com/api/v10/gateway/bot";
-        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<GatewayBotResponse>();
-        return (await JsonSerializer.DeserializeAsync<GatewayBotResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+
+        return SendAsync(this, uri, cancellationToken);
+
+        static async ValueTask<GatewayBotResponse> SendAsync(
+            DiscordClient client, string uri, CancellationToken cancellationToken)
+        {
+            using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<GatewayBotResponse>();
+            return (await JsonSerializer.DeserializeAsync<GatewayBotResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask<GatewayResponse> IGatewayApi.GetGatewayAsync(CancellationToken cancellationToken)
+    ValueTask<GatewayResponse> IGatewayApi.GetGatewayAsync(CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<GatewayResponse>(Task.FromCanceled<GatewayResponse>(cancellationToken));
+        }
+
         const string uri = "https://discord.com/api/v10/gateway";
-        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<GatewayResponse>();
-        return (await JsonSerializer.DeserializeAsync<GatewayResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+
+        return SendAsync(this, uri, cancellationToken);
+
+        static async ValueTask<GatewayResponse> SendAsync(
+            DiscordClient client, string uri, CancellationToken cancellationToken)
+        {
+            using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<GatewayResponse>();
+            return (await JsonSerializer.DeserializeAsync<GatewayResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
 }
