@@ -51,48 +51,90 @@ public partial class DiscordClient : IUsersApi
     /// <summary>Discord Users operations.</summary>
     public IUsersApi UsersApi => this;
 
-    async ValueTask<AddGroupDmUser201Response> IUsersApi.CreateDmAsync(CreatePrivateChannelRequest createPrivateChannelRequest, CancellationToken cancellationToken)
+    ValueTask<AddGroupDmUser201Response> IUsersApi.CreateDmAsync(CreatePrivateChannelRequest createPrivateChannelRequest, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<AddGroupDmUser201Response>(Task.FromCanceled<AddGroupDmUser201Response>(cancellationToken));
+        }
+
         const string uri = "https://discord.com/api/v10/users/@me/channels";
-        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<CreatePrivateChannelRequest>();
-        using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(createPrivateChannelRequest, requestTypeInfo));
-        requestContent.Headers.Add("Content-Type", "application/json");
-        using var response = await SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<AddGroupDmUser201Response>();
-        return (await JsonSerializer.DeserializeAsync<AddGroupDmUser201Response>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+
+        return SendAsync(this, uri, createPrivateChannelRequest, cancellationToken);
+
+        static async ValueTask<AddGroupDmUser201Response> SendAsync(
+            DiscordClient client, string uri, CreatePrivateChannelRequest createPrivateChannelRequest, CancellationToken cancellationToken)
+        {
+            var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<CreatePrivateChannelRequest>();
+            using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(createPrivateChannelRequest, requestTypeInfo));
+            requestContent.Headers.Add("Content-Type", "application/json");
+            using var response = await client.SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<AddGroupDmUser201Response>();
+            return (await JsonSerializer.DeserializeAsync<AddGroupDmUser201Response>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask IUsersApi.DeleteApplicationUserRoleConnectionAsync(string applicationIdRaw, CancellationToken cancellationToken)
+    ValueTask IUsersApi.DeleteApplicationUserRoleConnectionAsync(string applicationIdRaw, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask(Task.FromCanceled(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var application_id = Uri.EscapeDataString(applicationIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/users/@me/applications/{application_id}/role-connection");
             uri = route.ToString();
-        }        using var response = await SendCoreAsync(HttpMethod.Delete, uri, cancellationToken).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask(Task.FromException(ex));
+        }
+        return SendCoreAsync(HttpMethod.Delete, uri, content: null, disposeResponse: true, cancellationToken).AsValueTask();
     }
 
-    async ValueTask<ApplicationUserRoleConnectionResponse> IUsersApi.GetApplicationUserRoleConnectionAsync(string applicationIdRaw, CancellationToken cancellationToken)
+    ValueTask<ApplicationUserRoleConnectionResponse> IUsersApi.GetApplicationUserRoleConnectionAsync(string applicationIdRaw, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<ApplicationUserRoleConnectionResponse>(Task.FromCanceled<ApplicationUserRoleConnectionResponse>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var application_id = Uri.EscapeDataString(applicationIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/users/@me/applications/{application_id}/role-connection");
             uri = route.ToString();
-        }        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<ApplicationUserRoleConnectionResponse>();
-        return (await JsonSerializer.DeserializeAsync<ApplicationUserRoleConnectionResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask<ApplicationUserRoleConnectionResponse>(Task.FromException<ApplicationUserRoleConnectionResponse>(ex));
+        }
+        return SendAsync(this, uri, cancellationToken);
+
+        static async ValueTask<ApplicationUserRoleConnectionResponse> SendAsync(
+            DiscordClient client, string uri, CancellationToken cancellationToken)
+        {
+            using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<ApplicationUserRoleConnectionResponse>();
+            return (await JsonSerializer.DeserializeAsync<ApplicationUserRoleConnectionResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask<List<EntitlementResponse>> IUsersApi.GetCurrentUserApplicationEntitlementsAsync(string applicationIdRaw, GetEntitlementsSkuIdsParameter? skuIds, bool? excludeConsumed, CancellationToken cancellationToken)
+    ValueTask<List<EntitlementResponse>> IUsersApi.GetCurrentUserApplicationEntitlementsAsync(string applicationIdRaw, GetEntitlementsSkuIdsParameter? skuIds, bool? excludeConsumed, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<List<EntitlementResponse>>(Task.FromCanceled<List<EntitlementResponse>>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var application_id = Uri.EscapeDataString(applicationIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/users/@me/applications/{application_id}/entitlements");
@@ -126,75 +168,155 @@ public partial class DiscordClient : IUsersApi
                 separator = '&';
             }
             uri = route.ToString();
-        }        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<List<EntitlementResponse>>();
-        return (await JsonSerializer.DeserializeAsync<List<EntitlementResponse>>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask<List<EntitlementResponse>>(Task.FromException<List<EntitlementResponse>>(ex));
+        }
+        return SendAsync(this, uri, cancellationToken);
+
+        static async ValueTask<List<EntitlementResponse>> SendAsync(
+            DiscordClient client, string uri, CancellationToken cancellationToken)
+        {
+            using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<List<EntitlementResponse>>();
+            return (await JsonSerializer.DeserializeAsync<List<EntitlementResponse>>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask<PrivateGuildMemberResponse> IUsersApi.GetMyGuildMemberAsync(string guildIdRaw, CancellationToken cancellationToken)
+    ValueTask<PrivateGuildMemberResponse> IUsersApi.GetMyGuildMemberAsync(string guildIdRaw, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<PrivateGuildMemberResponse>(Task.FromCanceled<PrivateGuildMemberResponse>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var guild_id = Uri.EscapeDataString(guildIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/users/@me/guilds/{guild_id}/member");
             uri = route.ToString();
-        }        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<PrivateGuildMemberResponse>();
-        return (await JsonSerializer.DeserializeAsync<PrivateGuildMemberResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask<PrivateGuildMemberResponse>(Task.FromException<PrivateGuildMemberResponse>(ex));
+        }
+        return SendAsync(this, uri, cancellationToken);
+
+        static async ValueTask<PrivateGuildMemberResponse> SendAsync(
+            DiscordClient client, string uri, CancellationToken cancellationToken)
+        {
+            using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<PrivateGuildMemberResponse>();
+            return (await JsonSerializer.DeserializeAsync<PrivateGuildMemberResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask<UserPIIResponse> IUsersApi.GetMyUserAsync(CancellationToken cancellationToken)
+    ValueTask<UserPIIResponse> IUsersApi.GetMyUserAsync(CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<UserPIIResponse>(Task.FromCanceled<UserPIIResponse>(cancellationToken));
+        }
+
         const string uri = "https://discord.com/api/v10/users/@me";
-        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<UserPIIResponse>();
-        return (await JsonSerializer.DeserializeAsync<UserPIIResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+
+        return SendAsync(this, uri, cancellationToken);
+
+        static async ValueTask<UserPIIResponse> SendAsync(
+            DiscordClient client, string uri, CancellationToken cancellationToken)
+        {
+            using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<UserPIIResponse>();
+            return (await JsonSerializer.DeserializeAsync<UserPIIResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask<UserResponse> IUsersApi.GetUserAsync(string userIdRaw, CancellationToken cancellationToken)
+    ValueTask<UserResponse> IUsersApi.GetUserAsync(string userIdRaw, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<UserResponse>(Task.FromCanceled<UserResponse>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var user_id = Uri.EscapeDataString(userIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/users/{user_id}");
             uri = route.ToString();
-        }        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<UserResponse>();
-        return (await JsonSerializer.DeserializeAsync<UserResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask<UserResponse>(Task.FromException<UserResponse>(ex));
+        }
+        return SendAsync(this, uri, cancellationToken);
+
+        static async ValueTask<UserResponse> SendAsync(
+            DiscordClient client, string uri, CancellationToken cancellationToken)
+        {
+            using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<UserResponse>();
+            return (await JsonSerializer.DeserializeAsync<UserResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask IUsersApi.LeaveGuildAsync(string guildIdRaw, CancellationToken cancellationToken)
+    ValueTask IUsersApi.LeaveGuildAsync(string guildIdRaw, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask(Task.FromCanceled(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var guild_id = Uri.EscapeDataString(guildIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/users/@me/guilds/{guild_id}");
             uri = route.ToString();
-        }        using var response = await SendCoreAsync(HttpMethod.Delete, uri, cancellationToken).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask(Task.FromException(ex));
+        }
+        return SendCoreAsync(HttpMethod.Delete, uri, content: null, disposeResponse: true, cancellationToken).AsValueTask();
     }
 
-    async ValueTask<List<ConnectedAccountResponse>?> IUsersApi.ListMyConnectionsAsync(CancellationToken cancellationToken)
+    ValueTask<List<ConnectedAccountResponse>?> IUsersApi.ListMyConnectionsAsync(CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<List<ConnectedAccountResponse>?>(Task.FromCanceled<List<ConnectedAccountResponse>?>(cancellationToken));
+        }
+
         const string uri = "https://discord.com/api/v10/users/@me/connections";
-        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<List<ConnectedAccountResponse>>();
-        return (await JsonSerializer.DeserializeAsync<List<ConnectedAccountResponse>>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+
+        return SendAsync(this, uri, cancellationToken);
+
+        static async ValueTask<List<ConnectedAccountResponse>?> SendAsync(
+            DiscordClient client, string uri, CancellationToken cancellationToken)
+        {
+            using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<List<ConnectedAccountResponse>>();
+            return (await JsonSerializer.DeserializeAsync<List<ConnectedAccountResponse>>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask<List<MyGuildResponse>?> IUsersApi.ListMyGuildsAsync(string? before, string? after, int? limit, int? shard, bool? withCounts, CancellationToken cancellationToken)
+    ValueTask<List<MyGuildResponse>?> IUsersApi.ListMyGuildsAsync(string? before, string? after, int? limit, int? shard, bool? withCounts, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<List<MyGuildResponse>?>(Task.FromCanceled<List<MyGuildResponse>?>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/users/@me/guilds");
             var separator = '?';
@@ -234,40 +356,78 @@ public partial class DiscordClient : IUsersApi
                 separator = '&';
             }
             uri = route.ToString();
-        }        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<List<MyGuildResponse>>();
-        return (await JsonSerializer.DeserializeAsync<List<MyGuildResponse>>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask<List<MyGuildResponse>?>(Task.FromException<List<MyGuildResponse>?>(ex));
+        }
+        return SendAsync(this, uri, cancellationToken);
+
+        static async ValueTask<List<MyGuildResponse>?> SendAsync(
+            DiscordClient client, string uri, CancellationToken cancellationToken)
+        {
+            using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<List<MyGuildResponse>>();
+            return (await JsonSerializer.DeserializeAsync<List<MyGuildResponse>>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask<ApplicationUserRoleConnectionResponse> IUsersApi.UpdateApplicationUserRoleConnectionAsync(string applicationIdRaw, UpdateApplicationUserRoleConnectionRequest updateApplicationUserRoleConnectionRequest, CancellationToken cancellationToken)
+    ValueTask<ApplicationUserRoleConnectionResponse> IUsersApi.UpdateApplicationUserRoleConnectionAsync(string applicationIdRaw, UpdateApplicationUserRoleConnectionRequest updateApplicationUserRoleConnectionRequest, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<ApplicationUserRoleConnectionResponse>(Task.FromCanceled<ApplicationUserRoleConnectionResponse>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var application_id = Uri.EscapeDataString(applicationIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/users/@me/applications/{application_id}/role-connection");
             uri = route.ToString();
-        }        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<UpdateApplicationUserRoleConnectionRequest>();
-        using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(updateApplicationUserRoleConnectionRequest, requestTypeInfo));
-        requestContent.Headers.Add("Content-Type", "application/json");
-        using var response = await SendCoreAsync(HttpMethod.Put, uri, requestContent, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<ApplicationUserRoleConnectionResponse>();
-        return (await JsonSerializer.DeserializeAsync<ApplicationUserRoleConnectionResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask<ApplicationUserRoleConnectionResponse>(Task.FromException<ApplicationUserRoleConnectionResponse>(ex));
+        }
+        return SendAsync(this, uri, updateApplicationUserRoleConnectionRequest, cancellationToken);
+
+        static async ValueTask<ApplicationUserRoleConnectionResponse> SendAsync(
+            DiscordClient client, string uri, UpdateApplicationUserRoleConnectionRequest updateApplicationUserRoleConnectionRequest, CancellationToken cancellationToken)
+        {
+            var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<UpdateApplicationUserRoleConnectionRequest>();
+            using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(updateApplicationUserRoleConnectionRequest, requestTypeInfo));
+            requestContent.Headers.Add("Content-Type", "application/json");
+            using var response = await client.SendCoreAsync(HttpMethod.Put, uri, requestContent, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<ApplicationUserRoleConnectionResponse>();
+            return (await JsonSerializer.DeserializeAsync<ApplicationUserRoleConnectionResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask<UserPIIResponse> IUsersApi.UpdateMyUserAsync(BotAccountPatchRequest botAccountPatchRequest, CancellationToken cancellationToken)
+    ValueTask<UserPIIResponse> IUsersApi.UpdateMyUserAsync(BotAccountPatchRequest botAccountPatchRequest, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<UserPIIResponse>(Task.FromCanceled<UserPIIResponse>(cancellationToken));
+        }
+
         const string uri = "https://discord.com/api/v10/users/@me";
-        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<BotAccountPatchRequest>();
-        using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(botAccountPatchRequest, requestTypeInfo));
-        requestContent.Headers.Add("Content-Type", "application/json");
-        using var response = await SendCoreAsync(HttpMethod.Patch, uri, requestContent, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<UserPIIResponse>();
-        return (await JsonSerializer.DeserializeAsync<UserPIIResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+
+        return SendAsync(this, uri, botAccountPatchRequest, cancellationToken);
+
+        static async ValueTask<UserPIIResponse> SendAsync(
+            DiscordClient client, string uri, BotAccountPatchRequest botAccountPatchRequest, CancellationToken cancellationToken)
+        {
+            var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<BotAccountPatchRequest>();
+            using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(botAccountPatchRequest, requestTypeInfo));
+            requestContent.Headers.Add("Content-Type", "application/json");
+            using var response = await client.SendCoreAsync(HttpMethod.Patch, uri, requestContent, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<UserPIIResponse>();
+            return (await JsonSerializer.DeserializeAsync<UserPIIResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
 }

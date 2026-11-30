@@ -18,14 +18,25 @@ public partial class DiscordClient : IVoiceApi
     /// <summary>Discord Voice operations.</summary>
     public IVoiceApi VoiceApi => this;
 
-    async ValueTask<List<VoiceRegionResponse>?> IVoiceApi.ListVoiceRegionsAsync(CancellationToken cancellationToken)
+    ValueTask<List<VoiceRegionResponse>?> IVoiceApi.ListVoiceRegionsAsync(CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<List<VoiceRegionResponse>?>(Task.FromCanceled<List<VoiceRegionResponse>?>(cancellationToken));
+        }
+
         const string uri = "https://discord.com/api/v10/voice/regions";
-        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<List<VoiceRegionResponse>>();
-        return (await JsonSerializer.DeserializeAsync<List<VoiceRegionResponse>>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+
+        return SendAsync(this, uri, cancellationToken);
+
+        static async ValueTask<List<VoiceRegionResponse>?> SendAsync(
+            DiscordClient client, string uri, CancellationToken cancellationToken)
+        {
+            using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<List<VoiceRegionResponse>>();
+            return (await JsonSerializer.DeserializeAsync<List<VoiceRegionResponse>>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
 }

@@ -60,10 +60,15 @@ public partial class DiscordClient : IWebhooksApi
     /// <summary>Discord Webhooks operations.</summary>
     public IWebhooksApi WebhooksApi => this;
 
-    async ValueTask IWebhooksApi.DeleteOriginalWebhookMessageAsync(string webhookIdRaw, string webhookTokenRaw, string? threadId, CancellationToken cancellationToken)
+    ValueTask IWebhooksApi.DeleteOriginalWebhookMessageAsync(string webhookIdRaw, string webhookTokenRaw, string? threadId, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask(Task.FromCanceled(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var webhook_id = Uri.EscapeDataString(webhookIdRaw);
             var webhook_token = Uri.EscapeDataString(webhookTokenRaw);
@@ -77,36 +82,66 @@ public partial class DiscordClient : IWebhooksApi
                 separator = '&';
             }
             uri = route.ToString();
-        }        using var response = await SendCoreAsync(HttpMethod.Delete, uri, cancellationToken).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask(Task.FromException(ex));
+        }
+        return SendCoreAsync(HttpMethod.Delete, uri, content: null, disposeResponse: true, cancellationToken).AsValueTask();
     }
 
-    async ValueTask IWebhooksApi.DeleteWebhookAsync(string webhookIdRaw, CancellationToken cancellationToken)
+    ValueTask IWebhooksApi.DeleteWebhookAsync(string webhookIdRaw, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask(Task.FromCanceled(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var webhook_id = Uri.EscapeDataString(webhookIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/webhooks/{webhook_id}");
             uri = route.ToString();
-        }        using var response = await SendCoreAsync(HttpMethod.Delete, uri, cancellationToken).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask(Task.FromException(ex));
+        }
+        return SendCoreAsync(HttpMethod.Delete, uri, content: null, disposeResponse: true, cancellationToken).AsValueTask();
     }
 
-    async ValueTask IWebhooksApi.DeleteWebhookByTokenAsync(string webhookIdRaw, string webhookTokenRaw, CancellationToken cancellationToken)
+    ValueTask IWebhooksApi.DeleteWebhookByTokenAsync(string webhookIdRaw, string webhookTokenRaw, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask(Task.FromCanceled(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var webhook_id = Uri.EscapeDataString(webhookIdRaw);
             var webhook_token = Uri.EscapeDataString(webhookTokenRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/webhooks/{webhook_id}/{webhook_token}");
             uri = route.ToString();
-        }        using var response = await SendCoreAsync(HttpMethod.Delete, uri, cancellationToken).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask(Task.FromException(ex));
+        }
+        return SendCoreAsync(HttpMethod.Delete, uri, content: null, disposeResponse: true, cancellationToken).AsValueTask();
     }
 
-    async ValueTask IWebhooksApi.DeleteWebhookMessageAsync(string webhookIdRaw, string webhookTokenRaw, string messageIdRaw, string? threadId, CancellationToken cancellationToken)
+    ValueTask IWebhooksApi.DeleteWebhookMessageAsync(string webhookIdRaw, string webhookTokenRaw, string messageIdRaw, string? threadId, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask(Task.FromCanceled(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var webhook_id = Uri.EscapeDataString(webhookIdRaw);
             var webhook_token = Uri.EscapeDataString(webhookTokenRaw);
@@ -121,13 +156,23 @@ public partial class DiscordClient : IWebhooksApi
                 separator = '&';
             }
             uri = route.ToString();
-        }        using var response = await SendCoreAsync(HttpMethod.Delete, uri, cancellationToken).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask(Task.FromException(ex));
+        }
+        return SendCoreAsync(HttpMethod.Delete, uri, content: null, disposeResponse: true, cancellationToken).AsValueTask();
     }
 
-    async ValueTask IWebhooksApi.ExecuteGithubCompatibleWebhookAsync(string webhookIdRaw, string webhookTokenRaw, GithubWebhook githubWebhook, bool? wait, string? threadId, CancellationToken cancellationToken)
+    ValueTask IWebhooksApi.ExecuteGithubCompatibleWebhookAsync(string webhookIdRaw, string webhookTokenRaw, GithubWebhook githubWebhook, bool? wait, string? threadId, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask(Task.FromCanceled(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var webhook_id = Uri.EscapeDataString(webhookIdRaw);
             var webhook_token = Uri.EscapeDataString(webhookTokenRaw);
@@ -148,16 +193,32 @@ public partial class DiscordClient : IWebhooksApi
                 separator = '&';
             }
             uri = route.ToString();
-        }        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<GithubWebhook>();
-        using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(githubWebhook, requestTypeInfo));
-        requestContent.Headers.Add("Content-Type", "application/json");
-        using var response = await SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask(Task.FromException(ex));
+        }
+        return SendAsync(this, uri, githubWebhook, cancellationToken);
+
+        static async ValueTask SendAsync(
+            DiscordClient client, string uri, GithubWebhook githubWebhook, CancellationToken cancellationToken)
+        {
+            var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<GithubWebhook>();
+            using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(githubWebhook, requestTypeInfo));
+            requestContent.Headers.Add("Content-Type", "application/json");
+            using var response = await client.SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
+        }
     }
 
-    async ValueTask<string?> IWebhooksApi.ExecuteSlackCompatibleWebhookAsync(string webhookIdRaw, string webhookTokenRaw, SlackWebhook slackWebhook, bool? wait, string? threadId, CancellationToken cancellationToken)
+    ValueTask<string?> IWebhooksApi.ExecuteSlackCompatibleWebhookAsync(string webhookIdRaw, string webhookTokenRaw, SlackWebhook slackWebhook, bool? wait, string? threadId, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<string?>(Task.FromCanceled<string?>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var webhook_id = Uri.EscapeDataString(webhookIdRaw);
             var webhook_token = Uri.EscapeDataString(webhookTokenRaw);
@@ -178,29 +239,45 @@ public partial class DiscordClient : IWebhooksApi
                 separator = '&';
             }
             uri = route.ToString();
-        }        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<SlackWebhook>();
-        using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(slackWebhook, requestTypeInfo));
-        requestContent.Headers.Add("Content-Type", "application/json");
-        using var response = await SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
-        const string operationId = "execute_slack_compatible_webhook";
-        if (operationId == "execute_slack_compatible_webhook" && response.StatusCode == System.Net.HttpStatusCode.OK &&
-            string.Equals(response.Content.Headers.ContentType?.MediaType, "text/html", StringComparison.OrdinalIgnoreCase))
-        {
-            // Discord acknowledges a Slack-compatible webhook with the two unquoted bytes "ok".
-            var body = await response.Content.ReadAsByteArrayAsync().ConfigureAwait(false);
-            if (body.AsSpan().SequenceEqual("ok"u8))
-            {
-                return "ok";
-            }
         }
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        return (await JsonSerializer.DeserializeAsync(stream, DiscordClientJsonSerializerContext.Default.String, cancellationToken).ConfigureAwait(false))!;
+        catch (Exception ex)
+        {
+            return new ValueTask<string?>(Task.FromException<string?>(ex));
+        }
+        return SendAsync(this, uri, slackWebhook, cancellationToken);
+
+        static async ValueTask<string?> SendAsync(
+            DiscordClient client, string uri, SlackWebhook slackWebhook, CancellationToken cancellationToken)
+        {
+            var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<SlackWebhook>();
+            using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(slackWebhook, requestTypeInfo));
+            requestContent.Headers.Add("Content-Type", "application/json");
+            using var response = await client.SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
+            const string operationId = "execute_slack_compatible_webhook";
+            if (operationId == "execute_slack_compatible_webhook" && response.StatusCode == System.Net.HttpStatusCode.OK &&
+                string.Equals(response.Content.Headers.ContentType?.MediaType, "text/html", StringComparison.OrdinalIgnoreCase))
+            {
+                // Discord acknowledges a Slack-compatible webhook with the two unquoted bytes "ok".
+                var body = await response.Content.ReadAsByteArrayAsync().ConfigureAwait(false);
+                if (body.AsSpan().SequenceEqual("ok"u8))
+                {
+                    return "ok";
+                }
+            }
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            return (await JsonSerializer.DeserializeAsync(stream, DiscordClientJsonSerializerContext.Default.String, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask<MessageResponse?> IWebhooksApi.ExecuteWebhookAsync(string webhookIdRaw, string webhookTokenRaw, ExecuteWebhookRequest executeWebhookRequest, bool? wait, string? threadId, bool? withComponents, CancellationToken cancellationToken)
+    ValueTask<MessageResponse?> IWebhooksApi.ExecuteWebhookAsync(string webhookIdRaw, string webhookTokenRaw, ExecuteWebhookRequest executeWebhookRequest, bool? wait, string? threadId, bool? withComponents, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<MessageResponse?>(Task.FromCanceled<MessageResponse?>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var webhook_id = Uri.EscapeDataString(webhookIdRaw);
             var webhook_token = Uri.EscapeDataString(webhookTokenRaw);
@@ -228,23 +305,39 @@ public partial class DiscordClient : IWebhooksApi
                 separator = '&';
             }
             uri = route.ToString();
-        }        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<ExecuteWebhookRequest>();
-        using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(executeWebhookRequest, requestTypeInfo));
-        requestContent.Headers.Add("Content-Type", "application/json");
-        using var response = await SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
-        if (response.StatusCode == System.Net.HttpStatusCode.NoContent)
-        {
-            return null;
         }
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<MessageResponse>();
-        return (await JsonSerializer.DeserializeAsync<MessageResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        catch (Exception ex)
+        {
+            return new ValueTask<MessageResponse?>(Task.FromException<MessageResponse?>(ex));
+        }
+        return SendAsync(this, uri, executeWebhookRequest, cancellationToken);
+
+        static async ValueTask<MessageResponse?> SendAsync(
+            DiscordClient client, string uri, ExecuteWebhookRequest executeWebhookRequest, CancellationToken cancellationToken)
+        {
+            var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<ExecuteWebhookRequest>();
+            using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(executeWebhookRequest, requestTypeInfo));
+            requestContent.Headers.Add("Content-Type", "application/json");
+            using var response = await client.SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
+            if (response.StatusCode == System.Net.HttpStatusCode.NoContent)
+            {
+                return null;
+            }
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<MessageResponse>();
+            return (await JsonSerializer.DeserializeAsync<MessageResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask<MessageResponse> IWebhooksApi.GetOriginalWebhookMessageAsync(string webhookIdRaw, string webhookTokenRaw, string? threadId, CancellationToken cancellationToken)
+    ValueTask<MessageResponse> IWebhooksApi.GetOriginalWebhookMessageAsync(string webhookIdRaw, string webhookTokenRaw, string? threadId, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<MessageResponse>(Task.FromCanceled<MessageResponse>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var webhook_id = Uri.EscapeDataString(webhookIdRaw);
             var webhook_token = Uri.EscapeDataString(webhookTokenRaw);
@@ -258,45 +351,93 @@ public partial class DiscordClient : IWebhooksApi
                 separator = '&';
             }
             uri = route.ToString();
-        }        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<MessageResponse>();
-        return (await JsonSerializer.DeserializeAsync<MessageResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask<MessageResponse>(Task.FromException<MessageResponse>(ex));
+        }
+        return SendAsync(this, uri, cancellationToken);
+
+        static async ValueTask<MessageResponse> SendAsync(
+            DiscordClient client, string uri, CancellationToken cancellationToken)
+        {
+            using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<MessageResponse>();
+            return (await JsonSerializer.DeserializeAsync<MessageResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask<ListChannelWebhooks200ResponseInner> IWebhooksApi.GetWebhookAsync(string webhookIdRaw, CancellationToken cancellationToken)
+    ValueTask<ListChannelWebhooks200ResponseInner> IWebhooksApi.GetWebhookAsync(string webhookIdRaw, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<ListChannelWebhooks200ResponseInner>(Task.FromCanceled<ListChannelWebhooks200ResponseInner>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var webhook_id = Uri.EscapeDataString(webhookIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/webhooks/{webhook_id}");
             uri = route.ToString();
-        }        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<ListChannelWebhooks200ResponseInner>();
-        return (await JsonSerializer.DeserializeAsync<ListChannelWebhooks200ResponseInner>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask<ListChannelWebhooks200ResponseInner>(Task.FromException<ListChannelWebhooks200ResponseInner>(ex));
+        }
+        return SendAsync(this, uri, cancellationToken);
+
+        static async ValueTask<ListChannelWebhooks200ResponseInner> SendAsync(
+            DiscordClient client, string uri, CancellationToken cancellationToken)
+        {
+            using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<ListChannelWebhooks200ResponseInner>();
+            return (await JsonSerializer.DeserializeAsync<ListChannelWebhooks200ResponseInner>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask<ListChannelWebhooks200ResponseInner> IWebhooksApi.GetWebhookByTokenAsync(string webhookIdRaw, string webhookTokenRaw, CancellationToken cancellationToken)
+    ValueTask<ListChannelWebhooks200ResponseInner> IWebhooksApi.GetWebhookByTokenAsync(string webhookIdRaw, string webhookTokenRaw, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<ListChannelWebhooks200ResponseInner>(Task.FromCanceled<ListChannelWebhooks200ResponseInner>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var webhook_id = Uri.EscapeDataString(webhookIdRaw);
             var webhook_token = Uri.EscapeDataString(webhookTokenRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/webhooks/{webhook_id}/{webhook_token}");
             uri = route.ToString();
-        }        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<ListChannelWebhooks200ResponseInner>();
-        return (await JsonSerializer.DeserializeAsync<ListChannelWebhooks200ResponseInner>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask<ListChannelWebhooks200ResponseInner>(Task.FromException<ListChannelWebhooks200ResponseInner>(ex));
+        }
+        return SendAsync(this, uri, cancellationToken);
+
+        static async ValueTask<ListChannelWebhooks200ResponseInner> SendAsync(
+            DiscordClient client, string uri, CancellationToken cancellationToken)
+        {
+            using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<ListChannelWebhooks200ResponseInner>();
+            return (await JsonSerializer.DeserializeAsync<ListChannelWebhooks200ResponseInner>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask<MessageResponse> IWebhooksApi.GetWebhookMessageAsync(string webhookIdRaw, string webhookTokenRaw, string messageIdRaw, string? threadId, CancellationToken cancellationToken)
+    ValueTask<MessageResponse> IWebhooksApi.GetWebhookMessageAsync(string webhookIdRaw, string webhookTokenRaw, string messageIdRaw, string? threadId, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<MessageResponse>(Task.FromCanceled<MessageResponse>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var webhook_id = Uri.EscapeDataString(webhookIdRaw);
             var webhook_token = Uri.EscapeDataString(webhookTokenRaw);
@@ -311,16 +452,32 @@ public partial class DiscordClient : IWebhooksApi
                 separator = '&';
             }
             uri = route.ToString();
-        }        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<MessageResponse>();
-        return (await JsonSerializer.DeserializeAsync<MessageResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask<MessageResponse>(Task.FromException<MessageResponse>(ex));
+        }
+        return SendAsync(this, uri, cancellationToken);
+
+        static async ValueTask<MessageResponse> SendAsync(
+            DiscordClient client, string uri, CancellationToken cancellationToken)
+        {
+            using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<MessageResponse>();
+            return (await JsonSerializer.DeserializeAsync<MessageResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask<MessageResponse> IWebhooksApi.UpdateOriginalWebhookMessageAsync(string webhookIdRaw, string webhookTokenRaw, IncomingWebhookUpdateRequestPartial incomingWebhookUpdateRequestPartial, string? threadId, bool? withComponents, CancellationToken cancellationToken)
+    ValueTask<MessageResponse> IWebhooksApi.UpdateOriginalWebhookMessageAsync(string webhookIdRaw, string webhookTokenRaw, IncomingWebhookUpdateRequestPartial incomingWebhookUpdateRequestPartial, string? threadId, bool? withComponents, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<MessageResponse>(Task.FromCanceled<MessageResponse>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var webhook_id = Uri.EscapeDataString(webhookIdRaw);
             var webhook_token = Uri.EscapeDataString(webhookTokenRaw);
@@ -341,54 +498,102 @@ public partial class DiscordClient : IWebhooksApi
                 separator = '&';
             }
             uri = route.ToString();
-        }        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<IncomingWebhookUpdateRequestPartial>();
-        using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(incomingWebhookUpdateRequestPartial, requestTypeInfo));
-        requestContent.Headers.Add("Content-Type", "application/json");
-        using var response = await SendCoreAsync(HttpMethod.Patch, uri, requestContent, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<MessageResponse>();
-        return (await JsonSerializer.DeserializeAsync<MessageResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask<MessageResponse>(Task.FromException<MessageResponse>(ex));
+        }
+        return SendAsync(this, uri, incomingWebhookUpdateRequestPartial, cancellationToken);
+
+        static async ValueTask<MessageResponse> SendAsync(
+            DiscordClient client, string uri, IncomingWebhookUpdateRequestPartial incomingWebhookUpdateRequestPartial, CancellationToken cancellationToken)
+        {
+            var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<IncomingWebhookUpdateRequestPartial>();
+            using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(incomingWebhookUpdateRequestPartial, requestTypeInfo));
+            requestContent.Headers.Add("Content-Type", "application/json");
+            using var response = await client.SendCoreAsync(HttpMethod.Patch, uri, requestContent, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<MessageResponse>();
+            return (await JsonSerializer.DeserializeAsync<MessageResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask<ListChannelWebhooks200ResponseInner> IWebhooksApi.UpdateWebhookAsync(string webhookIdRaw, UpdateWebhookRequest updateWebhookRequest, CancellationToken cancellationToken)
+    ValueTask<ListChannelWebhooks200ResponseInner> IWebhooksApi.UpdateWebhookAsync(string webhookIdRaw, UpdateWebhookRequest updateWebhookRequest, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<ListChannelWebhooks200ResponseInner>(Task.FromCanceled<ListChannelWebhooks200ResponseInner>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var webhook_id = Uri.EscapeDataString(webhookIdRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/webhooks/{webhook_id}");
             uri = route.ToString();
-        }        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<UpdateWebhookRequest>();
-        using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(updateWebhookRequest, requestTypeInfo));
-        requestContent.Headers.Add("Content-Type", "application/json");
-        using var response = await SendCoreAsync(HttpMethod.Patch, uri, requestContent, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<ListChannelWebhooks200ResponseInner>();
-        return (await JsonSerializer.DeserializeAsync<ListChannelWebhooks200ResponseInner>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask<ListChannelWebhooks200ResponseInner>(Task.FromException<ListChannelWebhooks200ResponseInner>(ex));
+        }
+        return SendAsync(this, uri, updateWebhookRequest, cancellationToken);
+
+        static async ValueTask<ListChannelWebhooks200ResponseInner> SendAsync(
+            DiscordClient client, string uri, UpdateWebhookRequest updateWebhookRequest, CancellationToken cancellationToken)
+        {
+            var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<UpdateWebhookRequest>();
+            using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(updateWebhookRequest, requestTypeInfo));
+            requestContent.Headers.Add("Content-Type", "application/json");
+            using var response = await client.SendCoreAsync(HttpMethod.Patch, uri, requestContent, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<ListChannelWebhooks200ResponseInner>();
+            return (await JsonSerializer.DeserializeAsync<ListChannelWebhooks200ResponseInner>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask<ListChannelWebhooks200ResponseInner> IWebhooksApi.UpdateWebhookByTokenAsync(string webhookIdRaw, string webhookTokenRaw, UpdateWebhookByTokenRequest updateWebhookByTokenRequest, CancellationToken cancellationToken)
+    ValueTask<ListChannelWebhooks200ResponseInner> IWebhooksApi.UpdateWebhookByTokenAsync(string webhookIdRaw, string webhookTokenRaw, UpdateWebhookByTokenRequest updateWebhookByTokenRequest, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<ListChannelWebhooks200ResponseInner>(Task.FromCanceled<ListChannelWebhooks200ResponseInner>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var webhook_id = Uri.EscapeDataString(webhookIdRaw);
             var webhook_token = Uri.EscapeDataString(webhookTokenRaw);
             using var route = ValueStringBuilder.Create(stackalloc char[256], $"https://discord.com/api/v10/webhooks/{webhook_id}/{webhook_token}");
             uri = route.ToString();
-        }        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<UpdateWebhookByTokenRequest>();
-        using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(updateWebhookByTokenRequest, requestTypeInfo));
-        requestContent.Headers.Add("Content-Type", "application/json");
-        using var response = await SendCoreAsync(HttpMethod.Patch, uri, requestContent, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<ListChannelWebhooks200ResponseInner>();
-        return (await JsonSerializer.DeserializeAsync<ListChannelWebhooks200ResponseInner>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask<ListChannelWebhooks200ResponseInner>(Task.FromException<ListChannelWebhooks200ResponseInner>(ex));
+        }
+        return SendAsync(this, uri, updateWebhookByTokenRequest, cancellationToken);
+
+        static async ValueTask<ListChannelWebhooks200ResponseInner> SendAsync(
+            DiscordClient client, string uri, UpdateWebhookByTokenRequest updateWebhookByTokenRequest, CancellationToken cancellationToken)
+        {
+            var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<UpdateWebhookByTokenRequest>();
+            using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(updateWebhookByTokenRequest, requestTypeInfo));
+            requestContent.Headers.Add("Content-Type", "application/json");
+            using var response = await client.SendCoreAsync(HttpMethod.Patch, uri, requestContent, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<ListChannelWebhooks200ResponseInner>();
+            return (await JsonSerializer.DeserializeAsync<ListChannelWebhooks200ResponseInner>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask<MessageResponse> IWebhooksApi.UpdateWebhookMessageAsync(string webhookIdRaw, string webhookTokenRaw, string messageIdRaw, IncomingWebhookUpdateRequestPartial incomingWebhookUpdateRequestPartial, string? threadId, bool? withComponents, CancellationToken cancellationToken)
+    ValueTask<MessageResponse> IWebhooksApi.UpdateWebhookMessageAsync(string webhookIdRaw, string webhookTokenRaw, string messageIdRaw, IncomingWebhookUpdateRequestPartial incomingWebhookUpdateRequestPartial, string? threadId, bool? withComponents, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<MessageResponse>(Task.FromCanceled<MessageResponse>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var webhook_id = Uri.EscapeDataString(webhookIdRaw);
             var webhook_token = Uri.EscapeDataString(webhookTokenRaw);
@@ -410,13 +615,24 @@ public partial class DiscordClient : IWebhooksApi
                 separator = '&';
             }
             uri = route.ToString();
-        }        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<IncomingWebhookUpdateRequestPartial>();
-        using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(incomingWebhookUpdateRequestPartial, requestTypeInfo));
-        requestContent.Headers.Add("Content-Type", "application/json");
-        using var response = await SendCoreAsync(HttpMethod.Patch, uri, requestContent, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<MessageResponse>();
-        return (await JsonSerializer.DeserializeAsync<MessageResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
+        catch (Exception ex)
+        {
+            return new ValueTask<MessageResponse>(Task.FromException<MessageResponse>(ex));
+        }
+        return SendAsync(this, uri, incomingWebhookUpdateRequestPartial, cancellationToken);
+
+        static async ValueTask<MessageResponse> SendAsync(
+            DiscordClient client, string uri, IncomingWebhookUpdateRequestPartial incomingWebhookUpdateRequestPartial, CancellationToken cancellationToken)
+        {
+            var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<IncomingWebhookUpdateRequestPartial>();
+            using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(incomingWebhookUpdateRequestPartial, requestTypeInfo));
+            requestContent.Headers.Add("Content-Type", "application/json");
+            using var response = await client.SendCoreAsync(HttpMethod.Patch, uri, requestContent, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<MessageResponse>();
+            return (await JsonSerializer.DeserializeAsync<MessageResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
 }

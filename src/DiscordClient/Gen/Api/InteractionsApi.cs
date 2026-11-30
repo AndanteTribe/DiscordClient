@@ -18,10 +18,15 @@ public partial class DiscordClient : IInteractionsApi
     /// <summary>Discord Interactions operations.</summary>
     public IInteractionsApi InteractionsApi => this;
 
-    async ValueTask<InteractionCallbackResponse?> IInteractionsApi.CreateInteractionResponseAsync(string interactionIdRaw, string interactionTokenRaw, CreateInteractionResponseRequest createInteractionResponseRequest, bool? withResponse, CancellationToken cancellationToken)
+    ValueTask<InteractionCallbackResponse?> IInteractionsApi.CreateInteractionResponseAsync(string interactionIdRaw, string interactionTokenRaw, CreateInteractionResponseRequest createInteractionResponseRequest, bool? withResponse, CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<InteractionCallbackResponse?>(Task.FromCanceled<InteractionCallbackResponse?>(cancellationToken));
+        }
+
         string uri;
+        try
         {
             var interaction_id = Uri.EscapeDataString(interactionIdRaw);
             var interaction_token = Uri.EscapeDataString(interactionTokenRaw);
@@ -35,17 +40,28 @@ public partial class DiscordClient : IInteractionsApi
                 separator = '&';
             }
             uri = route.ToString();
-        }        var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<CreateInteractionResponseRequest>();
-        using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(createInteractionResponseRequest, requestTypeInfo));
-        requestContent.Headers.Add("Content-Type", "application/json");
-        using var response = await SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
-        if (response.StatusCode == System.Net.HttpStatusCode.NoContent)
-        {
-            return null;
         }
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<InteractionCallbackResponse>();
-        return (await JsonSerializer.DeserializeAsync<InteractionCallbackResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        catch (Exception ex)
+        {
+            return new ValueTask<InteractionCallbackResponse?>(Task.FromException<InteractionCallbackResponse?>(ex));
+        }
+        return SendAsync(this, uri, createInteractionResponseRequest, cancellationToken);
+
+        static async ValueTask<InteractionCallbackResponse?> SendAsync(
+            DiscordClient client, string uri, CreateInteractionResponseRequest createInteractionResponseRequest, CancellationToken cancellationToken)
+        {
+            var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<CreateInteractionResponseRequest>();
+            using var requestContent = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(createInteractionResponseRequest, requestTypeInfo));
+            requestContent.Headers.Add("Content-Type", "application/json");
+            using var response = await client.SendCoreAsync(HttpMethod.Post, uri, requestContent, cancellationToken).ConfigureAwait(false);
+            if (response.StatusCode == System.Net.HttpStatusCode.NoContent)
+            {
+                return null;
+            }
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<InteractionCallbackResponse>();
+            return (await JsonSerializer.DeserializeAsync<InteractionCallbackResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
 }

@@ -27,44 +27,88 @@ public partial class DiscordClient : IOauth2Api
     /// <summary>Discord Oauth2 operations.</summary>
     public IOauth2Api Oauth2Api => this;
 
-    async ValueTask<PrivateApplicationResponse> IOauth2Api.GetMyOauth2ApplicationAsync(CancellationToken cancellationToken)
+    ValueTask<PrivateApplicationResponse> IOauth2Api.GetMyOauth2ApplicationAsync(CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<PrivateApplicationResponse>(Task.FromCanceled<PrivateApplicationResponse>(cancellationToken));
+        }
+
         const string uri = "https://discord.com/api/v10/oauth2/applications/@me";
-        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<PrivateApplicationResponse>();
-        return (await JsonSerializer.DeserializeAsync<PrivateApplicationResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+
+        return SendAsync(this, uri, cancellationToken);
+
+        static async ValueTask<PrivateApplicationResponse> SendAsync(
+            DiscordClient client, string uri, CancellationToken cancellationToken)
+        {
+            using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<PrivateApplicationResponse>();
+            return (await JsonSerializer.DeserializeAsync<PrivateApplicationResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask<OAuth2GetAuthorizationResponse> IOauth2Api.GetMyOauth2AuthorizationAsync(CancellationToken cancellationToken)
+    ValueTask<OAuth2GetAuthorizationResponse> IOauth2Api.GetMyOauth2AuthorizationAsync(CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<OAuth2GetAuthorizationResponse>(Task.FromCanceled<OAuth2GetAuthorizationResponse>(cancellationToken));
+        }
+
         const string uri = "https://discord.com/api/v10/oauth2/@me";
-        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<OAuth2GetAuthorizationResponse>();
-        return (await JsonSerializer.DeserializeAsync<OAuth2GetAuthorizationResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+
+        return SendAsync(this, uri, cancellationToken);
+
+        static async ValueTask<OAuth2GetAuthorizationResponse> SendAsync(
+            DiscordClient client, string uri, CancellationToken cancellationToken)
+        {
+            using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<OAuth2GetAuthorizationResponse>();
+            return (await JsonSerializer.DeserializeAsync<OAuth2GetAuthorizationResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask<OAuth2GetOpenIDConnectUserInfoResponse> IOauth2Api.GetOpenidConnectUserinfoAsync(CancellationToken cancellationToken)
+    ValueTask<OAuth2GetOpenIDConnectUserInfoResponse> IOauth2Api.GetOpenidConnectUserinfoAsync(CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<OAuth2GetOpenIDConnectUserInfoResponse>(Task.FromCanceled<OAuth2GetOpenIDConnectUserInfoResponse>(cancellationToken));
+        }
+
         const string uri = "https://discord.com/api/v10/oauth2/userinfo";
-        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<OAuth2GetOpenIDConnectUserInfoResponse>();
-        return (await JsonSerializer.DeserializeAsync<OAuth2GetOpenIDConnectUserInfoResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+
+        return SendAsync(this, uri, cancellationToken);
+
+        static async ValueTask<OAuth2GetOpenIDConnectUserInfoResponse> SendAsync(
+            DiscordClient client, string uri, CancellationToken cancellationToken)
+        {
+            using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<OAuth2GetOpenIDConnectUserInfoResponse>();
+            return (await JsonSerializer.DeserializeAsync<OAuth2GetOpenIDConnectUserInfoResponse>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
-    async ValueTask<OAuth2GetKeys> IOauth2Api.GetPublicKeysAsync(CancellationToken cancellationToken)
+    ValueTask<OAuth2GetKeys> IOauth2Api.GetPublicKeysAsync(CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        if (cancellationToken.IsCancellationRequested)
+        {
+            return new ValueTask<OAuth2GetKeys>(Task.FromCanceled<OAuth2GetKeys>(cancellationToken));
+        }
+
         const string uri = "https://discord.com/api/v10/oauth2/keys";
-        using var response = await SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
-        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<OAuth2GetKeys>();
-        return (await JsonSerializer.DeserializeAsync<OAuth2GetKeys>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+
+        return SendAsync(this, uri, cancellationToken);
+
+        static async ValueTask<OAuth2GetKeys> SendAsync(
+            DiscordClient client, string uri, CancellationToken cancellationToken)
+        {
+            using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
+            var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+            var responseTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<OAuth2GetKeys>();
+            return (await JsonSerializer.DeserializeAsync<OAuth2GetKeys>(stream, responseTypeInfo, cancellationToken).ConfigureAwait(false))!;
+        }
     }
 
 }
