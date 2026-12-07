@@ -7,7 +7,7 @@
         <Nullable>enable</Nullable>
         <RootNamespace>AndanteTribe.Api.Discord</RootNamespace>
         <OutputType>Library</OutputType>
-        <Version>0.1.1</Version>
+        <Version>0.1.2</Version>
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
     </PropertyGroup>
 
