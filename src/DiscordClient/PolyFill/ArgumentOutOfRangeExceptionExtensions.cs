@@ -17,13 +17,13 @@ internal static class ArgumentOutOfRangeExceptionExtensions
             {
                 ThrowZero(paramName);
             }
+
+            [DoesNotReturn]
+            [MethodImpl(MethodImplOptions.NoInlining)]
+            static void ThrowZero(string? paramName) =>
+                throw new ArgumentOutOfRangeException(paramName, 0u, "The value must be greater than zero.");
         }
     }
-
-    [DoesNotReturn]
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static void ThrowZero(string? paramName) =>
-        throw new ArgumentOutOfRangeException(paramName, 0u, "The value must be greater than zero.");
 }
 
 #endif

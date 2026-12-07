@@ -37,7 +37,15 @@ public partial class {{@root.clientClassName}}
         ThrowIfDisposed();
         {{~#each op.allParams}}
         {{~#if (and required (not isNullable))}}
-        ArgumentNullException.ThrowIfNullArgument({{paramName}}, nameof({{paramName}}));
+        {{~#if isBodyParam}}
+        {{! Body types can be value-type unions. }}
+        if (!({{paramName}} is { }))
+        {
+            ThrowArgumentNull(nameof({{paramName}}));
+        }
+        {{~else}}
+        ArgumentNullException.ThrowIfNull({{paramName}});
+        {{~/if}}
         {{~/if}}
         {{~/each}}
         {{~#if op.bodyParam}}

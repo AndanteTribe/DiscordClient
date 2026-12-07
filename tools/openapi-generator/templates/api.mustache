@@ -36,7 +36,16 @@ public partial class {{clientClassName}} : I{{classname}}
         {{#allParams}}
         {{#required}}
         {{^isNullable}}
-        ArgumentNullException.ThrowIfNullArgument({{paramName}}{{#isPathParam}}Raw, "{{paramName}}"{{/isPathParam}}{{^isPathParam}}, nameof({{paramName}}){{/isPathParam}});
+        {{#isString}}
+        ArgumentNullException.ThrowIfNull({{paramName}}{{#isPathParam}}Raw, "{{paramName}}"{{/isPathParam}});
+        {{/isString}}
+        {{^isString}}
+        {{! The parameter may be a value-type union. The negated property-pattern check is eliminated for non-nullable value types without boxing. }}
+        if (!({{paramName}}{{#isPathParam}}Raw{{/isPathParam}} is { }))
+        {
+            ThrowArgumentNull({{#isPathParam}}"{{paramName}}"{{/isPathParam}}{{^isPathParam}}nameof({{paramName}}){{/isPathParam}});
+        }
+        {{/isString}}
         {{/isNullable}}
         {{/required}}
         {{/allParams}}

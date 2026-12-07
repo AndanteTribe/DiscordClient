@@ -134,6 +134,10 @@ public partial class DiscordClient : IDisposable
         static void ThrowDisposed() => throw new ObjectDisposedException(nameof(DiscordClient));
     }
 
+    [DoesNotReturn]
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void ThrowArgumentNull(string paramName) => throw new ArgumentNullException(paramName);
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private ValueTask<HttpResponseMessage> SendCoreAsync(HttpMethod method, string uri, CancellationToken cancellationToken)
         => SendCoreAsync(method, uri, null, false, cancellationToken);
