@@ -11,6 +11,15 @@ namespace DiscordClient.Tests;
 public class DiscordWireTests
 {
     [Fact]
+    public void MaxRetriesMustBePositive()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>("value", () =>
+        {
+            using var client = new Client { MaxRetries = 0 };
+        });
+    }
+
+    [Fact]
     public void UpdateFieldValueTypesHaveGeneratedJsonContracts()
     {
         var valueTypes = typeof(Client).Assembly.GetExportedTypes()

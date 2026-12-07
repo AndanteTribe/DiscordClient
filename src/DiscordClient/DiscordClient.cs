@@ -80,7 +80,18 @@ public partial class DiscordClient : IDisposable
     /// Gets or initializes the maximum number of send attempts, including the initial attempt.
     /// Defaults to three. Set to one to disable retries.
     /// </summary>
-    public uint MaxRetries { get; init; } = 3;
+    public uint MaxRetries
+    {
+        get;
+        init
+        {
+            if (value == 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(value), "MaxRetries must be greater than zero.");
+            }
+            field = value;
+        }
+    } = 3;
 
     /// <summary>
     /// Initializes a new client with the default HTTP message handler.
@@ -113,6 +124,24 @@ public partial class DiscordClient : IDisposable
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private void ThrowIfDisposed()
+    {
+        if (IsDisposed)
+        {
+            throw new ObjectDisposedException(nameof(DiscordClient));
+        }
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static void ThrowIfNullArgument<T>(T argument, string paramName)
+    {
+        if (argument is null)
+        {
+            throw new ArgumentNullException(paramName);
+        }
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private ValueTask<HttpResponseMessage> SendCoreAsync(HttpMethod method, string uri, CancellationToken cancellationToken)
         => SendCoreAsync(method, uri, null, false, cancellationToken);
 
@@ -131,10 +160,7 @@ public partial class DiscordClient : IDisposable
                 // For performance, disposal intentionally does not interrupt this delay.
                 await Task.Delay(retryDelay, cancellationToken).ConfigureAwait(false);
             }
-            if (IsDisposed)
-            {
-                throw new ObjectDisposedException(nameof(DiscordClient));
-            }
+            ThrowIfDisposed();
 
             using var timeoutScope = TimeoutTokenSourcePool.Rent(out var timeoutTokenSource);
             using var __ = cancellationToken.UnsafeRegister(static state =>

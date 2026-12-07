@@ -32,6 +32,14 @@ public partial class {{clientClassName}} : I{{classname}}
     {{^hasFormParams}}
     ValueTask{{#returnType}}<{{>apiResultType}}>{{/returnType}} I{{classname}}.{{operationId}}Async({{#allParams}}{{#isFile}}{{clientPackage}}.FileParameter{{/isFile}}{{^isFile}}{{{dataType}}}{{/isFile}}{{>NullConditionalProperty}} {{paramName}}{{#isPathParam}}Raw{{/isPathParam}}, {{/allParams}}CancellationToken cancellationToken)
     {
+        ThrowIfDisposed();
+        {{#allParams}}
+        {{#required}}
+        {{^isNullable}}
+        ThrowIfNullArgument({{paramName}}{{#isPathParam}}Raw, "{{paramName}}"{{/isPathParam}}{{^isPathParam}}, nameof({{paramName}}){{/isPathParam}});
+        {{/isNullable}}
+        {{/required}}
+        {{/allParams}}
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask{{#returnType}}<{{>apiResultType}}>{{/returnType}}(Task.FromCanceled{{#returnType}}<{{>apiResultType}}>{{/returnType}}(cancellationToken));
