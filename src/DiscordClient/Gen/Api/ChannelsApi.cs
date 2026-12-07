@@ -164,6 +164,13 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask<AddGroupDmUser201Response?> IChannelsApi.AddGroupDmUserAsync(string channelIdRaw, string userIdRaw, AddGroupDmUserRequest addGroupDmUserRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
+        ArgumentNullException.ThrowIfNull(userIdRaw, "userId");
+        if (!(addGroupDmUserRequest is { }))
+        {
+            ThrowArgumentNull(nameof(addGroupDmUserRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<AddGroupDmUser201Response?>(Task.FromCanceled<AddGroupDmUser201Response?>(cancellationToken));
@@ -202,6 +209,10 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask IChannelsApi.AddMyMessageReactionAsync(string channelIdRaw, string messageIdRaw, string emojiNameRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
+        ArgumentNullException.ThrowIfNull(messageIdRaw, "messageId");
+        ArgumentNullException.ThrowIfNull(emojiNameRaw, "emojiName");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -225,6 +236,9 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask IChannelsApi.AddThreadMemberAsync(string channelIdRaw, string userIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
+        ArgumentNullException.ThrowIfNull(userIdRaw, "userId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -247,6 +261,12 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask IChannelsApi.BulkDeleteMessagesAsync(string channelIdRaw, BulkDeleteMessagesRequest bulkDeleteMessagesRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
+        if (!(bulkDeleteMessagesRequest is { }))
+        {
+            ThrowArgumentNull(nameof(bulkDeleteMessagesRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -277,6 +297,12 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask<CreateChannelInvite200Response?> IChannelsApi.CreateChannelInviteAsync(string channelIdRaw, CreateChannelInviteRequest createChannelInviteRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
+        if (!(createChannelInviteRequest is { }))
+        {
+            ThrowArgumentNull(nameof(createChannelInviteRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<CreateChannelInvite200Response?>(Task.FromCanceled<CreateChannelInvite200Response?>(cancellationToken));
@@ -314,6 +340,12 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask<MessageResponse> IChannelsApi.CreateMessageAsync(string channelIdRaw, MessageCreateRequest messageCreateRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
+        if (!(messageCreateRequest is { }))
+        {
+            ThrowArgumentNull(nameof(messageCreateRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<MessageResponse>(Task.FromCanceled<MessageResponse>(cancellationToken));
@@ -347,6 +379,9 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask IChannelsApi.CreatePinAsync(string channelIdRaw, string messageIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
+        ArgumentNullException.ThrowIfNull(messageIdRaw, "messageId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -369,6 +404,12 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask<CreatedThreadResponse> IChannelsApi.CreateThreadAsync(string channelIdRaw, CreateThreadRequest createThreadRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
+        if (!(createThreadRequest is { }))
+        {
+            ThrowArgumentNull(nameof(createThreadRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<CreatedThreadResponse>(Task.FromCanceled<CreatedThreadResponse>(cancellationToken));
@@ -402,6 +443,13 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask<ThreadResponse> IChannelsApi.CreateThreadFromMessageAsync(string channelIdRaw, string messageIdRaw, CreateTextThreadWithMessageRequest createTextThreadWithMessageRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
+        ArgumentNullException.ThrowIfNull(messageIdRaw, "messageId");
+        if (!(createTextThreadWithMessageRequest is { }))
+        {
+            ThrowArgumentNull(nameof(createTextThreadWithMessageRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<ThreadResponse>(Task.FromCanceled<ThreadResponse>(cancellationToken));
@@ -436,6 +484,12 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask<GuildIncomingWebhookResponse> IChannelsApi.CreateWebhookAsync(string channelIdRaw, CreateWebhookRequest createWebhookRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
+        if (!(createWebhookRequest is { }))
+        {
+            ThrowArgumentNull(nameof(createWebhookRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GuildIncomingWebhookResponse>(Task.FromCanceled<GuildIncomingWebhookResponse>(cancellationToken));
@@ -469,6 +523,9 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask<MessageResponse> IChannelsApi.CrosspostMessageAsync(string channelIdRaw, string messageIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
+        ArgumentNullException.ThrowIfNull(messageIdRaw, "messageId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<MessageResponse>(Task.FromCanceled<MessageResponse>(cancellationToken));
@@ -500,6 +557,9 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask IChannelsApi.DeleteAllMessageReactionsAsync(string channelIdRaw, string messageIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
+        ArgumentNullException.ThrowIfNull(messageIdRaw, "messageId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -522,6 +582,10 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask IChannelsApi.DeleteAllMessageReactionsByEmojiAsync(string channelIdRaw, string messageIdRaw, string emojiNameRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
+        ArgumentNullException.ThrowIfNull(messageIdRaw, "messageId");
+        ArgumentNullException.ThrowIfNull(emojiNameRaw, "emojiName");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -545,6 +609,8 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask<GetChannel200Response> IChannelsApi.DeleteChannelAsync(string channelIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GetChannel200Response>(Task.FromCanceled<GetChannel200Response>(cancellationToken));
@@ -575,6 +641,9 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask IChannelsApi.DeleteChannelPermissionOverwriteAsync(string channelIdRaw, string overwriteIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
+        ArgumentNullException.ThrowIfNull(overwriteIdRaw, "overwriteId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -597,6 +666,9 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask IChannelsApi.DeleteGroupDmUserAsync(string channelIdRaw, string userIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
+        ArgumentNullException.ThrowIfNull(userIdRaw, "userId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -619,6 +691,9 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask IChannelsApi.DeleteMessageAsync(string channelIdRaw, string messageIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
+        ArgumentNullException.ThrowIfNull(messageIdRaw, "messageId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -641,6 +716,10 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask IChannelsApi.DeleteMyMessageReactionAsync(string channelIdRaw, string messageIdRaw, string emojiNameRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
+        ArgumentNullException.ThrowIfNull(messageIdRaw, "messageId");
+        ArgumentNullException.ThrowIfNull(emojiNameRaw, "emojiName");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -664,6 +743,9 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask IChannelsApi.DeletePinAsync(string channelIdRaw, string messageIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
+        ArgumentNullException.ThrowIfNull(messageIdRaw, "messageId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -686,6 +768,9 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask IChannelsApi.DeleteThreadMemberAsync(string channelIdRaw, string userIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
+        ArgumentNullException.ThrowIfNull(userIdRaw, "userId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -708,6 +793,11 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask IChannelsApi.DeleteUserMessageReactionAsync(string channelIdRaw, string messageIdRaw, string emojiNameRaw, string userIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
+        ArgumentNullException.ThrowIfNull(messageIdRaw, "messageId");
+        ArgumentNullException.ThrowIfNull(emojiNameRaw, "emojiName");
+        ArgumentNullException.ThrowIfNull(userIdRaw, "userId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -732,6 +822,9 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask IChannelsApi.DeprecatedCreatePinAsync(string channelIdRaw, string messageIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
+        ArgumentNullException.ThrowIfNull(messageIdRaw, "messageId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -754,6 +847,9 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask IChannelsApi.DeprecatedDeletePinAsync(string channelIdRaw, string messageIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
+        ArgumentNullException.ThrowIfNull(messageIdRaw, "messageId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -776,6 +872,8 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask<List<MessageResponse>?> IChannelsApi.DeprecatedListPinsAsync(string channelIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<List<MessageResponse>?>(Task.FromCanceled<List<MessageResponse>?>(cancellationToken));
@@ -806,6 +904,12 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask<ChannelFollowerResponse> IChannelsApi.FollowChannelAsync(string channelIdRaw, FollowChannelRequest followChannelRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
+        if (!(followChannelRequest is { }))
+        {
+            ThrowArgumentNull(nameof(followChannelRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<ChannelFollowerResponse>(Task.FromCanceled<ChannelFollowerResponse>(cancellationToken));
@@ -839,6 +943,13 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask<PollAnswerDetailsResponse> IChannelsApi.GetAnswerVotersAsync(string channelIdRaw, string messageIdRaw, int answerIdRaw, string? after, int? limit, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
+        ArgumentNullException.ThrowIfNull(messageIdRaw, "messageId");
+        if (!(answerIdRaw is { }))
+        {
+            ThrowArgumentNull("answerId");
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<PollAnswerDetailsResponse>(Task.FromCanceled<PollAnswerDetailsResponse>(cancellationToken));
@@ -886,6 +997,8 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask<GetChannel200Response> IChannelsApi.GetChannelAsync(string channelIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GetChannel200Response>(Task.FromCanceled<GetChannel200Response>(cancellationToken));
@@ -916,6 +1029,9 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask<PermissionsResponse> IChannelsApi.GetChannelMemberPermissionsAsync(string channelIdRaw, string userIdRaw, bool? varImplicit, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
+        ArgumentNullException.ThrowIfNull(userIdRaw, "userId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<PermissionsResponse>(Task.FromCanceled<PermissionsResponse>(cancellationToken));
@@ -955,6 +1071,9 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask<PermissionsResponse> IChannelsApi.GetChannelRolePermissionsAsync(string channelIdRaw, string roleIdRaw, bool? varImplicit, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
+        ArgumentNullException.ThrowIfNull(roleIdRaw, "roleId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<PermissionsResponse>(Task.FromCanceled<PermissionsResponse>(cancellationToken));
@@ -994,6 +1113,9 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask<MessageResponse> IChannelsApi.GetMessageAsync(string channelIdRaw, string messageIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
+        ArgumentNullException.ThrowIfNull(messageIdRaw, "messageId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<MessageResponse>(Task.FromCanceled<MessageResponse>(cancellationToken));
@@ -1025,6 +1147,9 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask<ThreadMemberResponse> IChannelsApi.GetThreadMemberAsync(string channelIdRaw, string userIdRaw, bool? withMember, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
+        ArgumentNullException.ThrowIfNull(userIdRaw, "userId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<ThreadMemberResponse>(Task.FromCanceled<ThreadMemberResponse>(cancellationToken));
@@ -1064,6 +1189,8 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask IChannelsApi.JoinThreadAsync(string channelIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -1085,6 +1212,8 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask IChannelsApi.LeaveThreadAsync(string channelIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -1106,6 +1235,8 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask<List<ListChannelInvites200ResponseInner>?> IChannelsApi.ListChannelInvitesAsync(string channelIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<List<ListChannelInvites200ResponseInner>?>(Task.FromCanceled<List<ListChannelInvites200ResponseInner>?>(cancellationToken));
@@ -1136,6 +1267,8 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask<List<ListChannelWebhooks200ResponseInner>?> IChannelsApi.ListChannelWebhooksAsync(string channelIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<List<ListChannelWebhooks200ResponseInner>?>(Task.FromCanceled<List<ListChannelWebhooks200ResponseInner>?>(cancellationToken));
@@ -1166,6 +1299,10 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask<List<UserResponse>> IChannelsApi.ListMessageReactionsByEmojiAsync(string channelIdRaw, string messageIdRaw, string emojiNameRaw, string? after, int? limit, ReactionTypes? type, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
+        ArgumentNullException.ThrowIfNull(messageIdRaw, "messageId");
+        ArgumentNullException.ThrowIfNull(emojiNameRaw, "emojiName");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<List<UserResponse>>(Task.FromCanceled<List<UserResponse>>(cancellationToken));
@@ -1220,6 +1357,8 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask<List<MessageResponse>?> IChannelsApi.ListMessagesAsync(string channelIdRaw, string? around, string? before, string? after, int? limit, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<List<MessageResponse>?>(Task.FromCanceled<List<MessageResponse>?>(cancellationToken));
@@ -1279,6 +1418,8 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask<ThreadsResponse> IChannelsApi.ListMyPrivateArchivedThreadsAsync(string channelIdRaw, string? before, int? limit, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<ThreadsResponse>(Task.FromCanceled<ThreadsResponse>(cancellationToken));
@@ -1324,6 +1465,8 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask<PinnedMessagesResponse> IChannelsApi.ListPinsAsync(string channelIdRaw, DateTimeOffset? before, int? limit, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<PinnedMessagesResponse>(Task.FromCanceled<PinnedMessagesResponse>(cancellationToken));
@@ -1369,6 +1512,8 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask<ThreadsResponse> IChannelsApi.ListPrivateArchivedThreadsAsync(string channelIdRaw, DateTimeOffset? before, int? limit, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<ThreadsResponse>(Task.FromCanceled<ThreadsResponse>(cancellationToken));
@@ -1414,6 +1559,8 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask<ThreadsResponse> IChannelsApi.ListPublicArchivedThreadsAsync(string channelIdRaw, DateTimeOffset? before, int? limit, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<ThreadsResponse>(Task.FromCanceled<ThreadsResponse>(cancellationToken));
@@ -1459,6 +1606,8 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask<List<ThreadMemberResponse>> IChannelsApi.ListThreadMembersAsync(string channelIdRaw, bool? withMember, int? limit, string? after, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<List<ThreadMemberResponse>>(Task.FromCanceled<List<ThreadMemberResponse>>(cancellationToken));
@@ -1511,6 +1660,9 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask<MessageResponse> IChannelsApi.PollExpireAsync(string channelIdRaw, string messageIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
+        ArgumentNullException.ThrowIfNull(messageIdRaw, "messageId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<MessageResponse>(Task.FromCanceled<MessageResponse>(cancellationToken));
@@ -1542,6 +1694,12 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask IChannelsApi.SendSoundboardSoundAsync(string channelIdRaw, SoundboardSoundSendRequest soundboardSoundSendRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
+        if (!(soundboardSoundSendRequest is { }))
+        {
+            ThrowArgumentNull(nameof(soundboardSoundSendRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -1572,6 +1730,13 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask IChannelsApi.SetChannelPermissionOverwriteAsync(string channelIdRaw, string overwriteIdRaw, SetChannelPermissionOverwriteRequest setChannelPermissionOverwriteRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
+        ArgumentNullException.ThrowIfNull(overwriteIdRaw, "overwriteId");
+        if (!(setChannelPermissionOverwriteRequest is { }))
+        {
+            ThrowArgumentNull(nameof(setChannelPermissionOverwriteRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -1603,6 +1768,8 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask<Object?> IChannelsApi.TriggerTypingIndicatorAsync(string channelIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<Object?>(Task.FromCanceled<Object?>(cancellationToken));
@@ -1637,6 +1804,12 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask<GetChannel200Response> IChannelsApi.UpdateChannelAsync(string channelIdRaw, UpdateChannelRequest updateChannelRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
+        if (!(updateChannelRequest is { }))
+        {
+            ThrowArgumentNull(nameof(updateChannelRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GetChannel200Response>(Task.FromCanceled<GetChannel200Response>(cancellationToken));
@@ -1670,6 +1843,13 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask<MessageResponse> IChannelsApi.UpdateMessageAsync(string channelIdRaw, string messageIdRaw, MessageEditRequestPartial messageEditRequestPartial, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
+        ArgumentNullException.ThrowIfNull(messageIdRaw, "messageId");
+        if (!(messageEditRequestPartial is { }))
+        {
+            ThrowArgumentNull(nameof(messageEditRequestPartial));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<MessageResponse>(Task.FromCanceled<MessageResponse>(cancellationToken));
@@ -1704,6 +1884,12 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask IChannelsApi.UpdateVoiceChannelStatusAsync(string channelIdRaw, UpdateVoiceChannelStatusRequest updateVoiceChannelStatusRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
+        if (!(updateVoiceChannelStatusRequest is { }))
+        {
+            ThrowArgumentNull(nameof(updateVoiceChannelStatusRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));

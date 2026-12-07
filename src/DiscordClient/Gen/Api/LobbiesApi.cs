@@ -62,6 +62,13 @@ public partial class DiscordClient : ILobbiesApi
 
     ValueTask<LobbyMemberResponse> ILobbiesApi.AddLobbyMemberAsync(string lobbyIdRaw, string userIdRaw, AddLobbyMemberRequest addLobbyMemberRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(lobbyIdRaw, "lobbyId");
+        ArgumentNullException.ThrowIfNull(userIdRaw, "userId");
+        if (!(addLobbyMemberRequest is { }))
+        {
+            ThrowArgumentNull(nameof(addLobbyMemberRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<LobbyMemberResponse>(Task.FromCanceled<LobbyMemberResponse>(cancellationToken));
@@ -96,6 +103,8 @@ public partial class DiscordClient : ILobbiesApi
 
     ValueTask<List<LobbyMemberResponse>?> ILobbiesApi.BulkUpdateLobbyMembersAsync(string lobbyIdRaw, List<BulkLobbyMemberRequest>? bulkLobbyMemberRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(lobbyIdRaw, "lobbyId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<List<LobbyMemberResponse>?>(Task.FromCanceled<List<LobbyMemberResponse>?>(cancellationToken));
@@ -129,6 +138,8 @@ public partial class DiscordClient : ILobbiesApi
 
     ValueTask<LobbyGuildInviteResponse> ILobbiesApi.CreateLinkedLobbyGuildInviteForSelfAsync(string lobbyIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(lobbyIdRaw, "lobbyId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<LobbyGuildInviteResponse>(Task.FromCanceled<LobbyGuildInviteResponse>(cancellationToken));
@@ -159,6 +170,9 @@ public partial class DiscordClient : ILobbiesApi
 
     ValueTask<LobbyGuildInviteResponse> ILobbiesApi.CreateLinkedLobbyGuildInviteForUserAsync(string lobbyIdRaw, string userIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(lobbyIdRaw, "lobbyId");
+        ArgumentNullException.ThrowIfNull(userIdRaw, "userId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<LobbyGuildInviteResponse>(Task.FromCanceled<LobbyGuildInviteResponse>(cancellationToken));
@@ -190,6 +204,11 @@ public partial class DiscordClient : ILobbiesApi
 
     ValueTask<LobbyResponse> ILobbiesApi.CreateLobbyAsync(CreateLobbyRequest createLobbyRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        if (!(createLobbyRequest is { }))
+        {
+            ThrowArgumentNull(nameof(createLobbyRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<LobbyResponse>(Task.FromCanceled<LobbyResponse>(cancellationToken));
@@ -214,6 +233,12 @@ public partial class DiscordClient : ILobbiesApi
 
     ValueTask<LobbyMessageResponse> ILobbiesApi.CreateLobbyMessageAsync(string lobbyIdRaw, SDKMessageRequest sDKMessageRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(lobbyIdRaw, "lobbyId");
+        if (!(sDKMessageRequest is { }))
+        {
+            ThrowArgumentNull(nameof(sDKMessageRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<LobbyMessageResponse>(Task.FromCanceled<LobbyMessageResponse>(cancellationToken));
@@ -247,6 +272,11 @@ public partial class DiscordClient : ILobbiesApi
 
     ValueTask<LobbyResponse> ILobbiesApi.CreateOrJoinLobbyAsync(CreateOrJoinLobbyRequest createOrJoinLobbyRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        if (!(createOrJoinLobbyRequest is { }))
+        {
+            ThrowArgumentNull(nameof(createOrJoinLobbyRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<LobbyResponse>(Task.FromCanceled<LobbyResponse>(cancellationToken));
@@ -271,6 +301,8 @@ public partial class DiscordClient : ILobbiesApi
 
     ValueTask ILobbiesApi.DeleteLobbyAsync(string lobbyIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(lobbyIdRaw, "lobbyId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -292,6 +324,9 @@ public partial class DiscordClient : ILobbiesApi
 
     ValueTask ILobbiesApi.DeleteLobbyMemberAsync(string lobbyIdRaw, string userIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(lobbyIdRaw, "lobbyId");
+        ArgumentNullException.ThrowIfNull(userIdRaw, "userId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -314,6 +349,12 @@ public partial class DiscordClient : ILobbiesApi
 
     ValueTask<LobbyResponse> ILobbiesApi.EditLobbyAsync(string lobbyIdRaw, EditLobbyRequest editLobbyRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(lobbyIdRaw, "lobbyId");
+        if (!(editLobbyRequest is { }))
+        {
+            ThrowArgumentNull(nameof(editLobbyRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<LobbyResponse>(Task.FromCanceled<LobbyResponse>(cancellationToken));
@@ -347,6 +388,12 @@ public partial class DiscordClient : ILobbiesApi
 
     ValueTask<LobbyResponse> ILobbiesApi.EditLobbyChannelLinkAsync(string lobbyIdRaw, EditLobbyChannelLinkRequest editLobbyChannelLinkRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(lobbyIdRaw, "lobbyId");
+        if (!(editLobbyChannelLinkRequest is { }))
+        {
+            ThrowArgumentNull(nameof(editLobbyChannelLinkRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<LobbyResponse>(Task.FromCanceled<LobbyResponse>(cancellationToken));
@@ -380,6 +427,8 @@ public partial class DiscordClient : ILobbiesApi
 
     ValueTask<LobbyResponse> ILobbiesApi.GetLobbyAsync(string lobbyIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(lobbyIdRaw, "lobbyId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<LobbyResponse>(Task.FromCanceled<LobbyResponse>(cancellationToken));
@@ -410,6 +459,8 @@ public partial class DiscordClient : ILobbiesApi
 
     ValueTask<List<LobbyMessageResponse>?> ILobbiesApi.GetLobbyMessagesAsync(string lobbyIdRaw, int? limit, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(lobbyIdRaw, "lobbyId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<List<LobbyMessageResponse>?>(Task.FromCanceled<List<LobbyMessageResponse>?>(cancellationToken));
@@ -448,6 +499,8 @@ public partial class DiscordClient : ILobbiesApi
 
     ValueTask ILobbiesApi.LeaveLobbyAsync(string lobbyIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(lobbyIdRaw, "lobbyId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -469,6 +522,13 @@ public partial class DiscordClient : ILobbiesApi
 
     ValueTask ILobbiesApi.UpdateLobbyMessageExternalModerationMetadataAsync(string lobbyIdRaw, string messageIdRaw, Dictionary<string, string> requestBody, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(lobbyIdRaw, "lobbyId");
+        ArgumentNullException.ThrowIfNull(messageIdRaw, "messageId");
+        if (!(requestBody is { }))
+        {
+            ThrowArgumentNull(nameof(requestBody));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));

@@ -20,6 +20,8 @@ public partial class DiscordClient : IStickersApi
 
     ValueTask<GetSticker200Response> IStickersApi.GetStickerAsync(string stickerIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(stickerIdRaw, "stickerId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GetSticker200Response>(Task.FromCanceled<GetSticker200Response>(cancellationToken));

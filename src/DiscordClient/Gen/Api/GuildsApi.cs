@@ -290,6 +290,13 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<GuildJoinRequestResponse> IGuildsApi.ActionGuildJoinRequestAsync(string guildIdRaw, string requestIdRaw, ActionGuildJoinRequestRequest actionGuildJoinRequestRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(requestIdRaw, "requestId");
+        if (!(actionGuildJoinRequestRequest is { }))
+        {
+            ThrowArgumentNull(nameof(actionGuildJoinRequestRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GuildJoinRequestResponse>(Task.FromCanceled<GuildJoinRequestResponse>(cancellationToken));
@@ -324,6 +331,13 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<GuildMemberResponse?> IGuildsApi.AddGuildMemberAsync(string guildIdRaw, string userIdRaw, BotAddGuildMemberRequest botAddGuildMemberRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(userIdRaw, "userId");
+        if (!(botAddGuildMemberRequest is { }))
+        {
+            ThrowArgumentNull(nameof(botAddGuildMemberRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GuildMemberResponse?>(Task.FromCanceled<GuildMemberResponse?>(cancellationToken));
@@ -362,6 +376,10 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask IGuildsApi.AddGuildMemberRoleAsync(string guildIdRaw, string userIdRaw, string roleIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(userIdRaw, "userId");
+        ArgumentNullException.ThrowIfNull(roleIdRaw, "roleId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -385,6 +403,13 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask IGuildsApi.BanUserFromGuildAsync(string guildIdRaw, string userIdRaw, BanUserFromGuildRequest banUserFromGuildRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(userIdRaw, "userId");
+        if (!(banUserFromGuildRequest is { }))
+        {
+            ThrowArgumentNull(nameof(banUserFromGuildRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -416,6 +441,12 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<BulkBanUsersResponse> IGuildsApi.BulkBanUsersFromGuildAsync(string guildIdRaw, BulkBanUsersRequest bulkBanUsersRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        if (!(bulkBanUsersRequest is { }))
+        {
+            ThrowArgumentNull(nameof(bulkBanUsersRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<BulkBanUsersResponse>(Task.FromCanceled<BulkBanUsersResponse>(cancellationToken));
@@ -449,6 +480,12 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask IGuildsApi.BulkUpdateGuildChannelsAsync(string guildIdRaw, List<BulkUpdateGuildChannelsRequestInner> bulkUpdateGuildChannelsRequestInner, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        if (!(bulkUpdateGuildChannelsRequestInner is { }))
+        {
+            ThrowArgumentNull(nameof(bulkUpdateGuildChannelsRequestInner));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -479,6 +516,12 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<List<GuildRoleResponse>> IGuildsApi.BulkUpdateGuildRolesAsync(string guildIdRaw, List<UpdateRolePositionsRequest> updateRolePositionsRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        if (!(updateRolePositionsRequest is { }))
+        {
+            ThrowArgumentNull(nameof(updateRolePositionsRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<List<GuildRoleResponse>>(Task.FromCanceled<List<GuildRoleResponse>>(cancellationToken));
@@ -512,6 +555,9 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<ScheduledEventUserCountResponse> IGuildsApi.CountGuildScheduledEventUsersAsync(string guildIdRaw, string guildScheduledEventIdRaw, List<string>? guildScheduledEventExceptionIds, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(guildScheduledEventIdRaw, "guildScheduledEventId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<ScheduledEventUserCountResponse>(Task.FromCanceled<ScheduledEventUserCountResponse>(cancellationToken));
@@ -554,6 +600,12 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<CreateAutoModerationRule200Response> IGuildsApi.CreateAutoModerationRuleAsync(string guildIdRaw, CreateAutoModerationRuleRequest createAutoModerationRuleRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        if (!(createAutoModerationRuleRequest is { }))
+        {
+            ThrowArgumentNull(nameof(createAutoModerationRuleRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<CreateAutoModerationRule200Response>(Task.FromCanceled<CreateAutoModerationRule200Response>(cancellationToken));
@@ -587,6 +639,12 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<GuildChannelResponse> IGuildsApi.CreateGuildChannelAsync(string guildIdRaw, CreateGuildChannelRequest createGuildChannelRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        if (!(createGuildChannelRequest is { }))
+        {
+            ThrowArgumentNull(nameof(createGuildChannelRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GuildChannelResponse>(Task.FromCanceled<GuildChannelResponse>(cancellationToken));
@@ -620,6 +678,12 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<EmojiResponse> IGuildsApi.CreateGuildEmojiAsync(string guildIdRaw, CreateGuildEmojiRequest createGuildEmojiRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        if (!(createGuildEmojiRequest is { }))
+        {
+            ThrowArgumentNull(nameof(createGuildEmojiRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<EmojiResponse>(Task.FromCanceled<EmojiResponse>(cancellationToken));
@@ -653,6 +717,12 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<GuildRoleResponse> IGuildsApi.CreateGuildRoleAsync(string guildIdRaw, CreateRoleRequest createRoleRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        if (!(createRoleRequest is { }))
+        {
+            ThrowArgumentNull(nameof(createRoleRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GuildRoleResponse>(Task.FromCanceled<GuildRoleResponse>(cancellationToken));
@@ -686,6 +756,12 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<ListGuildScheduledEvents200ResponseInner> IGuildsApi.CreateGuildScheduledEventAsync(string guildIdRaw, CreateGuildScheduledEventRequest createGuildScheduledEventRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        if (!(createGuildScheduledEventRequest is { }))
+        {
+            ThrowArgumentNull(nameof(createGuildScheduledEventRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<ListGuildScheduledEvents200ResponseInner>(Task.FromCanceled<ListGuildScheduledEvents200ResponseInner>(cancellationToken));
@@ -719,6 +795,13 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<GuildScheduledEventExceptionResponse> IGuildsApi.CreateGuildScheduledEventExceptionAsync(string guildIdRaw, string guildScheduledEventIdRaw, GuildScheduledEventExceptionCreateRequest guildScheduledEventExceptionCreateRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(guildScheduledEventIdRaw, "guildScheduledEventId");
+        if (!(guildScheduledEventExceptionCreateRequest is { }))
+        {
+            ThrowArgumentNull(nameof(guildScheduledEventExceptionCreateRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GuildScheduledEventExceptionResponse>(Task.FromCanceled<GuildScheduledEventExceptionResponse>(cancellationToken));
@@ -753,6 +836,12 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<SoundboardSoundResponse> IGuildsApi.CreateGuildSoundboardSoundAsync(string guildIdRaw, SoundboardCreateRequest soundboardCreateRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        if (!(soundboardCreateRequest is { }))
+        {
+            ThrowArgumentNull(nameof(soundboardCreateRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<SoundboardSoundResponse>(Task.FromCanceled<SoundboardSoundResponse>(cancellationToken));
@@ -786,6 +875,12 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<GuildTemplateResponse> IGuildsApi.CreateGuildTemplateAsync(string guildIdRaw, CreateGuildTemplateRequest createGuildTemplateRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        if (!(createGuildTemplateRequest is { }))
+        {
+            ThrowArgumentNull(nameof(createGuildTemplateRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GuildTemplateResponse>(Task.FromCanceled<GuildTemplateResponse>(cancellationToken));
@@ -819,6 +914,9 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask IGuildsApi.DeleteAutoModerationRuleAsync(string guildIdRaw, string ruleIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(ruleIdRaw, "ruleId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -841,6 +939,9 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask IGuildsApi.DeleteGuildEmojiAsync(string guildIdRaw, string emojiIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(emojiIdRaw, "emojiId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -863,6 +964,9 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask IGuildsApi.DeleteGuildIntegrationAsync(string guildIdRaw, string integrationIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(integrationIdRaw, "integrationId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -885,6 +989,9 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask IGuildsApi.DeleteGuildMemberAsync(string guildIdRaw, string userIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(userIdRaw, "userId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -907,6 +1014,10 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask IGuildsApi.DeleteGuildMemberRoleAsync(string guildIdRaw, string userIdRaw, string roleIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(userIdRaw, "userId");
+        ArgumentNullException.ThrowIfNull(roleIdRaw, "roleId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -930,6 +1041,9 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask IGuildsApi.DeleteGuildRoleAsync(string guildIdRaw, string roleIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(roleIdRaw, "roleId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -952,6 +1066,9 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask IGuildsApi.DeleteGuildScheduledEventAsync(string guildIdRaw, string guildScheduledEventIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(guildScheduledEventIdRaw, "guildScheduledEventId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -974,6 +1091,10 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask IGuildsApi.DeleteGuildScheduledEventExceptionAsync(string guildIdRaw, string guildScheduledEventIdRaw, string exceptionIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(guildScheduledEventIdRaw, "guildScheduledEventId");
+        ArgumentNullException.ThrowIfNull(exceptionIdRaw, "exceptionId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -997,6 +1118,9 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask IGuildsApi.DeleteGuildSoundboardSoundAsync(string guildIdRaw, string soundIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(soundIdRaw, "soundId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -1019,6 +1143,9 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask IGuildsApi.DeleteGuildStickerAsync(string guildIdRaw, string stickerIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(stickerIdRaw, "stickerId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -1041,6 +1168,9 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<GuildTemplateResponse> IGuildsApi.DeleteGuildTemplateAsync(string guildIdRaw, string codeRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(codeRaw, "code");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GuildTemplateResponse>(Task.FromCanceled<GuildTemplateResponse>(cancellationToken));
@@ -1072,6 +1202,8 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<ThreadsResponse> IGuildsApi.GetActiveGuildThreadsAsync(string guildIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<ThreadsResponse>(Task.FromCanceled<ThreadsResponse>(cancellationToken));
@@ -1102,6 +1234,9 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<CreateAutoModerationRule200Response> IGuildsApi.GetAutoModerationRuleAsync(string guildIdRaw, string ruleIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(ruleIdRaw, "ruleId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<CreateAutoModerationRule200Response>(Task.FromCanceled<CreateAutoModerationRule200Response>(cancellationToken));
@@ -1133,6 +1268,8 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<GuildWithCountsResponse> IGuildsApi.GetGuildAsync(string guildIdRaw, bool? withCounts, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GuildWithCountsResponse>(Task.FromCanceled<GuildWithCountsResponse>(cancellationToken));
@@ -1171,6 +1308,9 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<GuildBanResponse> IGuildsApi.GetGuildBanAsync(string guildIdRaw, string userIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(userIdRaw, "userId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GuildBanResponse>(Task.FromCanceled<GuildBanResponse>(cancellationToken));
@@ -1202,6 +1342,9 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<EmojiResponse> IGuildsApi.GetGuildEmojiAsync(string guildIdRaw, string emojiIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(emojiIdRaw, "emojiId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<EmojiResponse>(Task.FromCanceled<EmojiResponse>(cancellationToken));
@@ -1233,6 +1376,8 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<GuildJoinRequestsListResponse> IGuildsApi.GetGuildJoinRequestsAsync(string guildIdRaw, GuildJoinRequestApplicationStatus? status, int? limit, string? before, string? after, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GuildJoinRequestsListResponse>(Task.FromCanceled<GuildJoinRequestsListResponse>(cancellationToken));
@@ -1292,6 +1437,9 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<GuildMemberResponse> IGuildsApi.GetGuildMemberAsync(string guildIdRaw, string userIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(userIdRaw, "userId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GuildMemberResponse>(Task.FromCanceled<GuildMemberResponse>(cancellationToken));
@@ -1323,6 +1471,9 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<PermissionsResponse> IGuildsApi.GetGuildMemberPermissionsAsync(string guildIdRaw, string userIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(userIdRaw, "userId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<PermissionsResponse>(Task.FromCanceled<PermissionsResponse>(cancellationToken));
@@ -1354,6 +1505,8 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<GuildHomeSettingsResponse?> IGuildsApi.GetGuildNewMemberWelcomeAsync(string guildIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GuildHomeSettingsResponse?>(Task.FromCanceled<GuildHomeSettingsResponse?>(cancellationToken));
@@ -1388,6 +1541,8 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<GuildPreviewResponse> IGuildsApi.GetGuildPreviewAsync(string guildIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GuildPreviewResponse>(Task.FromCanceled<GuildPreviewResponse>(cancellationToken));
@@ -1418,6 +1573,9 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<GuildRoleResponse> IGuildsApi.GetGuildRoleAsync(string guildIdRaw, string roleIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(roleIdRaw, "roleId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GuildRoleResponse>(Task.FromCanceled<GuildRoleResponse>(cancellationToken));
@@ -1449,6 +1607,9 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<PermissionsResponse> IGuildsApi.GetGuildRolePermissionsAsync(string guildIdRaw, string roleIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(roleIdRaw, "roleId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<PermissionsResponse>(Task.FromCanceled<PermissionsResponse>(cancellationToken));
@@ -1480,6 +1641,9 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<ListGuildScheduledEvents200ResponseInner> IGuildsApi.GetGuildScheduledEventAsync(string guildIdRaw, string guildScheduledEventIdRaw, bool? withUserCount, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(guildScheduledEventIdRaw, "guildScheduledEventId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<ListGuildScheduledEvents200ResponseInner>(Task.FromCanceled<ListGuildScheduledEvents200ResponseInner>(cancellationToken));
@@ -1519,6 +1683,9 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<SoundboardSoundResponse> IGuildsApi.GetGuildSoundboardSoundAsync(string guildIdRaw, string soundIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(soundIdRaw, "soundId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<SoundboardSoundResponse>(Task.FromCanceled<SoundboardSoundResponse>(cancellationToken));
@@ -1550,6 +1717,9 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<GuildStickerResponse> IGuildsApi.GetGuildStickerAsync(string guildIdRaw, string stickerIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(stickerIdRaw, "stickerId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GuildStickerResponse>(Task.FromCanceled<GuildStickerResponse>(cancellationToken));
@@ -1581,6 +1751,8 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<GuildTemplateResponse> IGuildsApi.GetGuildTemplateAsync(string codeRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(codeRaw, "code");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GuildTemplateResponse>(Task.FromCanceled<GuildTemplateResponse>(cancellationToken));
@@ -1611,6 +1783,8 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<VanityURLResponse> IGuildsApi.GetGuildVanityUrlAsync(string guildIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<VanityURLResponse>(Task.FromCanceled<VanityURLResponse>(cancellationToken));
@@ -1641,6 +1815,8 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<List<ListChannelWebhooks200ResponseInner>?> IGuildsApi.GetGuildWebhooksAsync(string guildIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<List<ListChannelWebhooks200ResponseInner>?>(Task.FromCanceled<List<ListChannelWebhooks200ResponseInner>?>(cancellationToken));
@@ -1671,6 +1847,8 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<GuildWelcomeScreenResponse> IGuildsApi.GetGuildWelcomeScreenAsync(string guildIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GuildWelcomeScreenResponse>(Task.FromCanceled<GuildWelcomeScreenResponse>(cancellationToken));
@@ -1701,6 +1879,8 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<WidgetResponse> IGuildsApi.GetGuildWidgetAsync(string guildIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<WidgetResponse>(Task.FromCanceled<WidgetResponse>(cancellationToken));
@@ -1731,6 +1911,8 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<byte[]> IGuildsApi.GetGuildWidgetPngAsync(string guildIdRaw, WidgetImageStyles? style, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<byte[]>(Task.FromCanceled<byte[]>(cancellationToken));
@@ -1767,6 +1949,8 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<WidgetSettingsResponse> IGuildsApi.GetGuildWidgetSettingsAsync(string guildIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<WidgetSettingsResponse>(Task.FromCanceled<WidgetSettingsResponse>(cancellationToken));
@@ -1797,6 +1981,8 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<UserGuildOnboardingResponse> IGuildsApi.GetGuildsOnboardingAsync(string guildIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<UserGuildOnboardingResponse>(Task.FromCanceled<UserGuildOnboardingResponse>(cancellationToken));
@@ -1827,6 +2013,8 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<VoiceStateResponse> IGuildsApi.GetSelfVoiceStateAsync(string guildIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<VoiceStateResponse>(Task.FromCanceled<VoiceStateResponse>(cancellationToken));
@@ -1857,6 +2045,9 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<VoiceStateResponse> IGuildsApi.GetVoiceStateAsync(string guildIdRaw, string userIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(userIdRaw, "userId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<VoiceStateResponse>(Task.FromCanceled<VoiceStateResponse>(cancellationToken));
@@ -1888,6 +2079,8 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<Dictionary<string, int>> IGuildsApi.GuildRoleMemberCountsAsync(string guildIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<Dictionary<string, int>>(Task.FromCanceled<Dictionary<string, int>>(cancellationToken));
@@ -1918,6 +2111,8 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<List<ListAutoModerationRules200ResponseInner>?> IGuildsApi.ListAutoModerationRulesAsync(string guildIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<List<ListAutoModerationRules200ResponseInner>?>(Task.FromCanceled<List<ListAutoModerationRules200ResponseInner>?>(cancellationToken));
@@ -1948,6 +2143,8 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<GuildAuditLogResponse> IGuildsApi.ListGuildAuditLogEntriesAsync(string guildIdRaw, string? userId, string? targetId, AuditLogActionTypes? actionType, string? before, string? after, int? limit, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GuildAuditLogResponse>(Task.FromCanceled<GuildAuditLogResponse>(cancellationToken));
@@ -2021,6 +2218,8 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<List<GuildBanResponse>?> IGuildsApi.ListGuildBansAsync(string guildIdRaw, int? limit, string? before, string? after, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<List<GuildBanResponse>?>(Task.FromCanceled<List<GuildBanResponse>?>(cancellationToken));
@@ -2073,6 +2272,8 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<List<GetChannel200Response>?> IGuildsApi.ListGuildChannelsAsync(string guildIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<List<GetChannel200Response>?>(Task.FromCanceled<List<GetChannel200Response>?>(cancellationToken));
@@ -2103,6 +2304,8 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<List<EmojiResponse>?> IGuildsApi.ListGuildEmojisAsync(string guildIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<List<EmojiResponse>?>(Task.FromCanceled<List<EmojiResponse>?>(cancellationToken));
@@ -2133,6 +2336,8 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<List<ListGuildIntegrations200ResponseInner>?> IGuildsApi.ListGuildIntegrationsAsync(string guildIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<List<ListGuildIntegrations200ResponseInner>?>(Task.FromCanceled<List<ListGuildIntegrations200ResponseInner>?>(cancellationToken));
@@ -2163,6 +2368,8 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<List<ListChannelInvites200ResponseInner>?> IGuildsApi.ListGuildInvitesAsync(string guildIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<List<ListChannelInvites200ResponseInner>?>(Task.FromCanceled<List<ListChannelInvites200ResponseInner>?>(cancellationToken));
@@ -2193,6 +2400,8 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<List<GuildMemberResponse>> IGuildsApi.ListGuildMembersAsync(string guildIdRaw, int? limit, string? after, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<List<GuildMemberResponse>>(Task.FromCanceled<List<GuildMemberResponse>>(cancellationToken));
@@ -2238,6 +2447,8 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<List<GuildRoleResponse>> IGuildsApi.ListGuildRolesAsync(string guildIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<List<GuildRoleResponse>>(Task.FromCanceled<List<GuildRoleResponse>>(cancellationToken));
@@ -2268,6 +2479,10 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<List<ScheduledEventUserResponse>?> IGuildsApi.ListGuildScheduledEventExceptionUsersAsync(string guildIdRaw, string guildScheduledEventIdRaw, string guildScheduledEventExceptionIdRaw, bool? withMember, int? limit, string? before, string? after, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(guildScheduledEventIdRaw, "guildScheduledEventId");
+        ArgumentNullException.ThrowIfNull(guildScheduledEventExceptionIdRaw, "guildScheduledEventExceptionId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<List<ScheduledEventUserResponse>?>(Task.FromCanceled<List<ScheduledEventUserResponse>?>(cancellationToken));
@@ -2329,6 +2544,9 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<List<ScheduledEventUserResponse>?> IGuildsApi.ListGuildScheduledEventUsersAsync(string guildIdRaw, string guildScheduledEventIdRaw, bool? withMember, int? limit, string? before, string? after, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(guildScheduledEventIdRaw, "guildScheduledEventId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<List<ScheduledEventUserResponse>?>(Task.FromCanceled<List<ScheduledEventUserResponse>?>(cancellationToken));
@@ -2389,6 +2607,8 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<List<ListGuildScheduledEvents200ResponseInner>?> IGuildsApi.ListGuildScheduledEventsAsync(string guildIdRaw, bool? withUserCount, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<List<ListGuildScheduledEvents200ResponseInner>?>(Task.FromCanceled<List<ListGuildScheduledEvents200ResponseInner>?>(cancellationToken));
@@ -2427,6 +2647,8 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<ListGuildSoundboardSoundsResponse> IGuildsApi.ListGuildSoundboardSoundsAsync(string guildIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<ListGuildSoundboardSoundsResponse>(Task.FromCanceled<ListGuildSoundboardSoundsResponse>(cancellationToken));
@@ -2457,6 +2679,8 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<List<GuildStickerResponse>> IGuildsApi.ListGuildStickersAsync(string guildIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<List<GuildStickerResponse>>(Task.FromCanceled<List<GuildStickerResponse>>(cancellationToken));
@@ -2487,6 +2711,8 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<List<GuildTemplateResponse>?> IGuildsApi.ListGuildTemplatesAsync(string guildIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<List<GuildTemplateResponse>?>(Task.FromCanceled<List<GuildTemplateResponse>?>(cancellationToken));
@@ -2517,6 +2743,8 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<List<VoiceRegionResponse>?> IGuildsApi.ListGuildVoiceRegionsAsync(string guildIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<List<VoiceRegionResponse>?>(Task.FromCanceled<List<VoiceRegionResponse>?>(cancellationToken));
@@ -2547,6 +2775,8 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<GuildPruneResponse> IGuildsApi.PreviewPruneGuildAsync(string guildIdRaw, int? days, GetEntitlementsSkuIdsParameter? includeRoles, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GuildPruneResponse>(Task.FromCanceled<GuildPruneResponse>(cancellationToken));
@@ -2606,6 +2836,12 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<GuildPruneResponse> IGuildsApi.PruneGuildAsync(string guildIdRaw, PruneGuildRequest pruneGuildRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        if (!(pruneGuildRequest is { }))
+        {
+            ThrowArgumentNull(nameof(pruneGuildRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GuildPruneResponse>(Task.FromCanceled<GuildPruneResponse>(cancellationToken));
@@ -2639,6 +2875,12 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<GuildOnboardingResponse> IGuildsApi.PutGuildsOnboardingAsync(string guildIdRaw, UpdateGuildOnboardingRequest updateGuildOnboardingRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        if (!(updateGuildOnboardingRequest is { }))
+        {
+            ThrowArgumentNull(nameof(updateGuildOnboardingRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GuildOnboardingResponse>(Task.FromCanceled<GuildOnboardingResponse>(cancellationToken));
@@ -2672,6 +2914,9 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<List<GuildMemberResponse>> IGuildsApi.SearchGuildMembersAsync(string query, string guildIdRaw, int? limit, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(query);
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<List<GuildMemberResponse>>(Task.FromCanceled<List<GuildMemberResponse>>(cancellationToken));
@@ -2717,6 +2962,9 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<GuildTemplateResponse> IGuildsApi.SyncGuildTemplateAsync(string guildIdRaw, string codeRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(codeRaw, "code");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GuildTemplateResponse>(Task.FromCanceled<GuildTemplateResponse>(cancellationToken));
@@ -2748,6 +2996,13 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask IGuildsApi.UnbanUserFromGuildAsync(string guildIdRaw, string userIdRaw, Object body, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(userIdRaw, "userId");
+        if (!(body is { }))
+        {
+            ThrowArgumentNull(nameof(body));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -2779,6 +3034,13 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<CreateAutoModerationRule200Response> IGuildsApi.UpdateAutoModerationRuleAsync(string guildIdRaw, string ruleIdRaw, UpdateAutoModerationRuleRequest updateAutoModerationRuleRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(ruleIdRaw, "ruleId");
+        if (!(updateAutoModerationRuleRequest is { }))
+        {
+            ThrowArgumentNull(nameof(updateAutoModerationRuleRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<CreateAutoModerationRule200Response>(Task.FromCanceled<CreateAutoModerationRule200Response>(cancellationToken));
@@ -2813,6 +3075,12 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<GuildResponse> IGuildsApi.UpdateGuildAsync(string guildIdRaw, GuildPatchRequestPartial guildPatchRequestPartial, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        if (!(guildPatchRequestPartial is { }))
+        {
+            ThrowArgumentNull(nameof(guildPatchRequestPartial));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GuildResponse>(Task.FromCanceled<GuildResponse>(cancellationToken));
@@ -2846,6 +3114,13 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<EmojiResponse> IGuildsApi.UpdateGuildEmojiAsync(string guildIdRaw, string emojiIdRaw, UpdateGuildEmojiRequest updateGuildEmojiRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(emojiIdRaw, "emojiId");
+        if (!(updateGuildEmojiRequest is { }))
+        {
+            ThrowArgumentNull(nameof(updateGuildEmojiRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<EmojiResponse>(Task.FromCanceled<EmojiResponse>(cancellationToken));
@@ -2880,6 +3155,12 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<GuildIncidentsDataResponse> IGuildsApi.UpdateGuildIncidentActionsAsync(string guildIdRaw, GuildIncidentActionsRequest guildIncidentActionsRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        if (!(guildIncidentActionsRequest is { }))
+        {
+            ThrowArgumentNull(nameof(guildIncidentActionsRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GuildIncidentsDataResponse>(Task.FromCanceled<GuildIncidentsDataResponse>(cancellationToken));
@@ -2913,6 +3194,13 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<GuildMemberResponse?> IGuildsApi.UpdateGuildMemberAsync(string guildIdRaw, string userIdRaw, UpdateGuildMemberRequest updateGuildMemberRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(userIdRaw, "userId");
+        if (!(updateGuildMemberRequest is { }))
+        {
+            ThrowArgumentNull(nameof(updateGuildMemberRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GuildMemberResponse?>(Task.FromCanceled<GuildMemberResponse?>(cancellationToken));
@@ -2951,6 +3239,13 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<GuildRoleResponse> IGuildsApi.UpdateGuildRoleAsync(string guildIdRaw, string roleIdRaw, UpdateRoleRequestPartial updateRoleRequestPartial, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(roleIdRaw, "roleId");
+        if (!(updateRoleRequestPartial is { }))
+        {
+            ThrowArgumentNull(nameof(updateRoleRequestPartial));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GuildRoleResponse>(Task.FromCanceled<GuildRoleResponse>(cancellationToken));
@@ -2985,6 +3280,13 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<ListGuildScheduledEvents200ResponseInner> IGuildsApi.UpdateGuildScheduledEventAsync(string guildIdRaw, string guildScheduledEventIdRaw, UpdateGuildScheduledEventRequest updateGuildScheduledEventRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(guildScheduledEventIdRaw, "guildScheduledEventId");
+        if (!(updateGuildScheduledEventRequest is { }))
+        {
+            ThrowArgumentNull(nameof(updateGuildScheduledEventRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<ListGuildScheduledEvents200ResponseInner>(Task.FromCanceled<ListGuildScheduledEvents200ResponseInner>(cancellationToken));
@@ -3019,6 +3321,14 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<GuildScheduledEventExceptionResponse> IGuildsApi.UpdateGuildScheduledEventExceptionAsync(string guildIdRaw, string guildScheduledEventIdRaw, string exceptionIdRaw, GuildScheduledEventExceptionPatchRequestPartial guildScheduledEventExceptionPatchRequestPartial, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(guildScheduledEventIdRaw, "guildScheduledEventId");
+        ArgumentNullException.ThrowIfNull(exceptionIdRaw, "exceptionId");
+        if (!(guildScheduledEventExceptionPatchRequestPartial is { }))
+        {
+            ThrowArgumentNull(nameof(guildScheduledEventExceptionPatchRequestPartial));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GuildScheduledEventExceptionResponse>(Task.FromCanceled<GuildScheduledEventExceptionResponse>(cancellationToken));
@@ -3054,6 +3364,13 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<SoundboardSoundResponse> IGuildsApi.UpdateGuildSoundboardSoundAsync(string guildIdRaw, string soundIdRaw, SoundboardPatchRequestPartial soundboardPatchRequestPartial, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(soundIdRaw, "soundId");
+        if (!(soundboardPatchRequestPartial is { }))
+        {
+            ThrowArgumentNull(nameof(soundboardPatchRequestPartial));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<SoundboardSoundResponse>(Task.FromCanceled<SoundboardSoundResponse>(cancellationToken));
@@ -3088,6 +3405,13 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<GuildStickerResponse> IGuildsApi.UpdateGuildStickerAsync(string guildIdRaw, string stickerIdRaw, UpdateGuildStickerRequest updateGuildStickerRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(stickerIdRaw, "stickerId");
+        if (!(updateGuildStickerRequest is { }))
+        {
+            ThrowArgumentNull(nameof(updateGuildStickerRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GuildStickerResponse>(Task.FromCanceled<GuildStickerResponse>(cancellationToken));
@@ -3122,6 +3446,13 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<GuildTemplateResponse> IGuildsApi.UpdateGuildTemplateAsync(string guildIdRaw, string codeRaw, UpdateGuildTemplateRequest updateGuildTemplateRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(codeRaw, "code");
+        if (!(updateGuildTemplateRequest is { }))
+        {
+            ThrowArgumentNull(nameof(updateGuildTemplateRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GuildTemplateResponse>(Task.FromCanceled<GuildTemplateResponse>(cancellationToken));
@@ -3156,6 +3487,12 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<GuildWelcomeScreenResponse> IGuildsApi.UpdateGuildWelcomeScreenAsync(string guildIdRaw, WelcomeScreenPatchRequestPartial welcomeScreenPatchRequestPartial, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        if (!(welcomeScreenPatchRequestPartial is { }))
+        {
+            ThrowArgumentNull(nameof(welcomeScreenPatchRequestPartial));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GuildWelcomeScreenResponse>(Task.FromCanceled<GuildWelcomeScreenResponse>(cancellationToken));
@@ -3189,6 +3526,12 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<WidgetSettingsResponse> IGuildsApi.UpdateGuildWidgetSettingsAsync(string guildIdRaw, UpdateGuildWidgetSettingsRequest updateGuildWidgetSettingsRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        if (!(updateGuildWidgetSettingsRequest is { }))
+        {
+            ThrowArgumentNull(nameof(updateGuildWidgetSettingsRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<WidgetSettingsResponse>(Task.FromCanceled<WidgetSettingsResponse>(cancellationToken));
@@ -3222,6 +3565,12 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<PrivateGuildMemberResponse> IGuildsApi.UpdateMyGuildMemberAsync(string guildIdRaw, UpdateMyGuildMemberRequest updateMyGuildMemberRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        if (!(updateMyGuildMemberRequest is { }))
+        {
+            ThrowArgumentNull(nameof(updateMyGuildMemberRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<PrivateGuildMemberResponse>(Task.FromCanceled<PrivateGuildMemberResponse>(cancellationToken));
@@ -3255,6 +3604,12 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask IGuildsApi.UpdateSelfVoiceStateAsync(string guildIdRaw, UpdateSelfVoiceStateRequestPartial updateSelfVoiceStateRequestPartial, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        if (!(updateSelfVoiceStateRequestPartial is { }))
+        {
+            ThrowArgumentNull(nameof(updateSelfVoiceStateRequestPartial));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -3285,6 +3640,13 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask IGuildsApi.UpdateVoiceStateAsync(string guildIdRaw, string userIdRaw, UpdateVoiceStateRequestPartial updateVoiceStateRequestPartial, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(userIdRaw, "userId");
+        if (!(updateVoiceStateRequestPartial is { }))
+        {
+            ThrowArgumentNull(nameof(updateVoiceStateRequestPartial));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));

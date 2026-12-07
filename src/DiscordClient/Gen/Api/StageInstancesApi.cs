@@ -29,6 +29,11 @@ public partial class DiscordClient : IStageInstancesApi
 
     ValueTask<StageInstanceResponse> IStageInstancesApi.CreateStageInstanceAsync(CreateStageInstanceRequest createStageInstanceRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        if (!(createStageInstanceRequest is { }))
+        {
+            ThrowArgumentNull(nameof(createStageInstanceRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<StageInstanceResponse>(Task.FromCanceled<StageInstanceResponse>(cancellationToken));
@@ -53,6 +58,8 @@ public partial class DiscordClient : IStageInstancesApi
 
     ValueTask IStageInstancesApi.DeleteStageInstanceAsync(string channelIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -74,6 +81,8 @@ public partial class DiscordClient : IStageInstancesApi
 
     ValueTask<StageInstanceResponse> IStageInstancesApi.GetStageInstanceAsync(string channelIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<StageInstanceResponse>(Task.FromCanceled<StageInstanceResponse>(cancellationToken));
@@ -104,6 +113,12 @@ public partial class DiscordClient : IStageInstancesApi
 
     ValueTask<StageInstanceResponse> IStageInstancesApi.UpdateStageInstanceAsync(string channelIdRaw, UpdateStageInstanceRequest updateStageInstanceRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
+        if (!(updateStageInstanceRequest is { }))
+        {
+            ThrowArgumentNull(nameof(updateStageInstanceRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<StageInstanceResponse>(Task.FromCanceled<StageInstanceResponse>(cancellationToken));
