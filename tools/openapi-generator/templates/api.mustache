@@ -36,7 +36,7 @@ public partial class {{clientClassName}} : I{{classname}}
         {{#allParams}}
         {{#required}}
         {{^isNullable}}
-        ThrowIfNullArgument({{paramName}}{{#isPathParam}}Raw, "{{paramName}}"{{/isPathParam}}{{^isPathParam}}, nameof({{paramName}}){{/isPathParam}});
+        ArgumentNullException.ThrowIfNullArgument({{paramName}}{{#isPathParam}}Raw, "{{paramName}}"{{/isPathParam}}{{^isPathParam}}, nameof({{paramName}}){{/isPathParam}});
         {{/isNullable}}
         {{/required}}
         {{/allParams}}

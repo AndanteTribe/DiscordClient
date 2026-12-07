@@ -37,12 +37,12 @@ public partial class {{@root.clientClassName}}
         ThrowIfDisposed();
         {{~#each op.allParams}}
         {{~#if (and required (not isNullable))}}
-        ThrowIfNullArgument({{paramName}}, nameof({{paramName}}));
+        ArgumentNullException.ThrowIfNullArgument({{paramName}}, nameof({{paramName}}));
         {{~/if}}
         {{~/each}}
         {{~#if op.bodyParam}}
         {{~#if csv}}
-        ThrowIfNullArgument(targetUsersFile, nameof(targetUsersFile));
+        ArgumentNullException.ThrowIfNull(targetUsersFile);
         {{~else}}
         ValidateMessageFiles(files);
         {{~/if}}
@@ -199,10 +199,7 @@ public partial class {{clientClassName}}
 {
     private static void ValidateMessageFiles(IReadOnlyList<Client.FileParameter> files)
     {
-        if (files is null)
-        {
-            throw new ArgumentNullException(nameof(files));
-        }
+        ArgumentNullException.ThrowIfNull(files);
         if (files.Count is < 1 or > 10)
         {
             throw new ArgumentOutOfRangeException(nameof(files), "Provide between one and ten files.");
@@ -226,10 +223,7 @@ public partial class {{clientClassName}}
 
     private static void AddMultipartFile(MultipartFormDataContent form, string name, Client.FileParameter file)
     {
-        if (file is null)
-        {
-            throw new ArgumentNullException(nameof(file));
-        }
+        ArgumentNullException.ThrowIfNull(file);
         var content = new ByteArrayContent(file.Content);
         content.Headers.ContentType = MediaTypeHeaderValue.Parse(file.ContentType);
         form.Add(content, name, file.FileName ?? name);

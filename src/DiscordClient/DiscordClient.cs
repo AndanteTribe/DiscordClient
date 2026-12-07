@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Runtime.CompilerServices;
@@ -85,10 +86,7 @@ public partial class DiscordClient : IDisposable
         get;
         init
         {
-            if (value == 0)
-            {
-                throw new ArgumentOutOfRangeException(nameof(value), "MaxRetries must be greater than zero.");
-            }
+            ArgumentOutOfRangeException.ThrowIfZero(value);
             field = value;
         }
     } = 3;
@@ -128,17 +126,12 @@ public partial class DiscordClient : IDisposable
     {
         if (IsDisposed)
         {
-            throw new ObjectDisposedException(nameof(DiscordClient));
+            ThrowDisposed();
         }
-    }
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private static void ThrowIfNullArgument<T>(T argument, string paramName)
-    {
-        if (argument is null)
-        {
-            throw new ArgumentNullException(paramName);
-        }
+        [DoesNotReturn]
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        static void ThrowDisposed() => throw new ObjectDisposedException(nameof(DiscordClient));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

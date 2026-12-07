@@ -13,10 +13,11 @@ public class DiscordWireTests
     [Fact]
     public void MaxRetriesMustBePositive()
     {
-        Assert.Throws<ArgumentOutOfRangeException>("value", () =>
+        var error = Assert.Throws<ArgumentOutOfRangeException>("value", () =>
         {
             using var client = new Client { MaxRetries = 0 };
         });
+        Assert.Equal(0u, error.ActualValue);
     }
 
     [Fact]

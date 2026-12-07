@@ -18,7 +18,8 @@ namespace {{packageName}}.{{clientPackage}};
     /// <summary>Creates a file part backed by the supplied array without copying it.</summary>
     public FileParameter(byte[] content, string? fileName = null, string contentType = "application/octet-stream")
     {
-        Content = content ?? throw new ArgumentNullException(nameof(content));
+        ArgumentNullException.ThrowIfNull(content);
+        Content = content;
         FileName = fileName;
         ContentType = contentType;
     }
