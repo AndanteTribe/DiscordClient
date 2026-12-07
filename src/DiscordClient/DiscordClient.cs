@@ -121,19 +121,6 @@ public partial class DiscordClient : IDisposable
         }
     }
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private void ThrowIfDisposed()
-    {
-        if (IsDisposed)
-        {
-            ThrowDisposed();
-        }
-
-        [DoesNotReturn]
-        [MethodImpl(MethodImplOptions.NoInlining)]
-        static void ThrowDisposed() => throw new ObjectDisposedException(nameof(DiscordClient));
-    }
-
     [DoesNotReturn]
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static void ThrowArgumentNull(string paramName) => throw new ArgumentNullException(paramName);
@@ -157,7 +144,7 @@ public partial class DiscordClient : IDisposable
                 // For performance, disposal intentionally does not interrupt this delay.
                 await Task.Delay(retryDelay, cancellationToken).ConfigureAwait(false);
             }
-            ThrowIfDisposed();
+            ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
 
             using var timeoutScope = TimeoutTokenSourcePool.Rent(out var timeoutTokenSource);
             using var __ = cancellationToken.UnsafeRegister(static state =>

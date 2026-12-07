@@ -34,7 +34,7 @@ public partial class {{@root.clientClassName}}
 {
     {{> result}} {{> interfaceName}}.{{op.operationId}}Async({{> parameters defaults=false}})
     {
-        ThrowIfDisposed();
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof({{@root.clientClassName}}));
         {{~#each op.allParams}}
         {{~#if (and required (not isNullable))}}
         {{~#if isBodyParam}}

@@ -32,7 +32,7 @@ public partial class {{clientClassName}} : I{{classname}}
     {{^hasFormParams}}
     ValueTask{{#returnType}}<{{>apiResultType}}>{{/returnType}} I{{classname}}.{{operationId}}Async({{#allParams}}{{#isFile}}{{clientPackage}}.FileParameter{{/isFile}}{{^isFile}}{{{dataType}}}{{/isFile}}{{>NullConditionalProperty}} {{paramName}}{{#isPathParam}}Raw{{/isPathParam}}, {{/allParams}}CancellationToken cancellationToken)
     {
-        ThrowIfDisposed();
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof({{clientClassName}}));
         {{#allParams}}
         {{#required}}
         {{^isNullable}}

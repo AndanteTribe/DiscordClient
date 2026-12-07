@@ -19,12 +19,17 @@ internal static class ArgumentExceptionExtensions
             }
             if (string.IsNullOrWhiteSpace(argument))
             {
-                throw new ArgumentException("The value cannot be empty or whitespace.", paramName);
+                ThrowWhiteSpace(paramName);
             }
 
             [DoesNotReturn]
             [MethodImpl(MethodImplOptions.NoInlining)]
             static void ThrowNull(string? paramName) => throw new ArgumentNullException(paramName);
+
+            [DoesNotReturn]
+            [MethodImpl(MethodImplOptions.NoInlining)]
+            static void ThrowWhiteSpace(string? paramName) =>
+                throw new ArgumentException("The value cannot be empty or whitespace.", paramName);
         }
     }
 }

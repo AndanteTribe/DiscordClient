@@ -76,7 +76,8 @@ public class DiscordAsyncExceptionContractTests
         cancellation.Cancel();
         client.Dispose();
 
-        Assert.Throws<ObjectDisposedException>(() => { _ = client.GatewayApi.GetGatewayAsync(cancellation.Token); });
+        var error = Assert.Throws<ObjectDisposedException>(() => { _ = client.GatewayApi.GetGatewayAsync(cancellation.Token); });
+        Assert.Equal(typeof({{packageName}}.{{clientClassName}}).FullName, error.ObjectName);
         Assert.Throws<ObjectDisposedException>(() => { _ = client.ChannelsApi.DeleteMessageAsync("1", "2"); });
         Assert.Throws<ObjectDisposedException>(() =>
         {
