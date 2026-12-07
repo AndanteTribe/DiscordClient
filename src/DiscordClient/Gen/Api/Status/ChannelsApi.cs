@@ -18,6 +18,8 @@ public partial class DiscordClient : IChannelsApi
 
     ValueTask<ThreadSearchResult> IChannelsApi.ThreadSearchAsync(string channelIdRaw, string? name, int? slop, string? minId, string? maxId, ThreadSearchTagParameter? tag, ThreadSearchTagSetting? tagSetting, bool? archived, ThreadSortingMode? sortBy, SortingOrder? sortOrder, int? limit, int? offset, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<ThreadSearchResult>(Task.FromCanceled<ThreadSearchResult>(cancellationToken));

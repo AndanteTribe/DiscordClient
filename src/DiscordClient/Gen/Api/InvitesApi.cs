@@ -41,6 +41,9 @@ public partial class DiscordClient : IInvitesApi
 
     ValueTask IInvitesApi.AddInviteTargetUserAsync(string codeRaw, string userIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(codeRaw, "code");
+        ArgumentNullException.ThrowIfNull(userIdRaw, "userId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -63,6 +66,12 @@ public partial class DiscordClient : IInvitesApi
 
     ValueTask IInvitesApi.BulkAddInviteTargetUsersAsync(string codeRaw, BulkAddInviteTargetUsersRequest bulkAddInviteTargetUsersRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(codeRaw, "code");
+        if (!(bulkAddInviteTargetUsersRequest is { }))
+        {
+            ThrowArgumentNull(nameof(bulkAddInviteTargetUsersRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -93,6 +102,12 @@ public partial class DiscordClient : IInvitesApi
 
     ValueTask IInvitesApi.BulkRemoveInviteTargetUsersAsync(string codeRaw, BulkRemoveInviteTargetUsersRequest bulkRemoveInviteTargetUsersRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(codeRaw, "code");
+        if (!(bulkRemoveInviteTargetUsersRequest is { }))
+        {
+            ThrowArgumentNull(nameof(bulkRemoveInviteTargetUsersRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -123,6 +138,8 @@ public partial class DiscordClient : IInvitesApi
 
     ValueTask<string> IInvitesApi.GetInviteTargetUsersAsync(string codeRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(codeRaw, "code");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<string>(Task.FromCanceled<string>(cancellationToken));
@@ -151,6 +168,8 @@ public partial class DiscordClient : IInvitesApi
 
     ValueTask<TargetUsersJobStatusResponse> IInvitesApi.GetInviteTargetUsersJobStatusAsync(string codeRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(codeRaw, "code");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<TargetUsersJobStatusResponse>(Task.FromCanceled<TargetUsersJobStatusResponse>(cancellationToken));
@@ -181,6 +200,8 @@ public partial class DiscordClient : IInvitesApi
 
     ValueTask<CreateChannelInvite200Response> IInvitesApi.InviteResolveAsync(string codeRaw, bool? withCounts, string? guildScheduledEventId, string? targetChannelId, string? targetMessageId, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(codeRaw, "code");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<CreateChannelInvite200Response>(Task.FromCanceled<CreateChannelInvite200Response>(cancellationToken));
@@ -240,6 +261,8 @@ public partial class DiscordClient : IInvitesApi
 
     ValueTask<CreateChannelInvite200Response> IInvitesApi.InviteRevokeAsync(string codeRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(codeRaw, "code");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<CreateChannelInvite200Response>(Task.FromCanceled<CreateChannelInvite200Response>(cancellationToken));
@@ -270,6 +293,9 @@ public partial class DiscordClient : IInvitesApi
 
     ValueTask IInvitesApi.RemoveInviteTargetUserAsync(string codeRaw, string userIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(codeRaw, "code");
+        ArgumentNullException.ThrowIfNull(userIdRaw, "userId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));

@@ -8,16 +8,24 @@ namespace AndanteTribe.Api.Discord;
 
 public partial class DiscordClient
 {
-    private static void AddMessageFiles(MultipartFormDataContent form, IReadOnlyList<Client.FileParameter> files)
+    private static void ValidateMessageFiles(IReadOnlyList<Client.FileParameter> files)
     {
-        if (files is null)
-        {
-            throw new ArgumentNullException(nameof(files));
-        }
+        ArgumentNullException.ThrowIfNull(files);
         if (files.Count is < 1 or > 10)
         {
             throw new ArgumentOutOfRangeException(nameof(files), "Provide between one and ten files.");
         }
+        for (var i = 0; i < files.Count; i++)
+        {
+            if (files[i] is null)
+            {
+                throw new ArgumentNullException(nameof(files), "File entries must not be null.");
+            }
+        }
+    }
+
+    private static void AddMessageFiles(MultipartFormDataContent form, IReadOnlyList<Client.FileParameter> files)
+    {
         for (var i = 0; i < files.Count; i++)
         {
             AddMultipartFile(form, $"files[{i.ToString(System.Globalization.CultureInfo.InvariantCulture)}]", files[i]);
@@ -26,10 +34,7 @@ public partial class DiscordClient
 
     private static void AddMultipartFile(MultipartFormDataContent form, string name, Client.FileParameter file)
     {
-        if (file is null)
-        {
-            throw new ArgumentNullException(nameof(file));
-        }
+        ArgumentNullException.ThrowIfNull(file);
         var content = new ByteArrayContent(file.Content);
         content.Headers.ContentType = MediaTypeHeaderValue.Parse(file.ContentType);
         form.Add(content, name, file.FileName ?? name);
@@ -48,6 +53,18 @@ public partial class DiscordClient
 {
     ValueTask<CreateChannelInvite200Response?> IChannelsApi.CreateChannelInviteAsync(string channelId, Client.FileParameter targetUsersFile, CreateChannelInviteRequest createChannelInviteRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelId);
+        
+        if (!(createChannelInviteRequest is { }))
+        {
+            ThrowArgumentNull(nameof(createChannelInviteRequest));
+        }
+        ArgumentNullException.ThrowIfNull(targetUsersFile);
+        if (createChannelInviteRequest.Value is not CreateGuildInviteRequest { TargetUserIds: null })
+        {
+            throw new ArgumentException("A target users file requires a guild invite without target_user_ids.", nameof(createChannelInviteRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<CreateChannelInvite200Response?>(Task.FromCanceled<CreateChannelInvite200Response?>(cancellationToken));
@@ -70,10 +87,6 @@ public partial class DiscordClient
         static async ValueTask<CreateChannelInvite200Response?> SendAsync(
             DiscordClient client, string uri, Client.FileParameter targetUsersFile, CreateChannelInviteRequest createChannelInviteRequest, CancellationToken cancellationToken)
         {
-            if (createChannelInviteRequest.Value is not CreateGuildInviteRequest { TargetUserIds: null })
-            {
-                throw new ArgumentException("A target users file requires a guild invite without target_user_ids.", nameof(createChannelInviteRequest));
-            }
             using var requestContent = new MultipartFormDataContent(Guid.NewGuid().ToString("N"));
             var payload = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(createChannelInviteRequest, DiscordClientJsonSerializerContext.Default.CreateChannelInviteRequest));
             payload.Headers.ContentType = new MediaTypeHeaderValue("application/json");
@@ -101,6 +114,11 @@ public partial class DiscordClient
 {
     ValueTask<GuildStickerResponse> IGuildsApi.CreateGuildStickerAsync(string guildId, string name, string tags, Client.FileParameter file, string? description, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildId);
+        ArgumentNullException.ThrowIfNull(name);
+        ArgumentNullException.ThrowIfNull(tags);
+        ArgumentNullException.ThrowIfNull(file);
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GuildStickerResponse>(Task.FromCanceled<GuildStickerResponse>(cancellationToken));
@@ -152,6 +170,20 @@ public partial class DiscordClient
 {
     ValueTask<InteractionCallbackResponse?> IInteractionsApi.CreateInteractionResponseAsync(string interactionId, string interactionToken, IReadOnlyList<Client.FileParameter> files, CreateInteractionResponseRequest createInteractionResponseRequest, bool? withResponse, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(interactionId);
+        ArgumentNullException.ThrowIfNull(interactionToken);
+        
+        if (!(createInteractionResponseRequest is { }))
+        {
+            ThrowArgumentNull(nameof(createInteractionResponseRequest));
+        }
+        ValidateMessageFiles(files);
+        if (createInteractionResponseRequest.Value is not (CreateMessageInteractionCallbackRequest { Type: InteractionCallbackTypes.ChannelMessageWithSource }
+            or UpdateMessageInteractionCallbackRequest { Type: InteractionCallbackTypes.UpdateMessage }))
+        {
+            throw new ArgumentException("Files require a message creation or update callback.", nameof(createInteractionResponseRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<InteractionCallbackResponse?>(Task.FromCanceled<InteractionCallbackResponse?>(cancellationToken));
@@ -182,11 +214,6 @@ public partial class DiscordClient
         static async ValueTask<InteractionCallbackResponse?> SendAsync(
             DiscordClient client, string uri, IReadOnlyList<Client.FileParameter> files, CreateInteractionResponseRequest createInteractionResponseRequest, CancellationToken cancellationToken)
         {
-            if (createInteractionResponseRequest.Value is not (CreateMessageInteractionCallbackRequest { Type: InteractionCallbackTypes.ChannelMessageWithSource }
-                or UpdateMessageInteractionCallbackRequest { Type: InteractionCallbackTypes.UpdateMessage }))
-            {
-                throw new ArgumentException("Files require a message creation or update callback.", nameof(createInteractionResponseRequest));
-            }
             using var requestContent = new MultipartFormDataContent(Guid.NewGuid().ToString("N"));
             var payload = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(createInteractionResponseRequest, DiscordClientJsonSerializerContext.Default.CreateInteractionResponseRequest));
             payload.Headers.ContentType = new MediaTypeHeaderValue("application/json");
@@ -216,6 +243,14 @@ public partial class DiscordClient
 {
     ValueTask<MessageResponse> IChannelsApi.CreateMessageAsync(string channelId, IReadOnlyList<Client.FileParameter> files, MessageCreateRequest messageCreateRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelId);
+        
+        if (!(messageCreateRequest is { }))
+        {
+            ThrowArgumentNull(nameof(messageCreateRequest));
+        }
+        ValidateMessageFiles(files);
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<MessageResponse>(Task.FromCanceled<MessageResponse>(cancellationToken));
@@ -264,6 +299,18 @@ public partial class DiscordClient
 {
     ValueTask<CreatedThreadResponse> IChannelsApi.CreateThreadAsync(string channelId, IReadOnlyList<Client.FileParameter> files, CreateThreadRequest createThreadRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelId);
+        
+        if (!(createThreadRequest is { }))
+        {
+            ThrowArgumentNull(nameof(createThreadRequest));
+        }
+        ValidateMessageFiles(files);
+        if (createThreadRequest.Value is not CreateForumThreadRequest)
+        {
+            throw new ArgumentException("Files require an initial forum or media thread message.", nameof(createThreadRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<CreatedThreadResponse>(Task.FromCanceled<CreatedThreadResponse>(cancellationToken));
@@ -286,10 +333,6 @@ public partial class DiscordClient
         static async ValueTask<CreatedThreadResponse> SendAsync(
             DiscordClient client, string uri, IReadOnlyList<Client.FileParameter> files, CreateThreadRequest createThreadRequest, CancellationToken cancellationToken)
         {
-            if (createThreadRequest.Value is not CreateForumThreadRequest)
-            {
-                throw new ArgumentException("Files require an initial forum or media thread message.", nameof(createThreadRequest));
-            }
             using var requestContent = new MultipartFormDataContent(Guid.NewGuid().ToString("N"));
             var payload = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(createThreadRequest, DiscordClientJsonSerializerContext.Default.CreateThreadRequest));
             payload.Headers.ContentType = new MediaTypeHeaderValue("application/json");
@@ -316,6 +359,15 @@ public partial class DiscordClient
 {
     ValueTask<MessageResponse?> IWebhooksApi.ExecuteWebhookAsync(string webhookId, string webhookToken, IReadOnlyList<Client.FileParameter> files, ExecuteWebhookRequest executeWebhookRequest, bool? wait, string? threadId, bool? withComponents, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(webhookId);
+        ArgumentNullException.ThrowIfNull(webhookToken);
+        
+        if (!(executeWebhookRequest is { }))
+        {
+            ThrowArgumentNull(nameof(executeWebhookRequest));
+        }
+        ValidateMessageFiles(files);
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<MessageResponse?>(Task.FromCanceled<MessageResponse?>(cancellationToken));
@@ -387,6 +439,9 @@ public partial class DiscordClient
 {
     ValueTask IInvitesApi.UpdateInviteTargetUsersAsync(string code, Client.FileParameter targetUsersFile, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(code);
+        ArgumentNullException.ThrowIfNull(targetUsersFile);
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -429,6 +484,15 @@ public partial class DiscordClient
 {
     ValueTask<MessageResponse> IChannelsApi.UpdateMessageAsync(string channelId, string messageId, IReadOnlyList<Client.FileParameter> files, MessageEditRequestPartial messageEditRequestPartial, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(channelId);
+        ArgumentNullException.ThrowIfNull(messageId);
+        
+        if (!(messageEditRequestPartial is { }))
+        {
+            ThrowArgumentNull(nameof(messageEditRequestPartial));
+        }
+        ValidateMessageFiles(files);
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<MessageResponse>(Task.FromCanceled<MessageResponse>(cancellationToken));
@@ -477,6 +541,15 @@ public partial class DiscordClient
 {
     ValueTask<MessageResponse> IWebhooksApi.UpdateOriginalWebhookMessageAsync(string webhookId, string webhookToken, IReadOnlyList<Client.FileParameter> files, IncomingWebhookUpdateRequestPartial incomingWebhookUpdateRequestPartial, string? threadId, bool? withComponents, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(webhookId);
+        ArgumentNullException.ThrowIfNull(webhookToken);
+        
+        if (!(incomingWebhookUpdateRequestPartial is { }))
+        {
+            ThrowArgumentNull(nameof(incomingWebhookUpdateRequestPartial));
+        }
+        ValidateMessageFiles(files);
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<MessageResponse>(Task.FromCanceled<MessageResponse>(cancellationToken));
@@ -539,6 +612,16 @@ public partial class DiscordClient
 {
     ValueTask<MessageResponse> IWebhooksApi.UpdateWebhookMessageAsync(string webhookId, string webhookToken, string messageId, IReadOnlyList<Client.FileParameter> files, IncomingWebhookUpdateRequestPartial incomingWebhookUpdateRequestPartial, string? threadId, bool? withComponents, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(webhookId);
+        ArgumentNullException.ThrowIfNull(webhookToken);
+        ArgumentNullException.ThrowIfNull(messageId);
+        
+        if (!(incomingWebhookUpdateRequestPartial is { }))
+        {
+            ThrowArgumentNull(nameof(incomingWebhookUpdateRequestPartial));
+        }
+        ValidateMessageFiles(files);
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<MessageResponse>(Task.FromCanceled<MessageResponse>(cancellationToken));
@@ -600,6 +683,9 @@ public partial class DiscordClient
 {
     ValueTask<ActivitiesAttachmentResponse> IApplicationsApi.UploadApplicationAttachmentAsync(string applicationId, Client.FileParameter file, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(applicationId);
+        ArgumentNullException.ThrowIfNull(file);
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<ActivitiesAttachmentResponse>(Task.FromCanceled<ActivitiesAttachmentResponse>(cancellationToken));

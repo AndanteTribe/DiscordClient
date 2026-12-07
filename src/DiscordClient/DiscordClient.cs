@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Runtime.CompilerServices;
@@ -80,7 +81,15 @@ public partial class DiscordClient : IDisposable
     /// Gets or initializes the maximum number of send attempts, including the initial attempt.
     /// Defaults to three. Set to one to disable retries.
     /// </summary>
-    public uint MaxRetries { get; init; } = 3;
+    public uint MaxRetries
+    {
+        get;
+        init
+        {
+            ArgumentOutOfRangeException.ThrowIfZero(value);
+            field = value;
+        }
+    } = 3;
 
     /// <summary>
     /// Initializes a new client with the default HTTP message handler.
@@ -112,6 +121,10 @@ public partial class DiscordClient : IDisposable
         }
     }
 
+    [DoesNotReturn]
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void ThrowArgumentNull(string paramName) => throw new ArgumentNullException(paramName);
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private ValueTask<HttpResponseMessage> SendCoreAsync(HttpMethod method, string uri, CancellationToken cancellationToken)
         => SendCoreAsync(method, uri, null, false, cancellationToken);
@@ -131,10 +144,7 @@ public partial class DiscordClient : IDisposable
                 // For performance, disposal intentionally does not interrupt this delay.
                 await Task.Delay(retryDelay, cancellationToken).ConfigureAwait(false);
             }
-            if (IsDisposed)
-            {
-                throw new ObjectDisposedException(nameof(DiscordClient));
-            }
+            ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
 
             using var timeoutScope = TimeoutTokenSourcePool.Rent(out var timeoutTokenSource);
             using var __ = cancellationToken.UnsafeRegister(static state =>

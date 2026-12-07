@@ -2784,3 +2784,113 @@ public class DiscordRestContractTests
         Assert.True(handler.Received);
     }
 }
+
+public class DiscordAsyncExceptionContractTests
+{
+    [Fact]
+    public void RequiredArgumentsThrowAtCallSite()
+    {
+        using var client = new AndanteTribe.Api.Discord.DiscordClient(new NoSendHandler());
+        using var cancellation = new CancellationTokenSource();
+        cancellation.Cancel();
+
+        Assert.Throws<ArgumentNullException>("channelId", () =>
+        {
+            _ = client.ChannelsApi.DeleteMessageAsync(null!, "2", cancellation.Token);
+        });
+        Assert.Throws<ArgumentNullException>("channelId", () =>
+        {
+            _ = client.ChannelsApi.ThreadSearchAsync(null!);
+        });
+        Assert.Throws<ArgumentNullException>("messageCreateRequest", () =>
+        {
+            _ = client.ChannelsApi.CreateMessageAsync("1", null!);
+        });
+    }
+
+    [Fact]
+    public void DisposedClientThrowsAtCallSiteEvenWithCancellation()
+    {
+        using var client = new AndanteTribe.Api.Discord.DiscordClient(new NoSendHandler());
+        using var cancellation = new CancellationTokenSource();
+        cancellation.Cancel();
+        client.Dispose();
+
+        var error = Assert.Throws<ObjectDisposedException>(() => { _ = client.GatewayApi.GetGatewayAsync(cancellation.Token); });
+        Assert.Equal(typeof(AndanteTribe.Api.Discord.DiscordClient).FullName, error.ObjectName);
+        Assert.Throws<ObjectDisposedException>(() => { _ = client.ChannelsApi.DeleteMessageAsync("1", "2"); });
+        Assert.Throws<ObjectDisposedException>(() =>
+        {
+            _ = client.ChannelsApi.CreateMessageAsync("1", [new([42])], new MessageCreateRequest());
+        });
+    }
+
+    [Fact]
+    public void InvalidMultipartArgumentsThrowAtCallSite()
+    {
+        using var client = new AndanteTribe.Api.Discord.DiscordClient(new NoSendHandler());
+        Assert.Throws<ArgumentNullException>("file", () =>
+        {
+            _ = client.GuildsApi.CreateGuildStickerAsync("1", "sticker", "tag", null!);
+        });
+        Assert.Throws<ArgumentNullException>("targetUsersFile", () =>
+        {
+            _ = client.InvitesApi.UpdateInviteTargetUsersAsync("sample", null!);
+        });
+        Assert.Throws<ArgumentNullException>("files", () =>
+        {
+            _ = client.ChannelsApi.CreateMessageAsync("1", null!, new MessageCreateRequest());
+        });
+        Assert.Throws<ArgumentOutOfRangeException>("files", () =>
+        {
+            _ = client.ChannelsApi.CreateMessageAsync("1", [], new MessageCreateRequest());
+        });
+        Assert.Throws<ArgumentNullException>("files", () =>
+        {
+            _ = client.ChannelsApi.CreateMessageAsync("1", [null!], new MessageCreateRequest());
+        });
+        Assert.Throws<ArgumentException>("createThreadRequest", () =>
+        {
+            CreateThreadRequest request = new CreateTextThreadWithoutMessageRequest { Name = "thread" };
+            _ = client.ChannelsApi.CreateThreadAsync("1", [new([42])], request);
+        });
+    }
+
+    [Fact]
+    public async Task CancellationIsReturnedForValidArguments()
+    {
+        using var client = new AndanteTribe.Api.Discord.DiscordClient(new NoSendHandler());
+        using var cancellation = new CancellationTokenSource();
+        cancellation.Cancel();
+
+        var pending = client.ChannelsApi.DeleteMessageAsync("1", "2", cancellation.Token);
+        Assert.True(pending.IsCanceled);
+        var error = await Assert.ThrowsAnyAsync<OperationCanceledException>(async () => await pending);
+        Assert.Equal(cancellation.Token, error.CancellationToken);
+
+        var multipart = client.ChannelsApi.CreateMessageAsync("1", [new([42])], new MessageCreateRequest(), cancellation.Token);
+        Assert.True(multipart.IsCanceled);
+        error = await Assert.ThrowsAnyAsync<OperationCanceledException>(async () => await multipart);
+        Assert.Equal(cancellation.Token, error.CancellationToken);
+    }
+
+    [Fact]
+    public async Task ImmediateTransportErrorFaultsReturnedValueTask()
+    {
+        using var client = new AndanteTribe.Api.Discord.DiscordClient(new FailingHandler());
+        var pending = client.ChannelsApi.DeleteMessageAsync("1", "2");
+        _ = await Assert.ThrowsAsync<HttpRequestException>(async () => await pending);
+    }
+
+    private sealed class NoSendHandler : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+            => throw new InvalidOperationException("No request should be sent.");
+    }
+
+    private sealed class FailingHandler : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+            => throw new HttpRequestException("Simulated transport failure.");
+    }
+}

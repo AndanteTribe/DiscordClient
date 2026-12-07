@@ -34,6 +34,44 @@ public partial class {{@root.clientClassName}}
 {
     {{> result}} {{> interfaceName}}.{{op.operationId}}Async({{> parameters defaults=false}})
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof({{@root.clientClassName}}));
+        {{~#each op.allParams}}
+        {{~#if (and required (not isNullable))}}
+        {{~#if isBodyParam}}
+        {{! Body types can be value-type unions. }}
+        if (!({{paramName}} is { }))
+        {
+            ThrowArgumentNull(nameof({{paramName}}));
+        }
+        {{~else}}
+        ArgumentNullException.ThrowIfNull({{paramName}});
+        {{~/if}}
+        {{~/if}}
+        {{~/each}}
+        {{~#if op.bodyParam}}
+        {{~#if csv}}
+        ArgumentNullException.ThrowIfNull(targetUsersFile);
+        {{~else}}
+        ValidateMessageFiles(files);
+        {{~/if}}
+        {{~/if}}
+        {{~#if csv}}
+        if ({{op.bodyParam.paramName}}.Value is not CreateGuildInviteRequest { TargetUserIds: null })
+        {
+            throw new ArgumentException("A target users file requires a guild invite without target_user_ids.", nameof({{op.bodyParam.paramName}}));
+        }
+        {{~else if (eq op.operationIdOriginal "create_thread")}}
+        if ({{op.bodyParam.paramName}}.Value is not CreateForumThreadRequest)
+        {
+            throw new ArgumentException("Files require an initial forum or media thread message.", nameof({{op.bodyParam.paramName}}));
+        }
+        {{~else if (eq op.operationIdOriginal "create_interaction_response")}}
+        if ({{op.bodyParam.paramName}}.Value is not (CreateMessageInteractionCallbackRequest { Type: InteractionCallbackTypes.ChannelMessageWithSource }
+            or UpdateMessageInteractionCallbackRequest { Type: InteractionCallbackTypes.UpdateMessage }))
+        {
+            throw new ArgumentException("Files require a message creation or update callback.", nameof({{op.bodyParam.paramName}}));
+        }
+        {{~/if}}
         if (cancellationToken.IsCancellationRequested)
         {
             return new {{> result}}(Task.FromCanceled{{> resultTypeArgs}}(cancellationToken));
@@ -82,23 +120,6 @@ public partial class {{@root.clientClassName}}
         static async {{> result}} SendAsync(
             {{@root.clientClassName}} client, string uri, {{> parameters sendOnly=true}})
         {
-            {{~#if csv}}
-            if ({{op.bodyParam.paramName}}.Value is not CreateGuildInviteRequest { TargetUserIds: null })
-            {
-                throw new ArgumentException("A target users file requires a guild invite without target_user_ids.", nameof({{op.bodyParam.paramName}}));
-            }
-            {{~else if (eq op.operationIdOriginal "create_thread")}}
-            if ({{op.bodyParam.paramName}}.Value is not CreateForumThreadRequest)
-            {
-                throw new ArgumentException("Files require an initial forum or media thread message.", nameof({{op.bodyParam.paramName}}));
-            }
-            {{~else if (eq op.operationIdOriginal "create_interaction_response")}}
-            if ({{op.bodyParam.paramName}}.Value is not (CreateMessageInteractionCallbackRequest { Type: InteractionCallbackTypes.ChannelMessageWithSource }
-                or UpdateMessageInteractionCallbackRequest { Type: InteractionCallbackTypes.UpdateMessage }))
-            {
-                throw new ArgumentException("Files require a message creation or update callback.", nameof({{op.bodyParam.paramName}}));
-            }
-            {{~/if}}
             using var requestContent = new MultipartFormDataContent(Guid.NewGuid().ToString("N"));
             {{~#if op.bodyParam}}
             var payload = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes({{op.bodyParam.paramName}}, {{@root.clientClassName}}JsonSerializerContext.Default.{{op.bodyParam.dataType}}));
@@ -184,16 +205,24 @@ namespace {{packageName}};
 
 public partial class {{clientClassName}}
 {
-    private static void AddMessageFiles(MultipartFormDataContent form, IReadOnlyList<Client.FileParameter> files)
+    private static void ValidateMessageFiles(IReadOnlyList<Client.FileParameter> files)
     {
-        if (files is null)
-        {
-            throw new ArgumentNullException(nameof(files));
-        }
+        ArgumentNullException.ThrowIfNull(files);
         if (files.Count is < 1 or > 10)
         {
             throw new ArgumentOutOfRangeException(nameof(files), "Provide between one and ten files.");
         }
+        for (var i = 0; i < files.Count; i++)
+        {
+            if (files[i] is null)
+            {
+                throw new ArgumentNullException(nameof(files), "File entries must not be null.");
+            }
+        }
+    }
+
+    private static void AddMessageFiles(MultipartFormDataContent form, IReadOnlyList<Client.FileParameter> files)
+    {
         for (var i = 0; i < files.Count; i++)
         {
             AddMultipartFile(form, $"files[{i.ToString(System.Globalization.CultureInfo.InvariantCulture)}]", files[i]);
@@ -202,10 +231,7 @@ public partial class {{clientClassName}}
 
     private static void AddMultipartFile(MultipartFormDataContent form, string name, Client.FileParameter file)
     {
-        if (file is null)
-        {
-            throw new ArgumentNullException(nameof(file));
-        }
+        ArgumentNullException.ThrowIfNull(file);
         var content = new ByteArrayContent(file.Content);
         content.Headers.ContentType = MediaTypeHeaderValue.Parse(file.ContentType);
         form.Add(content, name, file.FileName ?? name);

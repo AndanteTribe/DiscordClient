@@ -32,6 +32,23 @@ public partial class {{clientClassName}} : I{{classname}}
     {{^hasFormParams}}
     ValueTask{{#returnType}}<{{>apiResultType}}>{{/returnType}} I{{classname}}.{{operationId}}Async({{#allParams}}{{#isFile}}{{clientPackage}}.FileParameter{{/isFile}}{{^isFile}}{{{dataType}}}{{/isFile}}{{>NullConditionalProperty}} {{paramName}}{{#isPathParam}}Raw{{/isPathParam}}, {{/allParams}}CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof({{clientClassName}}));
+        {{#allParams}}
+        {{#required}}
+        {{^isNullable}}
+        {{#isString}}
+        ArgumentNullException.ThrowIfNull({{paramName}}{{#isPathParam}}Raw, "{{paramName}}"{{/isPathParam}});
+        {{/isString}}
+        {{^isString}}
+        {{! The parameter may be a value-type union. The negated property-pattern check is eliminated for non-nullable value types without boxing. }}
+        if (!({{paramName}}{{#isPathParam}}Raw{{/isPathParam}} is { }))
+        {
+            ThrowArgumentNull({{#isPathParam}}"{{paramName}}"{{/isPathParam}}{{^isPathParam}}nameof({{paramName}}){{/isPathParam}});
+        }
+        {{/isString}}
+        {{/isNullable}}
+        {{/required}}
+        {{/allParams}}
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask{{#returnType}}<{{>apiResultType}}>{{/returnType}}(Task.FromCanceled{{#returnType}}<{{>apiResultType}}>{{/returnType}}(cancellationToken));

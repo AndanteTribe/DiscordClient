@@ -23,6 +23,7 @@ public partial class DiscordClient : IGatewayApi
 
     ValueTask<GatewayBotResponse> IGatewayApi.GetBotGatewayAsync(CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GatewayBotResponse>(Task.FromCanceled<GatewayBotResponse>(cancellationToken));
@@ -44,6 +45,7 @@ public partial class DiscordClient : IGatewayApi
 
     ValueTask<GatewayResponse> IGatewayApi.GetGatewayAsync(CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GatewayResponse>(Task.FromCanceled<GatewayResponse>(cancellationToken));
