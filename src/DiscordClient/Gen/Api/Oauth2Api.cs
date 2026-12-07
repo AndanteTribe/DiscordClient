@@ -29,6 +29,7 @@ public partial class DiscordClient : IOauth2Api
 
     ValueTask<PrivateApplicationResponse> IOauth2Api.GetMyOauth2ApplicationAsync(CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<PrivateApplicationResponse>(Task.FromCanceled<PrivateApplicationResponse>(cancellationToken));
@@ -50,6 +51,7 @@ public partial class DiscordClient : IOauth2Api
 
     ValueTask<OAuth2GetAuthorizationResponse> IOauth2Api.GetMyOauth2AuthorizationAsync(CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<OAuth2GetAuthorizationResponse>(Task.FromCanceled<OAuth2GetAuthorizationResponse>(cancellationToken));
@@ -71,6 +73,7 @@ public partial class DiscordClient : IOauth2Api
 
     ValueTask<OAuth2GetOpenIDConnectUserInfoResponse> IOauth2Api.GetOpenidConnectUserinfoAsync(CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<OAuth2GetOpenIDConnectUserInfoResponse>(Task.FromCanceled<OAuth2GetOpenIDConnectUserInfoResponse>(cancellationToken));
@@ -92,6 +95,7 @@ public partial class DiscordClient : IOauth2Api
 
     ValueTask<OAuth2GetKeys> IOauth2Api.GetPublicKeysAsync(CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<OAuth2GetKeys>(Task.FromCanceled<OAuth2GetKeys>(cancellationToken));

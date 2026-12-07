@@ -23,6 +23,8 @@ public partial class DiscordClient : IStickerPacksApi
 
     ValueTask<StickerPackResponse> IStickerPacksApi.GetStickerPackAsync(string packIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(packIdRaw, "packId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<StickerPackResponse>(Task.FromCanceled<StickerPackResponse>(cancellationToken));
@@ -53,6 +55,7 @@ public partial class DiscordClient : IStickerPacksApi
 
     ValueTask<StickerPackCollectionResponse> IStickerPacksApi.ListStickerPacksAsync(CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<StickerPackCollectionResponse>(Task.FromCanceled<StickerPackCollectionResponse>(cancellationToken));

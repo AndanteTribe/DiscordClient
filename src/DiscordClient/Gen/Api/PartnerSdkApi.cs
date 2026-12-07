@@ -32,6 +32,11 @@ public partial class DiscordClient : IPartnerSdkApi
 
     ValueTask<ProvisionalTokenResponse> IPartnerSdkApi.BotPartnerSdkTokenAsync(BotPartnerSdkTokenRequest botPartnerSdkTokenRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        if (!(botPartnerSdkTokenRequest is { }))
+        {
+            ThrowArgumentNull(nameof(botPartnerSdkTokenRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<ProvisionalTokenResponse>(Task.FromCanceled<ProvisionalTokenResponse>(cancellationToken));
@@ -56,6 +61,11 @@ public partial class DiscordClient : IPartnerSdkApi
 
     ValueTask IPartnerSdkApi.BotPartnerSdkUnmergeProvisionalAccountAsync(BotPartnerSdkUnmergeProvisionalAccountRequest botPartnerSdkUnmergeProvisionalAccountRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        if (!(botPartnerSdkUnmergeProvisionalAccountRequest is { }))
+        {
+            ThrowArgumentNull(nameof(botPartnerSdkUnmergeProvisionalAccountRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -77,6 +87,11 @@ public partial class DiscordClient : IPartnerSdkApi
 
     ValueTask<ProvisionalTokenResponse> IPartnerSdkApi.PartnerSdkTokenAsync(PartnerSdkUnmergeProvisionalAccountRequest partnerSdkUnmergeProvisionalAccountRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        if (!(partnerSdkUnmergeProvisionalAccountRequest is { }))
+        {
+            ThrowArgumentNull(nameof(partnerSdkUnmergeProvisionalAccountRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<ProvisionalTokenResponse>(Task.FromCanceled<ProvisionalTokenResponse>(cancellationToken));
@@ -101,6 +116,11 @@ public partial class DiscordClient : IPartnerSdkApi
 
     ValueTask IPartnerSdkApi.PartnerSdkUnmergeProvisionalAccountAsync(PartnerSdkUnmergeProvisionalAccountRequest partnerSdkUnmergeProvisionalAccountRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        if (!(partnerSdkUnmergeProvisionalAccountRequest is { }))
+        {
+            ThrowArgumentNull(nameof(partnerSdkUnmergeProvisionalAccountRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -122,6 +142,14 @@ public partial class DiscordClient : IPartnerSdkApi
 
     ValueTask IPartnerSdkApi.UpdateUserMessageExternalModerationMetadataAsync(string userId1Raw, string userId2Raw, string messageIdRaw, Dictionary<string, string> requestBody, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(userId1Raw, "userId1");
+        ArgumentNullException.ThrowIfNull(userId2Raw, "userId2");
+        ArgumentNullException.ThrowIfNull(messageIdRaw, "messageId");
+        if (!(requestBody is { }))
+        {
+            ThrowArgumentNull(nameof(requestBody));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));

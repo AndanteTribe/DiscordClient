@@ -20,6 +20,7 @@ public partial class DiscordClient : ISoundboardDefaultSoundsApi
 
     ValueTask<List<SoundboardSoundResponse>> ISoundboardDefaultSoundsApi.GetSoundboardDefaultSoundsAsync(CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<List<SoundboardSoundResponse>>(Task.FromCanceled<List<SoundboardSoundResponse>>(cancellationToken));

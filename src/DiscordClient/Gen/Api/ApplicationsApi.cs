@@ -113,6 +113,9 @@ public partial class DiscordClient : IApplicationsApi
 
     ValueTask<EmbeddedActivityInstance> IApplicationsApi.ApplicationsGetActivityInstanceAsync(string applicationIdRaw, string instanceIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(applicationIdRaw, "applicationId");
+        ArgumentNullException.ThrowIfNull(instanceIdRaw, "instanceId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<EmbeddedActivityInstance>(Task.FromCanceled<EmbeddedActivityInstance>(cancellationToken));
@@ -144,6 +147,8 @@ public partial class DiscordClient : IApplicationsApi
 
     ValueTask<List<ApplicationCommandResponse>?> IApplicationsApi.BulkSetApplicationCommandsAsync(string applicationIdRaw, List<ApplicationCommandUpdateRequest>? applicationCommandUpdateRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(applicationIdRaw, "applicationId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<List<ApplicationCommandResponse>?>(Task.FromCanceled<List<ApplicationCommandResponse>?>(cancellationToken));
@@ -177,6 +182,9 @@ public partial class DiscordClient : IApplicationsApi
 
     ValueTask<List<ApplicationCommandResponse>?> IApplicationsApi.BulkSetGuildApplicationCommandsAsync(string applicationIdRaw, string guildIdRaw, List<ApplicationCommandUpdateRequest>? applicationCommandUpdateRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(applicationIdRaw, "applicationId");
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<List<ApplicationCommandResponse>?>(Task.FromCanceled<List<ApplicationCommandResponse>?>(cancellationToken));
@@ -211,6 +219,9 @@ public partial class DiscordClient : IApplicationsApi
 
     ValueTask IApplicationsApi.ConsumeEntitlementAsync(string applicationIdRaw, string entitlementIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(applicationIdRaw, "applicationId");
+        ArgumentNullException.ThrowIfNull(entitlementIdRaw, "entitlementId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -233,6 +244,12 @@ public partial class DiscordClient : IApplicationsApi
 
     ValueTask<ApplicationCommandResponse> IApplicationsApi.CreateApplicationCommandAsync(string applicationIdRaw, ApplicationCommandCreateRequest applicationCommandCreateRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(applicationIdRaw, "applicationId");
+        if (!(applicationCommandCreateRequest is { }))
+        {
+            ThrowArgumentNull(nameof(applicationCommandCreateRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<ApplicationCommandResponse>(Task.FromCanceled<ApplicationCommandResponse>(cancellationToken));
@@ -266,6 +283,12 @@ public partial class DiscordClient : IApplicationsApi
 
     ValueTask<EmojiResponse> IApplicationsApi.CreateApplicationEmojiAsync(string applicationIdRaw, CreateApplicationEmojiRequest createApplicationEmojiRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(applicationIdRaw, "applicationId");
+        if (!(createApplicationEmojiRequest is { }))
+        {
+            ThrowArgumentNull(nameof(createApplicationEmojiRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<EmojiResponse>(Task.FromCanceled<EmojiResponse>(cancellationToken));
@@ -299,6 +322,12 @@ public partial class DiscordClient : IApplicationsApi
 
     ValueTask<EntitlementResponse> IApplicationsApi.CreateEntitlementAsync(string applicationIdRaw, CreateEntitlementRequestData createEntitlementRequestData, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(applicationIdRaw, "applicationId");
+        if (!(createEntitlementRequestData is { }))
+        {
+            ThrowArgumentNull(nameof(createEntitlementRequestData));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<EntitlementResponse>(Task.FromCanceled<EntitlementResponse>(cancellationToken));
@@ -332,6 +361,13 @@ public partial class DiscordClient : IApplicationsApi
 
     ValueTask<ApplicationCommandResponse> IApplicationsApi.CreateGuildApplicationCommandAsync(string applicationIdRaw, string guildIdRaw, ApplicationCommandCreateRequest applicationCommandCreateRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(applicationIdRaw, "applicationId");
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        if (!(applicationCommandCreateRequest is { }))
+        {
+            ThrowArgumentNull(nameof(applicationCommandCreateRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<ApplicationCommandResponse>(Task.FromCanceled<ApplicationCommandResponse>(cancellationToken));
@@ -366,6 +402,9 @@ public partial class DiscordClient : IApplicationsApi
 
     ValueTask IApplicationsApi.DeleteApplicationCommandAsync(string applicationIdRaw, string commandIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(applicationIdRaw, "applicationId");
+        ArgumentNullException.ThrowIfNull(commandIdRaw, "commandId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -388,6 +427,9 @@ public partial class DiscordClient : IApplicationsApi
 
     ValueTask IApplicationsApi.DeleteApplicationEmojiAsync(string applicationIdRaw, string emojiIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(applicationIdRaw, "applicationId");
+        ArgumentNullException.ThrowIfNull(emojiIdRaw, "emojiId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -410,6 +452,9 @@ public partial class DiscordClient : IApplicationsApi
 
     ValueTask IApplicationsApi.DeleteEntitlementAsync(string applicationIdRaw, string entitlementIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(applicationIdRaw, "applicationId");
+        ArgumentNullException.ThrowIfNull(entitlementIdRaw, "entitlementId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -432,6 +477,10 @@ public partial class DiscordClient : IApplicationsApi
 
     ValueTask IApplicationsApi.DeleteGuildApplicationCommandAsync(string applicationIdRaw, string guildIdRaw, string commandIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(applicationIdRaw, "applicationId");
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(commandIdRaw, "commandId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask(Task.FromCanceled(cancellationToken));
@@ -455,6 +504,8 @@ public partial class DiscordClient : IApplicationsApi
 
     ValueTask<PrivateApplicationResponse> IApplicationsApi.GetApplicationAsync(string applicationIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(applicationIdRaw, "applicationId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<PrivateApplicationResponse>(Task.FromCanceled<PrivateApplicationResponse>(cancellationToken));
@@ -485,6 +536,9 @@ public partial class DiscordClient : IApplicationsApi
 
     ValueTask<ApplicationCommandResponse> IApplicationsApi.GetApplicationCommandAsync(string applicationIdRaw, string commandIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(applicationIdRaw, "applicationId");
+        ArgumentNullException.ThrowIfNull(commandIdRaw, "commandId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<ApplicationCommandResponse>(Task.FromCanceled<ApplicationCommandResponse>(cancellationToken));
@@ -516,6 +570,9 @@ public partial class DiscordClient : IApplicationsApi
 
     ValueTask<EmojiResponse> IApplicationsApi.GetApplicationEmojiAsync(string applicationIdRaw, string emojiIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(applicationIdRaw, "applicationId");
+        ArgumentNullException.ThrowIfNull(emojiIdRaw, "emojiId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<EmojiResponse>(Task.FromCanceled<EmojiResponse>(cancellationToken));
@@ -547,6 +604,8 @@ public partial class DiscordClient : IApplicationsApi
 
     ValueTask<List<ApplicationRoleConnectionsMetadataItemResponse>?> IApplicationsApi.GetApplicationRoleConnectionsMetadataAsync(string applicationIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(applicationIdRaw, "applicationId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<List<ApplicationRoleConnectionsMetadataItemResponse>?>(Task.FromCanceled<List<ApplicationRoleConnectionsMetadataItemResponse>?>(cancellationToken));
@@ -577,6 +636,9 @@ public partial class DiscordClient : IApplicationsApi
 
     ValueTask<EntitlementResponse> IApplicationsApi.GetEntitlementAsync(string applicationIdRaw, string entitlementIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(applicationIdRaw, "applicationId");
+        ArgumentNullException.ThrowIfNull(entitlementIdRaw, "entitlementId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<EntitlementResponse>(Task.FromCanceled<EntitlementResponse>(cancellationToken));
@@ -608,6 +670,8 @@ public partial class DiscordClient : IApplicationsApi
 
     ValueTask<List<EntitlementResponse>> IApplicationsApi.GetEntitlementsAsync(string applicationIdRaw, string? userId, GetEntitlementsSkuIdsParameter? skuIds, string? guildId, string? before, string? after, int? limit, bool? excludeEnded, bool? excludeDeleted, bool? onlyActive, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(applicationIdRaw, "applicationId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<List<EntitlementResponse>>(Task.FromCanceled<List<EntitlementResponse>>(cancellationToken));
@@ -716,6 +780,10 @@ public partial class DiscordClient : IApplicationsApi
 
     ValueTask<ApplicationCommandResponse> IApplicationsApi.GetGuildApplicationCommandAsync(string applicationIdRaw, string guildIdRaw, string commandIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(applicationIdRaw, "applicationId");
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(commandIdRaw, "commandId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<ApplicationCommandResponse>(Task.FromCanceled<ApplicationCommandResponse>(cancellationToken));
@@ -748,6 +816,10 @@ public partial class DiscordClient : IApplicationsApi
 
     ValueTask<CommandPermissionsResponse> IApplicationsApi.GetGuildApplicationCommandPermissionsAsync(string applicationIdRaw, string guildIdRaw, string commandIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(applicationIdRaw, "applicationId");
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(commandIdRaw, "commandId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<CommandPermissionsResponse>(Task.FromCanceled<CommandPermissionsResponse>(cancellationToken));
@@ -780,6 +852,7 @@ public partial class DiscordClient : IApplicationsApi
 
     ValueTask<PrivateApplicationResponse> IApplicationsApi.GetMyApplicationAsync(CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<PrivateApplicationResponse>(Task.FromCanceled<PrivateApplicationResponse>(cancellationToken));
@@ -801,6 +874,8 @@ public partial class DiscordClient : IApplicationsApi
 
     ValueTask<List<ApplicationCommandResponse>?> IApplicationsApi.ListApplicationCommandsAsync(string applicationIdRaw, bool? withLocalizations, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(applicationIdRaw, "applicationId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<List<ApplicationCommandResponse>?>(Task.FromCanceled<List<ApplicationCommandResponse>?>(cancellationToken));
@@ -839,6 +914,8 @@ public partial class DiscordClient : IApplicationsApi
 
     ValueTask<ListApplicationEmojisResponse> IApplicationsApi.ListApplicationEmojisAsync(string applicationIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(applicationIdRaw, "applicationId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<ListApplicationEmojisResponse>(Task.FromCanceled<ListApplicationEmojisResponse>(cancellationToken));
@@ -869,6 +946,9 @@ public partial class DiscordClient : IApplicationsApi
 
     ValueTask<List<CommandPermissionsResponse>> IApplicationsApi.ListGuildApplicationCommandPermissionsAsync(string applicationIdRaw, string guildIdRaw, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(applicationIdRaw, "applicationId");
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<List<CommandPermissionsResponse>>(Task.FromCanceled<List<CommandPermissionsResponse>>(cancellationToken));
@@ -900,6 +980,9 @@ public partial class DiscordClient : IApplicationsApi
 
     ValueTask<List<ApplicationCommandResponse>?> IApplicationsApi.ListGuildApplicationCommandsAsync(string applicationIdRaw, string guildIdRaw, bool? withLocalizations, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(applicationIdRaw, "applicationId");
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<List<ApplicationCommandResponse>?>(Task.FromCanceled<List<ApplicationCommandResponse>?>(cancellationToken));
@@ -939,6 +1022,14 @@ public partial class DiscordClient : IApplicationsApi
 
     ValueTask<CommandPermissionsResponse> IApplicationsApi.SetGuildApplicationCommandPermissionsAsync(string applicationIdRaw, string guildIdRaw, string commandIdRaw, SetGuildApplicationCommandPermissionsRequest setGuildApplicationCommandPermissionsRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(applicationIdRaw, "applicationId");
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(commandIdRaw, "commandId");
+        if (!(setGuildApplicationCommandPermissionsRequest is { }))
+        {
+            ThrowArgumentNull(nameof(setGuildApplicationCommandPermissionsRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<CommandPermissionsResponse>(Task.FromCanceled<CommandPermissionsResponse>(cancellationToken));
@@ -974,6 +1065,12 @@ public partial class DiscordClient : IApplicationsApi
 
     ValueTask<PrivateApplicationResponse> IApplicationsApi.UpdateApplicationAsync(string applicationIdRaw, ApplicationUpdateFormPartial applicationUpdateFormPartial, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(applicationIdRaw, "applicationId");
+        if (!(applicationUpdateFormPartial is { }))
+        {
+            ThrowArgumentNull(nameof(applicationUpdateFormPartial));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<PrivateApplicationResponse>(Task.FromCanceled<PrivateApplicationResponse>(cancellationToken));
@@ -1007,6 +1104,13 @@ public partial class DiscordClient : IApplicationsApi
 
     ValueTask<ApplicationCommandResponse> IApplicationsApi.UpdateApplicationCommandAsync(string applicationIdRaw, string commandIdRaw, ApplicationCommandPatchRequestPartial applicationCommandPatchRequestPartial, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(applicationIdRaw, "applicationId");
+        ArgumentNullException.ThrowIfNull(commandIdRaw, "commandId");
+        if (!(applicationCommandPatchRequestPartial is { }))
+        {
+            ThrowArgumentNull(nameof(applicationCommandPatchRequestPartial));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<ApplicationCommandResponse>(Task.FromCanceled<ApplicationCommandResponse>(cancellationToken));
@@ -1041,6 +1145,13 @@ public partial class DiscordClient : IApplicationsApi
 
     ValueTask<EmojiResponse> IApplicationsApi.UpdateApplicationEmojiAsync(string applicationIdRaw, string emojiIdRaw, UpdateApplicationEmojiRequest updateApplicationEmojiRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(applicationIdRaw, "applicationId");
+        ArgumentNullException.ThrowIfNull(emojiIdRaw, "emojiId");
+        if (!(updateApplicationEmojiRequest is { }))
+        {
+            ThrowArgumentNull(nameof(updateApplicationEmojiRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<EmojiResponse>(Task.FromCanceled<EmojiResponse>(cancellationToken));
@@ -1075,6 +1186,8 @@ public partial class DiscordClient : IApplicationsApi
 
     ValueTask<List<ApplicationRoleConnectionsMetadataItemResponse>?> IApplicationsApi.UpdateApplicationRoleConnectionsMetadataAsync(string applicationIdRaw, List<ApplicationRoleConnectionsMetadataItemRequest>? applicationRoleConnectionsMetadataItemRequest, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(applicationIdRaw, "applicationId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<List<ApplicationRoleConnectionsMetadataItemResponse>?>(Task.FromCanceled<List<ApplicationRoleConnectionsMetadataItemResponse>?>(cancellationToken));
@@ -1108,6 +1221,14 @@ public partial class DiscordClient : IApplicationsApi
 
     ValueTask<ApplicationCommandResponse> IApplicationsApi.UpdateGuildApplicationCommandAsync(string applicationIdRaw, string guildIdRaw, string commandIdRaw, ApplicationCommandPatchRequestPartial applicationCommandPatchRequestPartial, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(applicationIdRaw, "applicationId");
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
+        ArgumentNullException.ThrowIfNull(commandIdRaw, "commandId");
+        if (!(applicationCommandPatchRequestPartial is { }))
+        {
+            ThrowArgumentNull(nameof(applicationCommandPatchRequestPartial));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<ApplicationCommandResponse>(Task.FromCanceled<ApplicationCommandResponse>(cancellationToken));
@@ -1143,6 +1264,11 @@ public partial class DiscordClient : IApplicationsApi
 
     ValueTask<PrivateApplicationResponse> IApplicationsApi.UpdateMyApplicationAsync(ApplicationUpdateFormPartial applicationUpdateFormPartial, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        if (!(applicationUpdateFormPartial is { }))
+        {
+            ThrowArgumentNull(nameof(applicationUpdateFormPartial));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<PrivateApplicationResponse>(Task.FromCanceled<PrivateApplicationResponse>(cancellationToken));

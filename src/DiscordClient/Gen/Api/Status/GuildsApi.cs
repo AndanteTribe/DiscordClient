@@ -18,6 +18,8 @@ public partial class DiscordClient : IGuildsApi
 
     ValueTask<GuildSearchResult> IGuildsApi.GuildSearchAsync(string guildIdRaw, SortingMode? sortBy, SortingOrder? sortOrder, string? content, int? slop, List<string>? authorId, List<AuthorType>? authorType, List<string>? mentions, List<string>? mentionsRoleId, List<string>? repliedToUserId, List<string>? repliedToMessageId, bool? mentionEveryone, string? minId, string? maxId, int? limit, int? offset, List<HasOption>? has, List<string>? linkHostname, List<string>? embedProvider, List<SearchableEmbedType>? embedType, List<string>? attachmentExtension, List<string>? attachmentFilename, bool? pinned, bool? includeNsfw, List<string>? channelId, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<GuildSearchResult>(Task.FromCanceled<GuildSearchResult>(cancellationToken));

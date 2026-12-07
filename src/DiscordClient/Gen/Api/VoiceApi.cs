@@ -20,6 +20,7 @@ public partial class DiscordClient : IVoiceApi
 
     ValueTask<List<VoiceRegionResponse>?> IVoiceApi.ListVoiceRegionsAsync(CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<List<VoiceRegionResponse>?>(Task.FromCanceled<List<VoiceRegionResponse>?>(cancellationToken));

@@ -23,6 +23,9 @@ public partial class DiscordClient : ISkusApi
 
     ValueTask<SubscriptionResponse> ISkusApi.GetSkuSubscriptionAsync(string skuIdRaw, string subscriptionIdRaw, string? userId, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(skuIdRaw, "skuId");
+        ArgumentNullException.ThrowIfNull(subscriptionIdRaw, "subscriptionId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<SubscriptionResponse>(Task.FromCanceled<SubscriptionResponse>(cancellationToken));
@@ -62,6 +65,8 @@ public partial class DiscordClient : ISkusApi
 
     ValueTask<List<SubscriptionResponse>> ISkusApi.GetSkuSubscriptionsAsync(string skuIdRaw, string? before, string? after, int? limit, string? userId, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(skuIdRaw, "skuId");
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<List<SubscriptionResponse>>(Task.FromCanceled<List<SubscriptionResponse>>(cancellationToken));

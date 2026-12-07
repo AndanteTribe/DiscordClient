@@ -20,6 +20,13 @@ public partial class DiscordClient : IInteractionsApi
 
     ValueTask<InteractionCallbackResponse?> IInteractionsApi.CreateInteractionResponseAsync(string interactionIdRaw, string interactionTokenRaw, CreateInteractionResponseRequest createInteractionResponseRequest, bool? withResponse, CancellationToken cancellationToken)
     {
+        ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
+        ArgumentNullException.ThrowIfNull(interactionIdRaw, "interactionId");
+        ArgumentNullException.ThrowIfNull(interactionTokenRaw, "interactionToken");
+        if (!(createInteractionResponseRequest is { }))
+        {
+            ThrowArgumentNull(nameof(createInteractionResponseRequest));
+        }
         if (cancellationToken.IsCancellationRequested)
         {
             return new ValueTask<InteractionCallbackResponse?>(Task.FromCanceled<InteractionCallbackResponse?>(cancellationToken));
