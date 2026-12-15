@@ -819,9 +819,6 @@ namespace AndanteTribe.Api.Discord.Model
     [JsonConverter(typeof(JsonStringEnumConverter<ConnectedAccountProviders>))]
     public enum ConnectedAccountProviders
     {
-        /// <summary>BATTLENET</summary>
-        [JsonStringEnumMemberName("battlenet")]
-        Battlenet,
         /// <summary>BLUESKY</summary>
         [JsonStringEnumMemberName("bluesky")]
         Bluesky,
@@ -849,9 +846,6 @@ namespace AndanteTribe.Api.Discord.Model
         /// <summary>MASTODON</summary>
         [JsonStringEnumMemberName("mastodon")]
         Mastodon,
-        /// <summary>LEAGUE_OF_LEGENDS</summary>
-        [JsonStringEnumMemberName("leagueoflegends")]
-        LeagueOfLegends,
         /// <summary>PAYPAL</summary>
         [JsonStringEnumMemberName("paypal")]
         Paypal,
@@ -861,9 +855,6 @@ namespace AndanteTribe.Api.Discord.Model
         /// <summary>REDDIT</summary>
         [JsonStringEnumMemberName("reddit")]
         Reddit,
-        /// <summary>RIOT_GAMES</summary>
-        [JsonStringEnumMemberName("riotgames")]
-        RiotGames,
         /// <summary>ROBLOX</summary>
         [JsonStringEnumMemberName("roblox")]
         Roblox,
