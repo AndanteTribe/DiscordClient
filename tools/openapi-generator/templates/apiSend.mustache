@@ -1,6 +1,6 @@
         return SendAsync(this, uri, {{#bodyParam}}{{paramName}}, {{/bodyParam}}cancellationToken);
 
-        static async ValueTask{{#returnType}}<{{>apiResultType}}>{{/returnType}} SendAsync(
+        static async Task{{#returnType}}<{{>apiResultType}}>{{/returnType}} SendAsync(
             {{clientClassName}} client, string uri, {{#bodyParam}}{{{dataType}}}{{>NullConditionalProperty}} {{paramName}}, {{/bodyParam}}CancellationToken cancellationToken)
         {
             {{#bodyParam}}

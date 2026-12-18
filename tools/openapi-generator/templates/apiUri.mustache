@@ -56,5 +56,5 @@
         }
         catch (Exception ex)
         {
-            return new ValueTask{{#returnType}}<{{>apiResultType}}>{{/returnType}}(Task.FromException{{#returnType}}<{{>apiResultType}}>{{/returnType}}(ex));
+            return Task.FromException{{#returnType}}<{{>apiResultType}}>{{/returnType}}(ex);
         }

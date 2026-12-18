@@ -123,23 +123,23 @@ public class DiscordAsyncExceptionContractTests
         using var cancellation = new CancellationTokenSource();
         cancellation.Cancel();
 
-        var pending = client.ChannelsApi.DeleteMessageAsync("1", "2", cancellation.Token);
+        Task pending = client.ChannelsApi.DeleteMessageAsync("1", "2", cancellation.Token);
         Assert.True(pending.IsCanceled);
         var error = await Assert.ThrowsAnyAsync<OperationCanceledException>(async () => await pending);
         Assert.Equal(cancellation.Token, error.CancellationToken);
 
-        var multipart = client.ChannelsApi.CreateMessageAsync("1", [new([42])], new MessageCreateRequest(), cancellation.Token);
+        Task<MessageResponse> multipart = client.ChannelsApi.CreateMessageAsync("1", [new([42])], new MessageCreateRequest(), cancellation.Token);
         Assert.True(multipart.IsCanceled);
         error = await Assert.ThrowsAnyAsync<OperationCanceledException>(async () => await multipart);
         Assert.Equal(cancellation.Token, error.CancellationToken);
     }
 
     [Fact]
-    public async Task ImmediateTransportErrorFaultsReturnedValueTask()
+    public async Task ImmediateTransportErrorFaultsReturnedTask()
     {
         using var client = new {{packageName}}.{{clientClassName}}(new FailingHandler());
         var pending = client.ChannelsApi.DeleteMessageAsync("1", "2");
-        _ = await Assert.ThrowsAsync<HttpRequestException>(async () => await pending);
+        _ = await Assert.ThrowsAsync<HttpRequestException>(() => pending);
     }
 
     private sealed class NoSendHandler : HttpMessageHandler
