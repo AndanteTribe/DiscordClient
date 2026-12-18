@@ -9,20 +9,20 @@ namespace AndanteTribe.Api.Discord;
 public partial interface IChannelsApi
 {
     /// <summary>GET /channels/{channel_id}/threads/search</summary>
-    ValueTask<ThreadSearchResult> ThreadSearchAsync(string channelId, string? name = default, int? slop = default, string? minId = default, string? maxId = default, ThreadSearchTagParameter? tag = default, ThreadSearchTagSetting? tagSetting = default, bool? archived = default, ThreadSortingMode? sortBy = default, SortingOrder? sortOrder = default, int? limit = default, int? offset = default, CancellationToken cancellationToken = default);
+    Task<ThreadSearchResult> ThreadSearchAsync(string channelId, string? name = default, int? slop = default, string? minId = default, string? maxId = default, ThreadSearchTagParameter? tag = default, ThreadSearchTagSetting? tagSetting = default, bool? archived = default, ThreadSortingMode? sortBy = default, SortingOrder? sortOrder = default, int? limit = default, int? offset = default, CancellationToken cancellationToken = default);
 
 }
 
 public partial class DiscordClient : IChannelsApi
 {
 
-    ValueTask<ThreadSearchResult> IChannelsApi.ThreadSearchAsync(string channelIdRaw, string? name, int? slop, string? minId, string? maxId, ThreadSearchTagParameter? tag, ThreadSearchTagSetting? tagSetting, bool? archived, ThreadSortingMode? sortBy, SortingOrder? sortOrder, int? limit, int? offset, CancellationToken cancellationToken)
+    Task<ThreadSearchResult> IChannelsApi.ThreadSearchAsync(string channelIdRaw, string? name, int? slop, string? minId, string? maxId, ThreadSearchTagParameter? tag, ThreadSearchTagSetting? tagSetting, bool? archived, ThreadSortingMode? sortBy, SortingOrder? sortOrder, int? limit, int? offset, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<ThreadSearchResult>(Task.FromCanceled<ThreadSearchResult>(cancellationToken));
+            return Task.FromCanceled<ThreadSearchResult>(cancellationToken);
         }
 
         string uri;
@@ -126,11 +126,11 @@ public partial class DiscordClient : IChannelsApi
         }
         catch (Exception ex)
         {
-            return new ValueTask<ThreadSearchResult>(Task.FromException<ThreadSearchResult>(ex));
+            return Task.FromException<ThreadSearchResult>(ex);
         }
         return SendAsync(this, uri, cancellationToken);
 
-        static async ValueTask<ThreadSearchResult> SendAsync(
+        static async Task<ThreadSearchResult> SendAsync(
             DiscordClient client, string uri, CancellationToken cancellationToken)
         {
             using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);

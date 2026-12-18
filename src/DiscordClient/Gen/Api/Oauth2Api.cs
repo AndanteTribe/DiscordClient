@@ -9,16 +9,16 @@ namespace AndanteTribe.Api.Discord;
 public partial interface IOauth2Api
 {
     /// <summary>GET /oauth2/applications/@me</summary>
-    ValueTask<PrivateApplicationResponse> GetMyOauth2ApplicationAsync(CancellationToken cancellationToken = default);
+    Task<PrivateApplicationResponse> GetMyOauth2ApplicationAsync(CancellationToken cancellationToken = default);
 
     /// <summary>GET /oauth2/@me</summary>
-    ValueTask<OAuth2GetAuthorizationResponse> GetMyOauth2AuthorizationAsync(CancellationToken cancellationToken = default);
+    Task<OAuth2GetAuthorizationResponse> GetMyOauth2AuthorizationAsync(CancellationToken cancellationToken = default);
 
     /// <summary>GET /oauth2/userinfo</summary>
-    ValueTask<OAuth2GetOpenIDConnectUserInfoResponse> GetOpenidConnectUserinfoAsync(CancellationToken cancellationToken = default);
+    Task<OAuth2GetOpenIDConnectUserInfoResponse> GetOpenidConnectUserinfoAsync(CancellationToken cancellationToken = default);
 
     /// <summary>GET /oauth2/keys</summary>
-    ValueTask<OAuth2GetKeys> GetPublicKeysAsync(CancellationToken cancellationToken = default);
+    Task<OAuth2GetKeys> GetPublicKeysAsync(CancellationToken cancellationToken = default);
 
 }
 
@@ -27,19 +27,19 @@ public partial class DiscordClient : IOauth2Api
     /// <summary>Discord Oauth2 operations.</summary>
     public IOauth2Api Oauth2Api => this;
 
-    ValueTask<PrivateApplicationResponse> IOauth2Api.GetMyOauth2ApplicationAsync(CancellationToken cancellationToken)
+    Task<PrivateApplicationResponse> IOauth2Api.GetMyOauth2ApplicationAsync(CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<PrivateApplicationResponse>(Task.FromCanceled<PrivateApplicationResponse>(cancellationToken));
+            return Task.FromCanceled<PrivateApplicationResponse>(cancellationToken);
         }
 
         const string uri = "https://discord.com/api/v10/oauth2/applications/@me";
 
         return SendAsync(this, uri, cancellationToken);
 
-        static async ValueTask<PrivateApplicationResponse> SendAsync(
+        static async Task<PrivateApplicationResponse> SendAsync(
             DiscordClient client, string uri, CancellationToken cancellationToken)
         {
             using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
@@ -49,19 +49,19 @@ public partial class DiscordClient : IOauth2Api
         }
     }
 
-    ValueTask<OAuth2GetAuthorizationResponse> IOauth2Api.GetMyOauth2AuthorizationAsync(CancellationToken cancellationToken)
+    Task<OAuth2GetAuthorizationResponse> IOauth2Api.GetMyOauth2AuthorizationAsync(CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<OAuth2GetAuthorizationResponse>(Task.FromCanceled<OAuth2GetAuthorizationResponse>(cancellationToken));
+            return Task.FromCanceled<OAuth2GetAuthorizationResponse>(cancellationToken);
         }
 
         const string uri = "https://discord.com/api/v10/oauth2/@me";
 
         return SendAsync(this, uri, cancellationToken);
 
-        static async ValueTask<OAuth2GetAuthorizationResponse> SendAsync(
+        static async Task<OAuth2GetAuthorizationResponse> SendAsync(
             DiscordClient client, string uri, CancellationToken cancellationToken)
         {
             using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
@@ -71,19 +71,19 @@ public partial class DiscordClient : IOauth2Api
         }
     }
 
-    ValueTask<OAuth2GetOpenIDConnectUserInfoResponse> IOauth2Api.GetOpenidConnectUserinfoAsync(CancellationToken cancellationToken)
+    Task<OAuth2GetOpenIDConnectUserInfoResponse> IOauth2Api.GetOpenidConnectUserinfoAsync(CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<OAuth2GetOpenIDConnectUserInfoResponse>(Task.FromCanceled<OAuth2GetOpenIDConnectUserInfoResponse>(cancellationToken));
+            return Task.FromCanceled<OAuth2GetOpenIDConnectUserInfoResponse>(cancellationToken);
         }
 
         const string uri = "https://discord.com/api/v10/oauth2/userinfo";
 
         return SendAsync(this, uri, cancellationToken);
 
-        static async ValueTask<OAuth2GetOpenIDConnectUserInfoResponse> SendAsync(
+        static async Task<OAuth2GetOpenIDConnectUserInfoResponse> SendAsync(
             DiscordClient client, string uri, CancellationToken cancellationToken)
         {
             using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
@@ -93,19 +93,19 @@ public partial class DiscordClient : IOauth2Api
         }
     }
 
-    ValueTask<OAuth2GetKeys> IOauth2Api.GetPublicKeysAsync(CancellationToken cancellationToken)
+    Task<OAuth2GetKeys> IOauth2Api.GetPublicKeysAsync(CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<OAuth2GetKeys>(Task.FromCanceled<OAuth2GetKeys>(cancellationToken));
+            return Task.FromCanceled<OAuth2GetKeys>(cancellationToken);
         }
 
         const string uri = "https://discord.com/api/v10/oauth2/keys";
 
         return SendAsync(this, uri, cancellationToken);
 
-        static async ValueTask<OAuth2GetKeys> SendAsync(
+        static async Task<OAuth2GetKeys> SendAsync(
             DiscordClient client, string uri, CancellationToken cancellationToken)
         {
             using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);

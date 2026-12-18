@@ -1,6 +1,6 @@
 {{#*inline "interfaceName"}}I{{> groupName firstSegment=(capitalizeFirst (substring op.path 1))}}Api{{/inline~}}
 {{#*inline "resultTypeArgs"}}{{#if op.returnType}}<{{{op.returnType}}}{{#if (or op.isResponseOptional op.returnProperty.isNullable)}}?{{/if}}>{{/if}}{{/inline~}}
-{{#*inline "result"}}ValueTask{{> resultTypeArgs}}{{/inline~}}
+{{#*inline "result"}}Task{{> resultTypeArgs}}{{/inline~}}
 {{#*inline "parameters"}}
 {{~#each op.allParams~}}
   {{~#if (or (not sendOnly) isBodyParam isFormParam)~}}
@@ -74,7 +74,7 @@ public partial class {{@root.clientClassName}}
         {{~/if}}
         if (cancellationToken.IsCancellationRequested)
         {
-            return new {{> result}}(Task.FromCanceled{{> resultTypeArgs}}(cancellationToken));
+            return Task.FromCanceled{{> resultTypeArgs}}(cancellationToken);
         }{{#if (or op.hasPathParams op.hasQueryParams)}}
 
         string uri;
@@ -108,7 +108,7 @@ public partial class {{@root.clientClassName}}
         }
         catch (Exception ex)
         {
-            return new {{> result}}(Task.FromException{{> resultTypeArgs}}(ex));
+            return Task.FromException{{> resultTypeArgs}}(ex);
         }
         {{~else}}
 

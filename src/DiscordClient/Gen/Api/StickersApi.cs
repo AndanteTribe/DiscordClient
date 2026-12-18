@@ -9,7 +9,7 @@ namespace AndanteTribe.Api.Discord;
 public partial interface IStickersApi
 {
     /// <summary>GET /stickers/{sticker_id}</summary>
-    ValueTask<GetSticker200Response> GetStickerAsync(string stickerId, CancellationToken cancellationToken = default);
+    Task<GetSticker200Response> GetStickerAsync(string stickerId, CancellationToken cancellationToken = default);
 
 }
 
@@ -18,13 +18,13 @@ public partial class DiscordClient : IStickersApi
     /// <summary>Discord Stickers operations.</summary>
     public IStickersApi StickersApi => this;
 
-    ValueTask<GetSticker200Response> IStickersApi.GetStickerAsync(string stickerIdRaw, CancellationToken cancellationToken)
+    Task<GetSticker200Response> IStickersApi.GetStickerAsync(string stickerIdRaw, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(stickerIdRaw, "stickerId");
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<GetSticker200Response>(Task.FromCanceled<GetSticker200Response>(cancellationToken));
+            return Task.FromCanceled<GetSticker200Response>(cancellationToken);
         }
 
         string uri;
@@ -36,11 +36,11 @@ public partial class DiscordClient : IStickersApi
         }
         catch (Exception ex)
         {
-            return new ValueTask<GetSticker200Response>(Task.FromException<GetSticker200Response>(ex));
+            return Task.FromException<GetSticker200Response>(ex);
         }
         return SendAsync(this, uri, cancellationToken);
 
-        static async ValueTask<GetSticker200Response> SendAsync(
+        static async Task<GetSticker200Response> SendAsync(
             DiscordClient client, string uri, CancellationToken cancellationToken)
         {
             using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);

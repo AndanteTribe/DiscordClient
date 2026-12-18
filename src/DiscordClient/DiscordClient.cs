@@ -126,14 +126,14 @@ public partial class DiscordClient : IDisposable
     private static void ThrowArgumentNull(string paramName) => throw new ArgumentNullException(paramName);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private ValueTask<HttpResponseMessage> SendCoreAsync(HttpMethod method, string uri, CancellationToken cancellationToken)
+    private Task<HttpResponseMessage> SendCoreAsync(HttpMethod method, string uri, CancellationToken cancellationToken)
         => SendCoreAsync(method, uri, null, false, cancellationToken);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private ValueTask<HttpResponseMessage> SendCoreAsync(HttpMethod method, string uri, HttpContent? content, CancellationToken cancellationToken)
+    private Task<HttpResponseMessage> SendCoreAsync(HttpMethod method, string uri, HttpContent? content, CancellationToken cancellationToken)
         => SendCoreAsync(method, uri, content, false, cancellationToken);
 
-    private async ValueTask<HttpResponseMessage> SendCoreAsync(
+    private async Task<HttpResponseMessage> SendCoreAsync(
         HttpMethod method, string uri, HttpContent? content, bool disposeResponse, CancellationToken cancellationToken)
     {
         var retryDelay = TimeSpan.Zero;

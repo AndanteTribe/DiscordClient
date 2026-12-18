@@ -9,49 +9,49 @@ namespace AndanteTribe.Api.Discord;
 public partial interface ILobbiesApi
 {
     /// <summary>PUT /lobbies/{lobby_id}/members/{user_id}</summary>
-    ValueTask<LobbyMemberResponse> AddLobbyMemberAsync(string lobbyId, string userId, AddLobbyMemberRequest addLobbyMemberRequest, CancellationToken cancellationToken = default);
+    Task<LobbyMemberResponse> AddLobbyMemberAsync(string lobbyId, string userId, AddLobbyMemberRequest addLobbyMemberRequest, CancellationToken cancellationToken = default);
 
     /// <summary>POST /lobbies/{lobby_id}/members/bulk</summary>
-    ValueTask<List<LobbyMemberResponse>?> BulkUpdateLobbyMembersAsync(string lobbyId, List<BulkLobbyMemberRequest>? bulkLobbyMemberRequest, CancellationToken cancellationToken = default);
+    Task<List<LobbyMemberResponse>?> BulkUpdateLobbyMembersAsync(string lobbyId, List<BulkLobbyMemberRequest>? bulkLobbyMemberRequest, CancellationToken cancellationToken = default);
 
     /// <summary>POST /lobbies/{lobby_id}/members/@me/invites</summary>
-    ValueTask<LobbyGuildInviteResponse> CreateLinkedLobbyGuildInviteForSelfAsync(string lobbyId, CancellationToken cancellationToken = default);
+    Task<LobbyGuildInviteResponse> CreateLinkedLobbyGuildInviteForSelfAsync(string lobbyId, CancellationToken cancellationToken = default);
 
     /// <summary>POST /lobbies/{lobby_id}/members/{user_id}/invites</summary>
-    ValueTask<LobbyGuildInviteResponse> CreateLinkedLobbyGuildInviteForUserAsync(string lobbyId, string userId, CancellationToken cancellationToken = default);
+    Task<LobbyGuildInviteResponse> CreateLinkedLobbyGuildInviteForUserAsync(string lobbyId, string userId, CancellationToken cancellationToken = default);
 
     /// <summary>POST /lobbies</summary>
-    ValueTask<LobbyResponse> CreateLobbyAsync(CreateLobbyRequest createLobbyRequest, CancellationToken cancellationToken = default);
+    Task<LobbyResponse> CreateLobbyAsync(CreateLobbyRequest createLobbyRequest, CancellationToken cancellationToken = default);
 
     /// <summary>POST /lobbies/{lobby_id}/messages</summary>
-    ValueTask<LobbyMessageResponse> CreateLobbyMessageAsync(string lobbyId, SDKMessageRequest sDKMessageRequest, CancellationToken cancellationToken = default);
+    Task<LobbyMessageResponse> CreateLobbyMessageAsync(string lobbyId, SDKMessageRequest sDKMessageRequest, CancellationToken cancellationToken = default);
 
     /// <summary>PUT /lobbies</summary>
-    ValueTask<LobbyResponse> CreateOrJoinLobbyAsync(CreateOrJoinLobbyRequest createOrJoinLobbyRequest, CancellationToken cancellationToken = default);
+    Task<LobbyResponse> CreateOrJoinLobbyAsync(CreateOrJoinLobbyRequest createOrJoinLobbyRequest, CancellationToken cancellationToken = default);
 
     /// <summary>DELETE /lobbies/{lobby_id}</summary>
-    ValueTask DeleteLobbyAsync(string lobbyId, CancellationToken cancellationToken = default);
+    Task DeleteLobbyAsync(string lobbyId, CancellationToken cancellationToken = default);
 
     /// <summary>DELETE /lobbies/{lobby_id}/members/{user_id}</summary>
-    ValueTask DeleteLobbyMemberAsync(string lobbyId, string userId, CancellationToken cancellationToken = default);
+    Task DeleteLobbyMemberAsync(string lobbyId, string userId, CancellationToken cancellationToken = default);
 
     /// <summary>PATCH /lobbies/{lobby_id}</summary>
-    ValueTask<LobbyResponse> EditLobbyAsync(string lobbyId, EditLobbyRequest editLobbyRequest, CancellationToken cancellationToken = default);
+    Task<LobbyResponse> EditLobbyAsync(string lobbyId, EditLobbyRequest editLobbyRequest, CancellationToken cancellationToken = default);
 
     /// <summary>PATCH /lobbies/{lobby_id}/channel-linking</summary>
-    ValueTask<LobbyResponse> EditLobbyChannelLinkAsync(string lobbyId, EditLobbyChannelLinkRequest editLobbyChannelLinkRequest, CancellationToken cancellationToken = default);
+    Task<LobbyResponse> EditLobbyChannelLinkAsync(string lobbyId, EditLobbyChannelLinkRequest editLobbyChannelLinkRequest, CancellationToken cancellationToken = default);
 
     /// <summary>GET /lobbies/{lobby_id}</summary>
-    ValueTask<LobbyResponse> GetLobbyAsync(string lobbyId, CancellationToken cancellationToken = default);
+    Task<LobbyResponse> GetLobbyAsync(string lobbyId, CancellationToken cancellationToken = default);
 
     /// <summary>GET /lobbies/{lobby_id}/messages</summary>
-    ValueTask<List<LobbyMessageResponse>?> GetLobbyMessagesAsync(string lobbyId, int? limit = default, CancellationToken cancellationToken = default);
+    Task<List<LobbyMessageResponse>?> GetLobbyMessagesAsync(string lobbyId, int? limit = default, CancellationToken cancellationToken = default);
 
     /// <summary>DELETE /lobbies/{lobby_id}/members/@me</summary>
-    ValueTask LeaveLobbyAsync(string lobbyId, CancellationToken cancellationToken = default);
+    Task LeaveLobbyAsync(string lobbyId, CancellationToken cancellationToken = default);
 
     /// <summary>PUT /lobbies/{lobby_id}/messages/{message_id}/moderation-metadata</summary>
-    ValueTask UpdateLobbyMessageExternalModerationMetadataAsync(string lobbyId, string messageId, Dictionary<string, string> requestBody, CancellationToken cancellationToken = default);
+    Task UpdateLobbyMessageExternalModerationMetadataAsync(string lobbyId, string messageId, Dictionary<string, string> requestBody, CancellationToken cancellationToken = default);
 
 }
 
@@ -60,7 +60,7 @@ public partial class DiscordClient : ILobbiesApi
     /// <summary>Discord Lobbies operations.</summary>
     public ILobbiesApi LobbiesApi => this;
 
-    ValueTask<LobbyMemberResponse> ILobbiesApi.AddLobbyMemberAsync(string lobbyIdRaw, string userIdRaw, AddLobbyMemberRequest addLobbyMemberRequest, CancellationToken cancellationToken)
+    Task<LobbyMemberResponse> ILobbiesApi.AddLobbyMemberAsync(string lobbyIdRaw, string userIdRaw, AddLobbyMemberRequest addLobbyMemberRequest, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(lobbyIdRaw, "lobbyId");
@@ -71,7 +71,7 @@ public partial class DiscordClient : ILobbiesApi
         }
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<LobbyMemberResponse>(Task.FromCanceled<LobbyMemberResponse>(cancellationToken));
+            return Task.FromCanceled<LobbyMemberResponse>(cancellationToken);
         }
 
         string uri;
@@ -84,11 +84,11 @@ public partial class DiscordClient : ILobbiesApi
         }
         catch (Exception ex)
         {
-            return new ValueTask<LobbyMemberResponse>(Task.FromException<LobbyMemberResponse>(ex));
+            return Task.FromException<LobbyMemberResponse>(ex);
         }
         return SendAsync(this, uri, addLobbyMemberRequest, cancellationToken);
 
-        static async ValueTask<LobbyMemberResponse> SendAsync(
+        static async Task<LobbyMemberResponse> SendAsync(
             DiscordClient client, string uri, AddLobbyMemberRequest addLobbyMemberRequest, CancellationToken cancellationToken)
         {
             var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<AddLobbyMemberRequest>();
@@ -101,13 +101,13 @@ public partial class DiscordClient : ILobbiesApi
         }
     }
 
-    ValueTask<List<LobbyMemberResponse>?> ILobbiesApi.BulkUpdateLobbyMembersAsync(string lobbyIdRaw, List<BulkLobbyMemberRequest>? bulkLobbyMemberRequest, CancellationToken cancellationToken)
+    Task<List<LobbyMemberResponse>?> ILobbiesApi.BulkUpdateLobbyMembersAsync(string lobbyIdRaw, List<BulkLobbyMemberRequest>? bulkLobbyMemberRequest, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(lobbyIdRaw, "lobbyId");
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<List<LobbyMemberResponse>?>(Task.FromCanceled<List<LobbyMemberResponse>?>(cancellationToken));
+            return Task.FromCanceled<List<LobbyMemberResponse>?>(cancellationToken);
         }
 
         string uri;
@@ -119,11 +119,11 @@ public partial class DiscordClient : ILobbiesApi
         }
         catch (Exception ex)
         {
-            return new ValueTask<List<LobbyMemberResponse>?>(Task.FromException<List<LobbyMemberResponse>?>(ex));
+            return Task.FromException<List<LobbyMemberResponse>?>(ex);
         }
         return SendAsync(this, uri, bulkLobbyMemberRequest, cancellationToken);
 
-        static async ValueTask<List<LobbyMemberResponse>?> SendAsync(
+        static async Task<List<LobbyMemberResponse>?> SendAsync(
             DiscordClient client, string uri, List<BulkLobbyMemberRequest>? bulkLobbyMemberRequest, CancellationToken cancellationToken)
         {
             var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<List<BulkLobbyMemberRequest>?>();
@@ -136,13 +136,13 @@ public partial class DiscordClient : ILobbiesApi
         }
     }
 
-    ValueTask<LobbyGuildInviteResponse> ILobbiesApi.CreateLinkedLobbyGuildInviteForSelfAsync(string lobbyIdRaw, CancellationToken cancellationToken)
+    Task<LobbyGuildInviteResponse> ILobbiesApi.CreateLinkedLobbyGuildInviteForSelfAsync(string lobbyIdRaw, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(lobbyIdRaw, "lobbyId");
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<LobbyGuildInviteResponse>(Task.FromCanceled<LobbyGuildInviteResponse>(cancellationToken));
+            return Task.FromCanceled<LobbyGuildInviteResponse>(cancellationToken);
         }
 
         string uri;
@@ -154,11 +154,11 @@ public partial class DiscordClient : ILobbiesApi
         }
         catch (Exception ex)
         {
-            return new ValueTask<LobbyGuildInviteResponse>(Task.FromException<LobbyGuildInviteResponse>(ex));
+            return Task.FromException<LobbyGuildInviteResponse>(ex);
         }
         return SendAsync(this, uri, cancellationToken);
 
-        static async ValueTask<LobbyGuildInviteResponse> SendAsync(
+        static async Task<LobbyGuildInviteResponse> SendAsync(
             DiscordClient client, string uri, CancellationToken cancellationToken)
         {
             using var response = await client.SendCoreAsync(HttpMethod.Post, uri, cancellationToken).ConfigureAwait(false);
@@ -168,14 +168,14 @@ public partial class DiscordClient : ILobbiesApi
         }
     }
 
-    ValueTask<LobbyGuildInviteResponse> ILobbiesApi.CreateLinkedLobbyGuildInviteForUserAsync(string lobbyIdRaw, string userIdRaw, CancellationToken cancellationToken)
+    Task<LobbyGuildInviteResponse> ILobbiesApi.CreateLinkedLobbyGuildInviteForUserAsync(string lobbyIdRaw, string userIdRaw, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(lobbyIdRaw, "lobbyId");
         ArgumentNullException.ThrowIfNull(userIdRaw, "userId");
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<LobbyGuildInviteResponse>(Task.FromCanceled<LobbyGuildInviteResponse>(cancellationToken));
+            return Task.FromCanceled<LobbyGuildInviteResponse>(cancellationToken);
         }
 
         string uri;
@@ -188,11 +188,11 @@ public partial class DiscordClient : ILobbiesApi
         }
         catch (Exception ex)
         {
-            return new ValueTask<LobbyGuildInviteResponse>(Task.FromException<LobbyGuildInviteResponse>(ex));
+            return Task.FromException<LobbyGuildInviteResponse>(ex);
         }
         return SendAsync(this, uri, cancellationToken);
 
-        static async ValueTask<LobbyGuildInviteResponse> SendAsync(
+        static async Task<LobbyGuildInviteResponse> SendAsync(
             DiscordClient client, string uri, CancellationToken cancellationToken)
         {
             using var response = await client.SendCoreAsync(HttpMethod.Post, uri, cancellationToken).ConfigureAwait(false);
@@ -202,7 +202,7 @@ public partial class DiscordClient : ILobbiesApi
         }
     }
 
-    ValueTask<LobbyResponse> ILobbiesApi.CreateLobbyAsync(CreateLobbyRequest createLobbyRequest, CancellationToken cancellationToken)
+    Task<LobbyResponse> ILobbiesApi.CreateLobbyAsync(CreateLobbyRequest createLobbyRequest, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         if (!(createLobbyRequest is { }))
@@ -211,14 +211,14 @@ public partial class DiscordClient : ILobbiesApi
         }
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<LobbyResponse>(Task.FromCanceled<LobbyResponse>(cancellationToken));
+            return Task.FromCanceled<LobbyResponse>(cancellationToken);
         }
 
         const string uri = "https://discord.com/api/v10/lobbies";
 
         return SendAsync(this, uri, createLobbyRequest, cancellationToken);
 
-        static async ValueTask<LobbyResponse> SendAsync(
+        static async Task<LobbyResponse> SendAsync(
             DiscordClient client, string uri, CreateLobbyRequest createLobbyRequest, CancellationToken cancellationToken)
         {
             var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<CreateLobbyRequest>();
@@ -231,7 +231,7 @@ public partial class DiscordClient : ILobbiesApi
         }
     }
 
-    ValueTask<LobbyMessageResponse> ILobbiesApi.CreateLobbyMessageAsync(string lobbyIdRaw, SDKMessageRequest sDKMessageRequest, CancellationToken cancellationToken)
+    Task<LobbyMessageResponse> ILobbiesApi.CreateLobbyMessageAsync(string lobbyIdRaw, SDKMessageRequest sDKMessageRequest, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(lobbyIdRaw, "lobbyId");
@@ -241,7 +241,7 @@ public partial class DiscordClient : ILobbiesApi
         }
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<LobbyMessageResponse>(Task.FromCanceled<LobbyMessageResponse>(cancellationToken));
+            return Task.FromCanceled<LobbyMessageResponse>(cancellationToken);
         }
 
         string uri;
@@ -253,11 +253,11 @@ public partial class DiscordClient : ILobbiesApi
         }
         catch (Exception ex)
         {
-            return new ValueTask<LobbyMessageResponse>(Task.FromException<LobbyMessageResponse>(ex));
+            return Task.FromException<LobbyMessageResponse>(ex);
         }
         return SendAsync(this, uri, sDKMessageRequest, cancellationToken);
 
-        static async ValueTask<LobbyMessageResponse> SendAsync(
+        static async Task<LobbyMessageResponse> SendAsync(
             DiscordClient client, string uri, SDKMessageRequest sDKMessageRequest, CancellationToken cancellationToken)
         {
             var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<SDKMessageRequest>();
@@ -270,7 +270,7 @@ public partial class DiscordClient : ILobbiesApi
         }
     }
 
-    ValueTask<LobbyResponse> ILobbiesApi.CreateOrJoinLobbyAsync(CreateOrJoinLobbyRequest createOrJoinLobbyRequest, CancellationToken cancellationToken)
+    Task<LobbyResponse> ILobbiesApi.CreateOrJoinLobbyAsync(CreateOrJoinLobbyRequest createOrJoinLobbyRequest, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         if (!(createOrJoinLobbyRequest is { }))
@@ -279,14 +279,14 @@ public partial class DiscordClient : ILobbiesApi
         }
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<LobbyResponse>(Task.FromCanceled<LobbyResponse>(cancellationToken));
+            return Task.FromCanceled<LobbyResponse>(cancellationToken);
         }
 
         const string uri = "https://discord.com/api/v10/lobbies";
 
         return SendAsync(this, uri, createOrJoinLobbyRequest, cancellationToken);
 
-        static async ValueTask<LobbyResponse> SendAsync(
+        static async Task<LobbyResponse> SendAsync(
             DiscordClient client, string uri, CreateOrJoinLobbyRequest createOrJoinLobbyRequest, CancellationToken cancellationToken)
         {
             var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<CreateOrJoinLobbyRequest>();
@@ -299,13 +299,13 @@ public partial class DiscordClient : ILobbiesApi
         }
     }
 
-    ValueTask ILobbiesApi.DeleteLobbyAsync(string lobbyIdRaw, CancellationToken cancellationToken)
+    Task ILobbiesApi.DeleteLobbyAsync(string lobbyIdRaw, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(lobbyIdRaw, "lobbyId");
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask(Task.FromCanceled(cancellationToken));
+            return Task.FromCanceled(cancellationToken);
         }
 
         string uri;
@@ -317,19 +317,19 @@ public partial class DiscordClient : ILobbiesApi
         }
         catch (Exception ex)
         {
-            return new ValueTask(Task.FromException(ex));
+            return Task.FromException(ex);
         }
-        return SendCoreAsync(HttpMethod.Delete, uri, content: null, disposeResponse: true, cancellationToken).AsValueTask();
+        return SendCoreAsync(HttpMethod.Delete, uri, content: null, disposeResponse: true, cancellationToken);
     }
 
-    ValueTask ILobbiesApi.DeleteLobbyMemberAsync(string lobbyIdRaw, string userIdRaw, CancellationToken cancellationToken)
+    Task ILobbiesApi.DeleteLobbyMemberAsync(string lobbyIdRaw, string userIdRaw, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(lobbyIdRaw, "lobbyId");
         ArgumentNullException.ThrowIfNull(userIdRaw, "userId");
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask(Task.FromCanceled(cancellationToken));
+            return Task.FromCanceled(cancellationToken);
         }
 
         string uri;
@@ -342,12 +342,12 @@ public partial class DiscordClient : ILobbiesApi
         }
         catch (Exception ex)
         {
-            return new ValueTask(Task.FromException(ex));
+            return Task.FromException(ex);
         }
-        return SendCoreAsync(HttpMethod.Delete, uri, content: null, disposeResponse: true, cancellationToken).AsValueTask();
+        return SendCoreAsync(HttpMethod.Delete, uri, content: null, disposeResponse: true, cancellationToken);
     }
 
-    ValueTask<LobbyResponse> ILobbiesApi.EditLobbyAsync(string lobbyIdRaw, EditLobbyRequest editLobbyRequest, CancellationToken cancellationToken)
+    Task<LobbyResponse> ILobbiesApi.EditLobbyAsync(string lobbyIdRaw, EditLobbyRequest editLobbyRequest, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(lobbyIdRaw, "lobbyId");
@@ -357,7 +357,7 @@ public partial class DiscordClient : ILobbiesApi
         }
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<LobbyResponse>(Task.FromCanceled<LobbyResponse>(cancellationToken));
+            return Task.FromCanceled<LobbyResponse>(cancellationToken);
         }
 
         string uri;
@@ -369,11 +369,11 @@ public partial class DiscordClient : ILobbiesApi
         }
         catch (Exception ex)
         {
-            return new ValueTask<LobbyResponse>(Task.FromException<LobbyResponse>(ex));
+            return Task.FromException<LobbyResponse>(ex);
         }
         return SendAsync(this, uri, editLobbyRequest, cancellationToken);
 
-        static async ValueTask<LobbyResponse> SendAsync(
+        static async Task<LobbyResponse> SendAsync(
             DiscordClient client, string uri, EditLobbyRequest editLobbyRequest, CancellationToken cancellationToken)
         {
             var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<EditLobbyRequest>();
@@ -386,7 +386,7 @@ public partial class DiscordClient : ILobbiesApi
         }
     }
 
-    ValueTask<LobbyResponse> ILobbiesApi.EditLobbyChannelLinkAsync(string lobbyIdRaw, EditLobbyChannelLinkRequest editLobbyChannelLinkRequest, CancellationToken cancellationToken)
+    Task<LobbyResponse> ILobbiesApi.EditLobbyChannelLinkAsync(string lobbyIdRaw, EditLobbyChannelLinkRequest editLobbyChannelLinkRequest, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(lobbyIdRaw, "lobbyId");
@@ -396,7 +396,7 @@ public partial class DiscordClient : ILobbiesApi
         }
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<LobbyResponse>(Task.FromCanceled<LobbyResponse>(cancellationToken));
+            return Task.FromCanceled<LobbyResponse>(cancellationToken);
         }
 
         string uri;
@@ -408,11 +408,11 @@ public partial class DiscordClient : ILobbiesApi
         }
         catch (Exception ex)
         {
-            return new ValueTask<LobbyResponse>(Task.FromException<LobbyResponse>(ex));
+            return Task.FromException<LobbyResponse>(ex);
         }
         return SendAsync(this, uri, editLobbyChannelLinkRequest, cancellationToken);
 
-        static async ValueTask<LobbyResponse> SendAsync(
+        static async Task<LobbyResponse> SendAsync(
             DiscordClient client, string uri, EditLobbyChannelLinkRequest editLobbyChannelLinkRequest, CancellationToken cancellationToken)
         {
             var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<EditLobbyChannelLinkRequest>();
@@ -425,13 +425,13 @@ public partial class DiscordClient : ILobbiesApi
         }
     }
 
-    ValueTask<LobbyResponse> ILobbiesApi.GetLobbyAsync(string lobbyIdRaw, CancellationToken cancellationToken)
+    Task<LobbyResponse> ILobbiesApi.GetLobbyAsync(string lobbyIdRaw, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(lobbyIdRaw, "lobbyId");
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<LobbyResponse>(Task.FromCanceled<LobbyResponse>(cancellationToken));
+            return Task.FromCanceled<LobbyResponse>(cancellationToken);
         }
 
         string uri;
@@ -443,11 +443,11 @@ public partial class DiscordClient : ILobbiesApi
         }
         catch (Exception ex)
         {
-            return new ValueTask<LobbyResponse>(Task.FromException<LobbyResponse>(ex));
+            return Task.FromException<LobbyResponse>(ex);
         }
         return SendAsync(this, uri, cancellationToken);
 
-        static async ValueTask<LobbyResponse> SendAsync(
+        static async Task<LobbyResponse> SendAsync(
             DiscordClient client, string uri, CancellationToken cancellationToken)
         {
             using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
@@ -457,13 +457,13 @@ public partial class DiscordClient : ILobbiesApi
         }
     }
 
-    ValueTask<List<LobbyMessageResponse>?> ILobbiesApi.GetLobbyMessagesAsync(string lobbyIdRaw, int? limit, CancellationToken cancellationToken)
+    Task<List<LobbyMessageResponse>?> ILobbiesApi.GetLobbyMessagesAsync(string lobbyIdRaw, int? limit, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(lobbyIdRaw, "lobbyId");
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<List<LobbyMessageResponse>?>(Task.FromCanceled<List<LobbyMessageResponse>?>(cancellationToken));
+            return Task.FromCanceled<List<LobbyMessageResponse>?>(cancellationToken);
         }
 
         string uri;
@@ -483,11 +483,11 @@ public partial class DiscordClient : ILobbiesApi
         }
         catch (Exception ex)
         {
-            return new ValueTask<List<LobbyMessageResponse>?>(Task.FromException<List<LobbyMessageResponse>?>(ex));
+            return Task.FromException<List<LobbyMessageResponse>?>(ex);
         }
         return SendAsync(this, uri, cancellationToken);
 
-        static async ValueTask<List<LobbyMessageResponse>?> SendAsync(
+        static async Task<List<LobbyMessageResponse>?> SendAsync(
             DiscordClient client, string uri, CancellationToken cancellationToken)
         {
             using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
@@ -497,13 +497,13 @@ public partial class DiscordClient : ILobbiesApi
         }
     }
 
-    ValueTask ILobbiesApi.LeaveLobbyAsync(string lobbyIdRaw, CancellationToken cancellationToken)
+    Task ILobbiesApi.LeaveLobbyAsync(string lobbyIdRaw, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(lobbyIdRaw, "lobbyId");
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask(Task.FromCanceled(cancellationToken));
+            return Task.FromCanceled(cancellationToken);
         }
 
         string uri;
@@ -515,12 +515,12 @@ public partial class DiscordClient : ILobbiesApi
         }
         catch (Exception ex)
         {
-            return new ValueTask(Task.FromException(ex));
+            return Task.FromException(ex);
         }
-        return SendCoreAsync(HttpMethod.Delete, uri, content: null, disposeResponse: true, cancellationToken).AsValueTask();
+        return SendCoreAsync(HttpMethod.Delete, uri, content: null, disposeResponse: true, cancellationToken);
     }
 
-    ValueTask ILobbiesApi.UpdateLobbyMessageExternalModerationMetadataAsync(string lobbyIdRaw, string messageIdRaw, Dictionary<string, string> requestBody, CancellationToken cancellationToken)
+    Task ILobbiesApi.UpdateLobbyMessageExternalModerationMetadataAsync(string lobbyIdRaw, string messageIdRaw, Dictionary<string, string> requestBody, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(lobbyIdRaw, "lobbyId");
@@ -531,7 +531,7 @@ public partial class DiscordClient : ILobbiesApi
         }
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask(Task.FromCanceled(cancellationToken));
+            return Task.FromCanceled(cancellationToken);
         }
 
         string uri;
@@ -544,11 +544,11 @@ public partial class DiscordClient : ILobbiesApi
         }
         catch (Exception ex)
         {
-            return new ValueTask(Task.FromException(ex));
+            return Task.FromException(ex);
         }
         return SendAsync(this, uri, requestBody, cancellationToken);
 
-        static async ValueTask SendAsync(
+        static async Task SendAsync(
             DiscordClient client, string uri, Dictionary<string, string> requestBody, CancellationToken cancellationToken)
         {
             var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<Dictionary<string, string>>();

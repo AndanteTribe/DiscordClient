@@ -9,20 +9,20 @@ namespace AndanteTribe.Api.Discord;
 public partial interface IGuildsApi
 {
     /// <summary>GET /guilds/{guild_id}/messages/search</summary>
-    ValueTask<GuildSearchResult> GuildSearchAsync(string guildId, SortingMode? sortBy = default, SortingOrder? sortOrder = default, string? content = default, int? slop = default, List<string>? authorId = default, List<AuthorType>? authorType = default, List<string>? mentions = default, List<string>? mentionsRoleId = default, List<string>? repliedToUserId = default, List<string>? repliedToMessageId = default, bool? mentionEveryone = default, string? minId = default, string? maxId = default, int? limit = default, int? offset = default, List<HasOption>? has = default, List<string>? linkHostname = default, List<string>? embedProvider = default, List<SearchableEmbedType>? embedType = default, List<string>? attachmentExtension = default, List<string>? attachmentFilename = default, bool? pinned = default, bool? includeNsfw = default, List<string>? channelId = default, CancellationToken cancellationToken = default);
+    Task<GuildSearchResult> GuildSearchAsync(string guildId, SortingMode? sortBy = default, SortingOrder? sortOrder = default, string? content = default, int? slop = default, List<string>? authorId = default, List<AuthorType>? authorType = default, List<string>? mentions = default, List<string>? mentionsRoleId = default, List<string>? repliedToUserId = default, List<string>? repliedToMessageId = default, bool? mentionEveryone = default, string? minId = default, string? maxId = default, int? limit = default, int? offset = default, List<HasOption>? has = default, List<string>? linkHostname = default, List<string>? embedProvider = default, List<SearchableEmbedType>? embedType = default, List<string>? attachmentExtension = default, List<string>? attachmentFilename = default, bool? pinned = default, bool? includeNsfw = default, List<string>? channelId = default, CancellationToken cancellationToken = default);
 
 }
 
 public partial class DiscordClient : IGuildsApi
 {
 
-    ValueTask<GuildSearchResult> IGuildsApi.GuildSearchAsync(string guildIdRaw, SortingMode? sortBy, SortingOrder? sortOrder, string? content, int? slop, List<string>? authorId, List<AuthorType>? authorType, List<string>? mentions, List<string>? mentionsRoleId, List<string>? repliedToUserId, List<string>? repliedToMessageId, bool? mentionEveryone, string? minId, string? maxId, int? limit, int? offset, List<HasOption>? has, List<string>? linkHostname, List<string>? embedProvider, List<SearchableEmbedType>? embedType, List<string>? attachmentExtension, List<string>? attachmentFilename, bool? pinned, bool? includeNsfw, List<string>? channelId, CancellationToken cancellationToken)
+    Task<GuildSearchResult> IGuildsApi.GuildSearchAsync(string guildIdRaw, SortingMode? sortBy, SortingOrder? sortOrder, string? content, int? slop, List<string>? authorId, List<AuthorType>? authorType, List<string>? mentions, List<string>? mentionsRoleId, List<string>? repliedToUserId, List<string>? repliedToMessageId, bool? mentionEveryone, string? minId, string? maxId, int? limit, int? offset, List<HasOption>? has, List<string>? linkHostname, List<string>? embedProvider, List<SearchableEmbedType>? embedType, List<string>? attachmentExtension, List<string>? attachmentFilename, bool? pinned, bool? includeNsfw, List<string>? channelId, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(guildIdRaw, "guildId");
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<GuildSearchResult>(Task.FromCanceled<GuildSearchResult>(cancellationToken));
+            return Task.FromCanceled<GuildSearchResult>(cancellationToken);
         }
 
         string uri;
@@ -242,11 +242,11 @@ public partial class DiscordClient : IGuildsApi
         }
         catch (Exception ex)
         {
-            return new ValueTask<GuildSearchResult>(Task.FromException<GuildSearchResult>(ex));
+            return Task.FromException<GuildSearchResult>(ex);
         }
         return SendAsync(this, uri, cancellationToken);
 
-        static async ValueTask<GuildSearchResult> SendAsync(
+        static async Task<GuildSearchResult> SendAsync(
             DiscordClient client, string uri, CancellationToken cancellationToken)
         {
             using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);

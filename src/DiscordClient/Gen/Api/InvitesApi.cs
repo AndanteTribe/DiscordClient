@@ -9,28 +9,28 @@ namespace AndanteTribe.Api.Discord;
 public partial interface IInvitesApi
 {
     /// <summary>PUT /invites/{code}/target-users/{user_id}</summary>
-    ValueTask AddInviteTargetUserAsync(string code, string userId, CancellationToken cancellationToken = default);
+    Task AddInviteTargetUserAsync(string code, string userId, CancellationToken cancellationToken = default);
 
     /// <summary>POST /invites/{code}/target-users/bulk-add</summary>
-    ValueTask BulkAddInviteTargetUsersAsync(string code, BulkAddInviteTargetUsersRequest bulkAddInviteTargetUsersRequest, CancellationToken cancellationToken = default);
+    Task BulkAddInviteTargetUsersAsync(string code, BulkAddInviteTargetUsersRequest bulkAddInviteTargetUsersRequest, CancellationToken cancellationToken = default);
 
     /// <summary>POST /invites/{code}/target-users/bulk-delete</summary>
-    ValueTask BulkRemoveInviteTargetUsersAsync(string code, BulkRemoveInviteTargetUsersRequest bulkRemoveInviteTargetUsersRequest, CancellationToken cancellationToken = default);
+    Task BulkRemoveInviteTargetUsersAsync(string code, BulkRemoveInviteTargetUsersRequest bulkRemoveInviteTargetUsersRequest, CancellationToken cancellationToken = default);
 
     /// <summary>GET /invites/{code}/target-users</summary>
-    ValueTask<string> GetInviteTargetUsersAsync(string code, CancellationToken cancellationToken = default);
+    Task<string> GetInviteTargetUsersAsync(string code, CancellationToken cancellationToken = default);
 
     /// <summary>GET /invites/{code}/target-users/job-status</summary>
-    ValueTask<TargetUsersJobStatusResponse> GetInviteTargetUsersJobStatusAsync(string code, CancellationToken cancellationToken = default);
+    Task<TargetUsersJobStatusResponse> GetInviteTargetUsersJobStatusAsync(string code, CancellationToken cancellationToken = default);
 
     /// <summary>GET /invites/{code}</summary>
-    ValueTask<CreateChannelInvite200Response> InviteResolveAsync(string code, bool? withCounts = default, string? guildScheduledEventId = default, string? targetChannelId = default, string? targetMessageId = default, CancellationToken cancellationToken = default);
+    Task<CreateChannelInvite200Response> InviteResolveAsync(string code, bool? withCounts = default, string? guildScheduledEventId = default, string? targetChannelId = default, string? targetMessageId = default, CancellationToken cancellationToken = default);
 
     /// <summary>DELETE /invites/{code}</summary>
-    ValueTask<CreateChannelInvite200Response> InviteRevokeAsync(string code, CancellationToken cancellationToken = default);
+    Task<CreateChannelInvite200Response> InviteRevokeAsync(string code, CancellationToken cancellationToken = default);
 
     /// <summary>DELETE /invites/{code}/target-users/{user_id}</summary>
-    ValueTask RemoveInviteTargetUserAsync(string code, string userId, CancellationToken cancellationToken = default);
+    Task RemoveInviteTargetUserAsync(string code, string userId, CancellationToken cancellationToken = default);
 
 }
 
@@ -39,14 +39,14 @@ public partial class DiscordClient : IInvitesApi
     /// <summary>Discord Invites operations.</summary>
     public IInvitesApi InvitesApi => this;
 
-    ValueTask IInvitesApi.AddInviteTargetUserAsync(string codeRaw, string userIdRaw, CancellationToken cancellationToken)
+    Task IInvitesApi.AddInviteTargetUserAsync(string codeRaw, string userIdRaw, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(codeRaw, "code");
         ArgumentNullException.ThrowIfNull(userIdRaw, "userId");
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask(Task.FromCanceled(cancellationToken));
+            return Task.FromCanceled(cancellationToken);
         }
 
         string uri;
@@ -59,12 +59,12 @@ public partial class DiscordClient : IInvitesApi
         }
         catch (Exception ex)
         {
-            return new ValueTask(Task.FromException(ex));
+            return Task.FromException(ex);
         }
-        return SendCoreAsync(HttpMethod.Put, uri, content: null, disposeResponse: true, cancellationToken).AsValueTask();
+        return SendCoreAsync(HttpMethod.Put, uri, content: null, disposeResponse: true, cancellationToken);
     }
 
-    ValueTask IInvitesApi.BulkAddInviteTargetUsersAsync(string codeRaw, BulkAddInviteTargetUsersRequest bulkAddInviteTargetUsersRequest, CancellationToken cancellationToken)
+    Task IInvitesApi.BulkAddInviteTargetUsersAsync(string codeRaw, BulkAddInviteTargetUsersRequest bulkAddInviteTargetUsersRequest, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(codeRaw, "code");
@@ -74,7 +74,7 @@ public partial class DiscordClient : IInvitesApi
         }
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask(Task.FromCanceled(cancellationToken));
+            return Task.FromCanceled(cancellationToken);
         }
 
         string uri;
@@ -86,11 +86,11 @@ public partial class DiscordClient : IInvitesApi
         }
         catch (Exception ex)
         {
-            return new ValueTask(Task.FromException(ex));
+            return Task.FromException(ex);
         }
         return SendAsync(this, uri, bulkAddInviteTargetUsersRequest, cancellationToken);
 
-        static async ValueTask SendAsync(
+        static async Task SendAsync(
             DiscordClient client, string uri, BulkAddInviteTargetUsersRequest bulkAddInviteTargetUsersRequest, CancellationToken cancellationToken)
         {
             var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<BulkAddInviteTargetUsersRequest>();
@@ -100,7 +100,7 @@ public partial class DiscordClient : IInvitesApi
         }
     }
 
-    ValueTask IInvitesApi.BulkRemoveInviteTargetUsersAsync(string codeRaw, BulkRemoveInviteTargetUsersRequest bulkRemoveInviteTargetUsersRequest, CancellationToken cancellationToken)
+    Task IInvitesApi.BulkRemoveInviteTargetUsersAsync(string codeRaw, BulkRemoveInviteTargetUsersRequest bulkRemoveInviteTargetUsersRequest, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(codeRaw, "code");
@@ -110,7 +110,7 @@ public partial class DiscordClient : IInvitesApi
         }
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask(Task.FromCanceled(cancellationToken));
+            return Task.FromCanceled(cancellationToken);
         }
 
         string uri;
@@ -122,11 +122,11 @@ public partial class DiscordClient : IInvitesApi
         }
         catch (Exception ex)
         {
-            return new ValueTask(Task.FromException(ex));
+            return Task.FromException(ex);
         }
         return SendAsync(this, uri, bulkRemoveInviteTargetUsersRequest, cancellationToken);
 
-        static async ValueTask SendAsync(
+        static async Task SendAsync(
             DiscordClient client, string uri, BulkRemoveInviteTargetUsersRequest bulkRemoveInviteTargetUsersRequest, CancellationToken cancellationToken)
         {
             var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<BulkRemoveInviteTargetUsersRequest>();
@@ -136,13 +136,13 @@ public partial class DiscordClient : IInvitesApi
         }
     }
 
-    ValueTask<string> IInvitesApi.GetInviteTargetUsersAsync(string codeRaw, CancellationToken cancellationToken)
+    Task<string> IInvitesApi.GetInviteTargetUsersAsync(string codeRaw, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(codeRaw, "code");
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<string>(Task.FromCanceled<string>(cancellationToken));
+            return Task.FromCanceled<string>(cancellationToken);
         }
 
         string uri;
@@ -154,11 +154,11 @@ public partial class DiscordClient : IInvitesApi
         }
         catch (Exception ex)
         {
-            return new ValueTask<string>(Task.FromException<string>(ex));
+            return Task.FromException<string>(ex);
         }
         return SendAsync(this, uri, cancellationToken);
 
-        static async ValueTask<string> SendAsync(
+        static async Task<string> SendAsync(
             DiscordClient client, string uri, CancellationToken cancellationToken)
         {
             using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
@@ -166,13 +166,13 @@ public partial class DiscordClient : IInvitesApi
         }
     }
 
-    ValueTask<TargetUsersJobStatusResponse> IInvitesApi.GetInviteTargetUsersJobStatusAsync(string codeRaw, CancellationToken cancellationToken)
+    Task<TargetUsersJobStatusResponse> IInvitesApi.GetInviteTargetUsersJobStatusAsync(string codeRaw, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(codeRaw, "code");
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<TargetUsersJobStatusResponse>(Task.FromCanceled<TargetUsersJobStatusResponse>(cancellationToken));
+            return Task.FromCanceled<TargetUsersJobStatusResponse>(cancellationToken);
         }
 
         string uri;
@@ -184,11 +184,11 @@ public partial class DiscordClient : IInvitesApi
         }
         catch (Exception ex)
         {
-            return new ValueTask<TargetUsersJobStatusResponse>(Task.FromException<TargetUsersJobStatusResponse>(ex));
+            return Task.FromException<TargetUsersJobStatusResponse>(ex);
         }
         return SendAsync(this, uri, cancellationToken);
 
-        static async ValueTask<TargetUsersJobStatusResponse> SendAsync(
+        static async Task<TargetUsersJobStatusResponse> SendAsync(
             DiscordClient client, string uri, CancellationToken cancellationToken)
         {
             using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
@@ -198,13 +198,13 @@ public partial class DiscordClient : IInvitesApi
         }
     }
 
-    ValueTask<CreateChannelInvite200Response> IInvitesApi.InviteResolveAsync(string codeRaw, bool? withCounts, string? guildScheduledEventId, string? targetChannelId, string? targetMessageId, CancellationToken cancellationToken)
+    Task<CreateChannelInvite200Response> IInvitesApi.InviteResolveAsync(string codeRaw, bool? withCounts, string? guildScheduledEventId, string? targetChannelId, string? targetMessageId, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(codeRaw, "code");
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<CreateChannelInvite200Response>(Task.FromCanceled<CreateChannelInvite200Response>(cancellationToken));
+            return Task.FromCanceled<CreateChannelInvite200Response>(cancellationToken);
         }
 
         string uri;
@@ -245,11 +245,11 @@ public partial class DiscordClient : IInvitesApi
         }
         catch (Exception ex)
         {
-            return new ValueTask<CreateChannelInvite200Response>(Task.FromException<CreateChannelInvite200Response>(ex));
+            return Task.FromException<CreateChannelInvite200Response>(ex);
         }
         return SendAsync(this, uri, cancellationToken);
 
-        static async ValueTask<CreateChannelInvite200Response> SendAsync(
+        static async Task<CreateChannelInvite200Response> SendAsync(
             DiscordClient client, string uri, CancellationToken cancellationToken)
         {
             using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
@@ -259,13 +259,13 @@ public partial class DiscordClient : IInvitesApi
         }
     }
 
-    ValueTask<CreateChannelInvite200Response> IInvitesApi.InviteRevokeAsync(string codeRaw, CancellationToken cancellationToken)
+    Task<CreateChannelInvite200Response> IInvitesApi.InviteRevokeAsync(string codeRaw, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(codeRaw, "code");
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<CreateChannelInvite200Response>(Task.FromCanceled<CreateChannelInvite200Response>(cancellationToken));
+            return Task.FromCanceled<CreateChannelInvite200Response>(cancellationToken);
         }
 
         string uri;
@@ -277,11 +277,11 @@ public partial class DiscordClient : IInvitesApi
         }
         catch (Exception ex)
         {
-            return new ValueTask<CreateChannelInvite200Response>(Task.FromException<CreateChannelInvite200Response>(ex));
+            return Task.FromException<CreateChannelInvite200Response>(ex);
         }
         return SendAsync(this, uri, cancellationToken);
 
-        static async ValueTask<CreateChannelInvite200Response> SendAsync(
+        static async Task<CreateChannelInvite200Response> SendAsync(
             DiscordClient client, string uri, CancellationToken cancellationToken)
         {
             using var response = await client.SendCoreAsync(HttpMethod.Delete, uri, cancellationToken).ConfigureAwait(false);
@@ -291,14 +291,14 @@ public partial class DiscordClient : IInvitesApi
         }
     }
 
-    ValueTask IInvitesApi.RemoveInviteTargetUserAsync(string codeRaw, string userIdRaw, CancellationToken cancellationToken)
+    Task IInvitesApi.RemoveInviteTargetUserAsync(string codeRaw, string userIdRaw, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(codeRaw, "code");
         ArgumentNullException.ThrowIfNull(userIdRaw, "userId");
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask(Task.FromCanceled(cancellationToken));
+            return Task.FromCanceled(cancellationToken);
         }
 
         string uri;
@@ -311,9 +311,9 @@ public partial class DiscordClient : IInvitesApi
         }
         catch (Exception ex)
         {
-            return new ValueTask(Task.FromException(ex));
+            return Task.FromException(ex);
         }
-        return SendCoreAsync(HttpMethod.Delete, uri, content: null, disposeResponse: true, cancellationToken).AsValueTask();
+        return SendCoreAsync(HttpMethod.Delete, uri, content: null, disposeResponse: true, cancellationToken);
     }
 
 }

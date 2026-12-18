@@ -9,7 +9,7 @@ namespace AndanteTribe.Api.Discord;
 public partial interface ISoundboardDefaultSoundsApi
 {
     /// <summary>GET /soundboard-default-sounds</summary>
-    ValueTask<List<SoundboardSoundResponse>> GetSoundboardDefaultSoundsAsync(CancellationToken cancellationToken = default);
+    Task<List<SoundboardSoundResponse>> GetSoundboardDefaultSoundsAsync(CancellationToken cancellationToken = default);
 
 }
 
@@ -18,19 +18,19 @@ public partial class DiscordClient : ISoundboardDefaultSoundsApi
     /// <summary>Discord SoundboardDefaultSounds operations.</summary>
     public ISoundboardDefaultSoundsApi SoundboardDefaultSoundsApi => this;
 
-    ValueTask<List<SoundboardSoundResponse>> ISoundboardDefaultSoundsApi.GetSoundboardDefaultSoundsAsync(CancellationToken cancellationToken)
+    Task<List<SoundboardSoundResponse>> ISoundboardDefaultSoundsApi.GetSoundboardDefaultSoundsAsync(CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<List<SoundboardSoundResponse>>(Task.FromCanceled<List<SoundboardSoundResponse>>(cancellationToken));
+            return Task.FromCanceled<List<SoundboardSoundResponse>>(cancellationToken);
         }
 
         const string uri = "https://discord.com/api/v10/soundboard-default-sounds";
 
         return SendAsync(this, uri, cancellationToken);
 
-        static async ValueTask<List<SoundboardSoundResponse>> SendAsync(
+        static async Task<List<SoundboardSoundResponse>> SendAsync(
             DiscordClient client, string uri, CancellationToken cancellationToken)
         {
             using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);

@@ -15,7 +15,7 @@ public partial interface I{{classname}}
     {{#isDeprecated}}
     [Obsolete]
     {{/isDeprecated}}
-    ValueTask{{#returnType}}<{{>apiResultType}}>{{/returnType}} {{operationId}}Async({{#allParams}}{{#isFile}}{{clientPackage}}.FileParameter{{/isFile}}{{^isFile}}{{{dataType}}}{{/isFile}}{{>NullConditionalProperty}} {{paramName}}{{^required}} = default{{/required}}, {{/allParams}}CancellationToken cancellationToken = default);
+    Task{{#returnType}}<{{>apiResultType}}>{{/returnType}} {{operationId}}Async({{#allParams}}{{#isFile}}{{clientPackage}}.FileParameter{{/isFile}}{{^isFile}}{{{dataType}}}{{/isFile}}{{>NullConditionalProperty}} {{paramName}}{{^required}} = default{{/required}}, {{/allParams}}CancellationToken cancellationToken = default);
 
     {{/hasFormParams}}
     {{/operation}}
@@ -30,7 +30,7 @@ public partial class {{clientClassName}} : I{{classname}}
 
     {{#operation}}
     {{^hasFormParams}}
-    ValueTask{{#returnType}}<{{>apiResultType}}>{{/returnType}} I{{classname}}.{{operationId}}Async({{#allParams}}{{#isFile}}{{clientPackage}}.FileParameter{{/isFile}}{{^isFile}}{{{dataType}}}{{/isFile}}{{>NullConditionalProperty}} {{paramName}}{{#isPathParam}}Raw{{/isPathParam}}, {{/allParams}}CancellationToken cancellationToken)
+    Task{{#returnType}}<{{>apiResultType}}>{{/returnType}} I{{classname}}.{{operationId}}Async({{#allParams}}{{#isFile}}{{clientPackage}}.FileParameter{{/isFile}}{{^isFile}}{{{dataType}}}{{/isFile}}{{>NullConditionalProperty}} {{paramName}}{{#isPathParam}}Raw{{/isPathParam}}, {{/allParams}}CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof({{clientClassName}}));
         {{#allParams}}
@@ -51,7 +51,7 @@ public partial class {{clientClassName}} : I{{classname}}
         {{/allParams}}
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask{{#returnType}}<{{>apiResultType}}>{{/returnType}}(Task.FromCanceled{{#returnType}}<{{>apiResultType}}>{{/returnType}}(cancellationToken));
+            return Task.FromCanceled{{#returnType}}<{{>apiResultType}}>{{/returnType}}(cancellationToken);
         }
 
         {{#hasQueryParams}}
@@ -68,7 +68,7 @@ public partial class {{clientClassName}} : I{{classname}}
 
         {{^returnType}}
         {{^hasBodyParam}}
-        return SendCoreAsync(HttpMethod.{{#lambda.titlecase}}{{#lambda.lowercase}}{{httpMethod}}{{/lambda.lowercase}}{{/lambda.titlecase}}, uri, content: null, disposeResponse: true, cancellationToken).AsValueTask();
+        return SendCoreAsync(HttpMethod.{{#lambda.titlecase}}{{#lambda.lowercase}}{{httpMethod}}{{/lambda.lowercase}}{{/lambda.titlecase}}, uri, content: null, disposeResponse: true, cancellationToken);
         {{/hasBodyParam}}
         {{#hasBodyParam}}
 {{>apiSend}}

@@ -9,10 +9,10 @@ namespace AndanteTribe.Api.Discord;
 public partial interface IGatewayApi
 {
     /// <summary>GET /gateway/bot</summary>
-    ValueTask<GatewayBotResponse> GetBotGatewayAsync(CancellationToken cancellationToken = default);
+    Task<GatewayBotResponse> GetBotGatewayAsync(CancellationToken cancellationToken = default);
 
     /// <summary>GET /gateway</summary>
-    ValueTask<GatewayResponse> GetGatewayAsync(CancellationToken cancellationToken = default);
+    Task<GatewayResponse> GetGatewayAsync(CancellationToken cancellationToken = default);
 
 }
 
@@ -21,19 +21,19 @@ public partial class DiscordClient : IGatewayApi
     /// <summary>Discord Gateway operations.</summary>
     public IGatewayApi GatewayApi => this;
 
-    ValueTask<GatewayBotResponse> IGatewayApi.GetBotGatewayAsync(CancellationToken cancellationToken)
+    Task<GatewayBotResponse> IGatewayApi.GetBotGatewayAsync(CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<GatewayBotResponse>(Task.FromCanceled<GatewayBotResponse>(cancellationToken));
+            return Task.FromCanceled<GatewayBotResponse>(cancellationToken);
         }
 
         const string uri = "https://discord.com/api/v10/gateway/bot";
 
         return SendAsync(this, uri, cancellationToken);
 
-        static async ValueTask<GatewayBotResponse> SendAsync(
+        static async Task<GatewayBotResponse> SendAsync(
             DiscordClient client, string uri, CancellationToken cancellationToken)
         {
             using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
@@ -43,19 +43,19 @@ public partial class DiscordClient : IGatewayApi
         }
     }
 
-    ValueTask<GatewayResponse> IGatewayApi.GetGatewayAsync(CancellationToken cancellationToken)
+    Task<GatewayResponse> IGatewayApi.GetGatewayAsync(CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<GatewayResponse>(Task.FromCanceled<GatewayResponse>(cancellationToken));
+            return Task.FromCanceled<GatewayResponse>(cancellationToken);
         }
 
         const string uri = "https://discord.com/api/v10/gateway";
 
         return SendAsync(this, uri, cancellationToken);
 
-        static async ValueTask<GatewayResponse> SendAsync(
+        static async Task<GatewayResponse> SendAsync(
             DiscordClient client, string uri, CancellationToken cancellationToken)
         {
             using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);

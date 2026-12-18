@@ -9,7 +9,7 @@ namespace AndanteTribe.Api.Discord;
 public partial interface IVoiceApi
 {
     /// <summary>GET /voice/regions</summary>
-    ValueTask<List<VoiceRegionResponse>?> ListVoiceRegionsAsync(CancellationToken cancellationToken = default);
+    Task<List<VoiceRegionResponse>?> ListVoiceRegionsAsync(CancellationToken cancellationToken = default);
 
 }
 
@@ -18,19 +18,19 @@ public partial class DiscordClient : IVoiceApi
     /// <summary>Discord Voice operations.</summary>
     public IVoiceApi VoiceApi => this;
 
-    ValueTask<List<VoiceRegionResponse>?> IVoiceApi.ListVoiceRegionsAsync(CancellationToken cancellationToken)
+    Task<List<VoiceRegionResponse>?> IVoiceApi.ListVoiceRegionsAsync(CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<List<VoiceRegionResponse>?>(Task.FromCanceled<List<VoiceRegionResponse>?>(cancellationToken));
+            return Task.FromCanceled<List<VoiceRegionResponse>?>(cancellationToken);
         }
 
         const string uri = "https://discord.com/api/v10/voice/regions";
 
         return SendAsync(this, uri, cancellationToken);
 
-        static async ValueTask<List<VoiceRegionResponse>?> SendAsync(
+        static async Task<List<VoiceRegionResponse>?> SendAsync(
             DiscordClient client, string uri, CancellationToken cancellationToken)
         {
             using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
