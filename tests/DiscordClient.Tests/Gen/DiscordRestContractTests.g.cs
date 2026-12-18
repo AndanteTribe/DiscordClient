@@ -2875,11 +2875,11 @@ public class DiscordAsyncExceptionContractTests
     }
 
     [Fact]
-    public async Task ImmediateTransportErrorFaultsReturnedValueTask()
+    public async Task ImmediateTransportErrorFaultsReturnedTask()
     {
         using var client = new AndanteTribe.Api.Discord.DiscordClient(new FailingHandler());
         var pending = client.ChannelsApi.DeleteMessageAsync("1", "2");
-        _ = await Assert.ThrowsAsync<HttpRequestException>(async () => await pending);
+        _ = await Assert.ThrowsAsync<HttpRequestException>(() => pending);
     }
 
     private sealed class NoSendHandler : HttpMessageHandler

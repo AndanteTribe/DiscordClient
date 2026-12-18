@@ -9,49 +9,49 @@ namespace AndanteTribe.Api.Discord;
 public partial interface IWebhooksApi
 {
     /// <summary>DELETE /webhooks/{webhook_id}/{webhook_token}/messages/@original</summary>
-    ValueTask DeleteOriginalWebhookMessageAsync(string webhookId, string webhookToken, string? threadId = default, CancellationToken cancellationToken = default);
+    Task DeleteOriginalWebhookMessageAsync(string webhookId, string webhookToken, string? threadId = default, CancellationToken cancellationToken = default);
 
     /// <summary>DELETE /webhooks/{webhook_id}</summary>
-    ValueTask DeleteWebhookAsync(string webhookId, CancellationToken cancellationToken = default);
+    Task DeleteWebhookAsync(string webhookId, CancellationToken cancellationToken = default);
 
     /// <summary>DELETE /webhooks/{webhook_id}/{webhook_token}</summary>
-    ValueTask DeleteWebhookByTokenAsync(string webhookId, string webhookToken, CancellationToken cancellationToken = default);
+    Task DeleteWebhookByTokenAsync(string webhookId, string webhookToken, CancellationToken cancellationToken = default);
 
     /// <summary>DELETE /webhooks/{webhook_id}/{webhook_token}/messages/{message_id}</summary>
-    ValueTask DeleteWebhookMessageAsync(string webhookId, string webhookToken, string messageId, string? threadId = default, CancellationToken cancellationToken = default);
+    Task DeleteWebhookMessageAsync(string webhookId, string webhookToken, string messageId, string? threadId = default, CancellationToken cancellationToken = default);
 
     /// <summary>POST /webhooks/{webhook_id}/{webhook_token}/github</summary>
-    ValueTask ExecuteGithubCompatibleWebhookAsync(string webhookId, string webhookToken, GithubWebhook githubWebhook, bool? wait = default, string? threadId = default, CancellationToken cancellationToken = default);
+    Task ExecuteGithubCompatibleWebhookAsync(string webhookId, string webhookToken, GithubWebhook githubWebhook, bool? wait = default, string? threadId = default, CancellationToken cancellationToken = default);
 
     /// <summary>POST /webhooks/{webhook_id}/{webhook_token}/slack</summary>
-    ValueTask<string?> ExecuteSlackCompatibleWebhookAsync(string webhookId, string webhookToken, SlackWebhook slackWebhook, bool? wait = default, string? threadId = default, CancellationToken cancellationToken = default);
+    Task<string?> ExecuteSlackCompatibleWebhookAsync(string webhookId, string webhookToken, SlackWebhook slackWebhook, bool? wait = default, string? threadId = default, CancellationToken cancellationToken = default);
 
     /// <summary>POST /webhooks/{webhook_id}/{webhook_token}</summary>
-    ValueTask<MessageResponse?> ExecuteWebhookAsync(string webhookId, string webhookToken, ExecuteWebhookRequest executeWebhookRequest, bool? wait = default, string? threadId = default, bool? withComponents = default, CancellationToken cancellationToken = default);
+    Task<MessageResponse?> ExecuteWebhookAsync(string webhookId, string webhookToken, ExecuteWebhookRequest executeWebhookRequest, bool? wait = default, string? threadId = default, bool? withComponents = default, CancellationToken cancellationToken = default);
 
     /// <summary>GET /webhooks/{webhook_id}/{webhook_token}/messages/@original</summary>
-    ValueTask<MessageResponse> GetOriginalWebhookMessageAsync(string webhookId, string webhookToken, string? threadId = default, CancellationToken cancellationToken = default);
+    Task<MessageResponse> GetOriginalWebhookMessageAsync(string webhookId, string webhookToken, string? threadId = default, CancellationToken cancellationToken = default);
 
     /// <summary>GET /webhooks/{webhook_id}</summary>
-    ValueTask<ListChannelWebhooks200ResponseInner> GetWebhookAsync(string webhookId, CancellationToken cancellationToken = default);
+    Task<ListChannelWebhooks200ResponseInner> GetWebhookAsync(string webhookId, CancellationToken cancellationToken = default);
 
     /// <summary>GET /webhooks/{webhook_id}/{webhook_token}</summary>
-    ValueTask<ListChannelWebhooks200ResponseInner> GetWebhookByTokenAsync(string webhookId, string webhookToken, CancellationToken cancellationToken = default);
+    Task<ListChannelWebhooks200ResponseInner> GetWebhookByTokenAsync(string webhookId, string webhookToken, CancellationToken cancellationToken = default);
 
     /// <summary>GET /webhooks/{webhook_id}/{webhook_token}/messages/{message_id}</summary>
-    ValueTask<MessageResponse> GetWebhookMessageAsync(string webhookId, string webhookToken, string messageId, string? threadId = default, CancellationToken cancellationToken = default);
+    Task<MessageResponse> GetWebhookMessageAsync(string webhookId, string webhookToken, string messageId, string? threadId = default, CancellationToken cancellationToken = default);
 
     /// <summary>PATCH /webhooks/{webhook_id}/{webhook_token}/messages/@original</summary>
-    ValueTask<MessageResponse> UpdateOriginalWebhookMessageAsync(string webhookId, string webhookToken, IncomingWebhookUpdateRequestPartial incomingWebhookUpdateRequestPartial, string? threadId = default, bool? withComponents = default, CancellationToken cancellationToken = default);
+    Task<MessageResponse> UpdateOriginalWebhookMessageAsync(string webhookId, string webhookToken, IncomingWebhookUpdateRequestPartial incomingWebhookUpdateRequestPartial, string? threadId = default, bool? withComponents = default, CancellationToken cancellationToken = default);
 
     /// <summary>PATCH /webhooks/{webhook_id}</summary>
-    ValueTask<ListChannelWebhooks200ResponseInner> UpdateWebhookAsync(string webhookId, UpdateWebhookRequest updateWebhookRequest, CancellationToken cancellationToken = default);
+    Task<ListChannelWebhooks200ResponseInner> UpdateWebhookAsync(string webhookId, UpdateWebhookRequest updateWebhookRequest, CancellationToken cancellationToken = default);
 
     /// <summary>PATCH /webhooks/{webhook_id}/{webhook_token}</summary>
-    ValueTask<ListChannelWebhooks200ResponseInner> UpdateWebhookByTokenAsync(string webhookId, string webhookToken, UpdateWebhookByTokenRequest updateWebhookByTokenRequest, CancellationToken cancellationToken = default);
+    Task<ListChannelWebhooks200ResponseInner> UpdateWebhookByTokenAsync(string webhookId, string webhookToken, UpdateWebhookByTokenRequest updateWebhookByTokenRequest, CancellationToken cancellationToken = default);
 
     /// <summary>PATCH /webhooks/{webhook_id}/{webhook_token}/messages/{message_id}</summary>
-    ValueTask<MessageResponse> UpdateWebhookMessageAsync(string webhookId, string webhookToken, string messageId, IncomingWebhookUpdateRequestPartial incomingWebhookUpdateRequestPartial, string? threadId = default, bool? withComponents = default, CancellationToken cancellationToken = default);
+    Task<MessageResponse> UpdateWebhookMessageAsync(string webhookId, string webhookToken, string messageId, IncomingWebhookUpdateRequestPartial incomingWebhookUpdateRequestPartial, string? threadId = default, bool? withComponents = default, CancellationToken cancellationToken = default);
 
 }
 
@@ -60,14 +60,14 @@ public partial class DiscordClient : IWebhooksApi
     /// <summary>Discord Webhooks operations.</summary>
     public IWebhooksApi WebhooksApi => this;
 
-    ValueTask IWebhooksApi.DeleteOriginalWebhookMessageAsync(string webhookIdRaw, string webhookTokenRaw, string? threadId, CancellationToken cancellationToken)
+    Task IWebhooksApi.DeleteOriginalWebhookMessageAsync(string webhookIdRaw, string webhookTokenRaw, string? threadId, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(webhookIdRaw, "webhookId");
         ArgumentNullException.ThrowIfNull(webhookTokenRaw, "webhookToken");
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask(Task.FromCanceled(cancellationToken));
+            return Task.FromCanceled(cancellationToken);
         }
 
         string uri;
@@ -88,18 +88,18 @@ public partial class DiscordClient : IWebhooksApi
         }
         catch (Exception ex)
         {
-            return new ValueTask(Task.FromException(ex));
+            return Task.FromException(ex);
         }
-        return SendCoreAsync(HttpMethod.Delete, uri, content: null, disposeResponse: true, cancellationToken).AsValueTask();
+        return SendCoreAsync(HttpMethod.Delete, uri, content: null, disposeResponse: true, cancellationToken);
     }
 
-    ValueTask IWebhooksApi.DeleteWebhookAsync(string webhookIdRaw, CancellationToken cancellationToken)
+    Task IWebhooksApi.DeleteWebhookAsync(string webhookIdRaw, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(webhookIdRaw, "webhookId");
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask(Task.FromCanceled(cancellationToken));
+            return Task.FromCanceled(cancellationToken);
         }
 
         string uri;
@@ -111,19 +111,19 @@ public partial class DiscordClient : IWebhooksApi
         }
         catch (Exception ex)
         {
-            return new ValueTask(Task.FromException(ex));
+            return Task.FromException(ex);
         }
-        return SendCoreAsync(HttpMethod.Delete, uri, content: null, disposeResponse: true, cancellationToken).AsValueTask();
+        return SendCoreAsync(HttpMethod.Delete, uri, content: null, disposeResponse: true, cancellationToken);
     }
 
-    ValueTask IWebhooksApi.DeleteWebhookByTokenAsync(string webhookIdRaw, string webhookTokenRaw, CancellationToken cancellationToken)
+    Task IWebhooksApi.DeleteWebhookByTokenAsync(string webhookIdRaw, string webhookTokenRaw, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(webhookIdRaw, "webhookId");
         ArgumentNullException.ThrowIfNull(webhookTokenRaw, "webhookToken");
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask(Task.FromCanceled(cancellationToken));
+            return Task.FromCanceled(cancellationToken);
         }
 
         string uri;
@@ -136,12 +136,12 @@ public partial class DiscordClient : IWebhooksApi
         }
         catch (Exception ex)
         {
-            return new ValueTask(Task.FromException(ex));
+            return Task.FromException(ex);
         }
-        return SendCoreAsync(HttpMethod.Delete, uri, content: null, disposeResponse: true, cancellationToken).AsValueTask();
+        return SendCoreAsync(HttpMethod.Delete, uri, content: null, disposeResponse: true, cancellationToken);
     }
 
-    ValueTask IWebhooksApi.DeleteWebhookMessageAsync(string webhookIdRaw, string webhookTokenRaw, string messageIdRaw, string? threadId, CancellationToken cancellationToken)
+    Task IWebhooksApi.DeleteWebhookMessageAsync(string webhookIdRaw, string webhookTokenRaw, string messageIdRaw, string? threadId, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(webhookIdRaw, "webhookId");
@@ -149,7 +149,7 @@ public partial class DiscordClient : IWebhooksApi
         ArgumentNullException.ThrowIfNull(messageIdRaw, "messageId");
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask(Task.FromCanceled(cancellationToken));
+            return Task.FromCanceled(cancellationToken);
         }
 
         string uri;
@@ -171,12 +171,12 @@ public partial class DiscordClient : IWebhooksApi
         }
         catch (Exception ex)
         {
-            return new ValueTask(Task.FromException(ex));
+            return Task.FromException(ex);
         }
-        return SendCoreAsync(HttpMethod.Delete, uri, content: null, disposeResponse: true, cancellationToken).AsValueTask();
+        return SendCoreAsync(HttpMethod.Delete, uri, content: null, disposeResponse: true, cancellationToken);
     }
 
-    ValueTask IWebhooksApi.ExecuteGithubCompatibleWebhookAsync(string webhookIdRaw, string webhookTokenRaw, GithubWebhook githubWebhook, bool? wait, string? threadId, CancellationToken cancellationToken)
+    Task IWebhooksApi.ExecuteGithubCompatibleWebhookAsync(string webhookIdRaw, string webhookTokenRaw, GithubWebhook githubWebhook, bool? wait, string? threadId, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(webhookIdRaw, "webhookId");
@@ -187,7 +187,7 @@ public partial class DiscordClient : IWebhooksApi
         }
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask(Task.FromCanceled(cancellationToken));
+            return Task.FromCanceled(cancellationToken);
         }
 
         string uri;
@@ -215,11 +215,11 @@ public partial class DiscordClient : IWebhooksApi
         }
         catch (Exception ex)
         {
-            return new ValueTask(Task.FromException(ex));
+            return Task.FromException(ex);
         }
         return SendAsync(this, uri, githubWebhook, cancellationToken);
 
-        static async ValueTask SendAsync(
+        static async Task SendAsync(
             DiscordClient client, string uri, GithubWebhook githubWebhook, CancellationToken cancellationToken)
         {
             var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<GithubWebhook>();
@@ -229,7 +229,7 @@ public partial class DiscordClient : IWebhooksApi
         }
     }
 
-    ValueTask<string?> IWebhooksApi.ExecuteSlackCompatibleWebhookAsync(string webhookIdRaw, string webhookTokenRaw, SlackWebhook slackWebhook, bool? wait, string? threadId, CancellationToken cancellationToken)
+    Task<string?> IWebhooksApi.ExecuteSlackCompatibleWebhookAsync(string webhookIdRaw, string webhookTokenRaw, SlackWebhook slackWebhook, bool? wait, string? threadId, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(webhookIdRaw, "webhookId");
@@ -240,7 +240,7 @@ public partial class DiscordClient : IWebhooksApi
         }
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<string?>(Task.FromCanceled<string?>(cancellationToken));
+            return Task.FromCanceled<string?>(cancellationToken);
         }
 
         string uri;
@@ -268,11 +268,11 @@ public partial class DiscordClient : IWebhooksApi
         }
         catch (Exception ex)
         {
-            return new ValueTask<string?>(Task.FromException<string?>(ex));
+            return Task.FromException<string?>(ex);
         }
         return SendAsync(this, uri, slackWebhook, cancellationToken);
 
-        static async ValueTask<string?> SendAsync(
+        static async Task<string?> SendAsync(
             DiscordClient client, string uri, SlackWebhook slackWebhook, CancellationToken cancellationToken)
         {
             var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<SlackWebhook>();
@@ -295,7 +295,7 @@ public partial class DiscordClient : IWebhooksApi
         }
     }
 
-    ValueTask<MessageResponse?> IWebhooksApi.ExecuteWebhookAsync(string webhookIdRaw, string webhookTokenRaw, ExecuteWebhookRequest executeWebhookRequest, bool? wait, string? threadId, bool? withComponents, CancellationToken cancellationToken)
+    Task<MessageResponse?> IWebhooksApi.ExecuteWebhookAsync(string webhookIdRaw, string webhookTokenRaw, ExecuteWebhookRequest executeWebhookRequest, bool? wait, string? threadId, bool? withComponents, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(webhookIdRaw, "webhookId");
@@ -306,7 +306,7 @@ public partial class DiscordClient : IWebhooksApi
         }
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<MessageResponse?>(Task.FromCanceled<MessageResponse?>(cancellationToken));
+            return Task.FromCanceled<MessageResponse?>(cancellationToken);
         }
 
         string uri;
@@ -341,11 +341,11 @@ public partial class DiscordClient : IWebhooksApi
         }
         catch (Exception ex)
         {
-            return new ValueTask<MessageResponse?>(Task.FromException<MessageResponse?>(ex));
+            return Task.FromException<MessageResponse?>(ex);
         }
         return SendAsync(this, uri, executeWebhookRequest, cancellationToken);
 
-        static async ValueTask<MessageResponse?> SendAsync(
+        static async Task<MessageResponse?> SendAsync(
             DiscordClient client, string uri, ExecuteWebhookRequest executeWebhookRequest, CancellationToken cancellationToken)
         {
             var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<ExecuteWebhookRequest>();
@@ -362,14 +362,14 @@ public partial class DiscordClient : IWebhooksApi
         }
     }
 
-    ValueTask<MessageResponse> IWebhooksApi.GetOriginalWebhookMessageAsync(string webhookIdRaw, string webhookTokenRaw, string? threadId, CancellationToken cancellationToken)
+    Task<MessageResponse> IWebhooksApi.GetOriginalWebhookMessageAsync(string webhookIdRaw, string webhookTokenRaw, string? threadId, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(webhookIdRaw, "webhookId");
         ArgumentNullException.ThrowIfNull(webhookTokenRaw, "webhookToken");
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<MessageResponse>(Task.FromCanceled<MessageResponse>(cancellationToken));
+            return Task.FromCanceled<MessageResponse>(cancellationToken);
         }
 
         string uri;
@@ -390,11 +390,11 @@ public partial class DiscordClient : IWebhooksApi
         }
         catch (Exception ex)
         {
-            return new ValueTask<MessageResponse>(Task.FromException<MessageResponse>(ex));
+            return Task.FromException<MessageResponse>(ex);
         }
         return SendAsync(this, uri, cancellationToken);
 
-        static async ValueTask<MessageResponse> SendAsync(
+        static async Task<MessageResponse> SendAsync(
             DiscordClient client, string uri, CancellationToken cancellationToken)
         {
             using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
@@ -404,13 +404,13 @@ public partial class DiscordClient : IWebhooksApi
         }
     }
 
-    ValueTask<ListChannelWebhooks200ResponseInner> IWebhooksApi.GetWebhookAsync(string webhookIdRaw, CancellationToken cancellationToken)
+    Task<ListChannelWebhooks200ResponseInner> IWebhooksApi.GetWebhookAsync(string webhookIdRaw, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(webhookIdRaw, "webhookId");
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<ListChannelWebhooks200ResponseInner>(Task.FromCanceled<ListChannelWebhooks200ResponseInner>(cancellationToken));
+            return Task.FromCanceled<ListChannelWebhooks200ResponseInner>(cancellationToken);
         }
 
         string uri;
@@ -422,11 +422,11 @@ public partial class DiscordClient : IWebhooksApi
         }
         catch (Exception ex)
         {
-            return new ValueTask<ListChannelWebhooks200ResponseInner>(Task.FromException<ListChannelWebhooks200ResponseInner>(ex));
+            return Task.FromException<ListChannelWebhooks200ResponseInner>(ex);
         }
         return SendAsync(this, uri, cancellationToken);
 
-        static async ValueTask<ListChannelWebhooks200ResponseInner> SendAsync(
+        static async Task<ListChannelWebhooks200ResponseInner> SendAsync(
             DiscordClient client, string uri, CancellationToken cancellationToken)
         {
             using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
@@ -436,14 +436,14 @@ public partial class DiscordClient : IWebhooksApi
         }
     }
 
-    ValueTask<ListChannelWebhooks200ResponseInner> IWebhooksApi.GetWebhookByTokenAsync(string webhookIdRaw, string webhookTokenRaw, CancellationToken cancellationToken)
+    Task<ListChannelWebhooks200ResponseInner> IWebhooksApi.GetWebhookByTokenAsync(string webhookIdRaw, string webhookTokenRaw, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(webhookIdRaw, "webhookId");
         ArgumentNullException.ThrowIfNull(webhookTokenRaw, "webhookToken");
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<ListChannelWebhooks200ResponseInner>(Task.FromCanceled<ListChannelWebhooks200ResponseInner>(cancellationToken));
+            return Task.FromCanceled<ListChannelWebhooks200ResponseInner>(cancellationToken);
         }
 
         string uri;
@@ -456,11 +456,11 @@ public partial class DiscordClient : IWebhooksApi
         }
         catch (Exception ex)
         {
-            return new ValueTask<ListChannelWebhooks200ResponseInner>(Task.FromException<ListChannelWebhooks200ResponseInner>(ex));
+            return Task.FromException<ListChannelWebhooks200ResponseInner>(ex);
         }
         return SendAsync(this, uri, cancellationToken);
 
-        static async ValueTask<ListChannelWebhooks200ResponseInner> SendAsync(
+        static async Task<ListChannelWebhooks200ResponseInner> SendAsync(
             DiscordClient client, string uri, CancellationToken cancellationToken)
         {
             using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
@@ -470,7 +470,7 @@ public partial class DiscordClient : IWebhooksApi
         }
     }
 
-    ValueTask<MessageResponse> IWebhooksApi.GetWebhookMessageAsync(string webhookIdRaw, string webhookTokenRaw, string messageIdRaw, string? threadId, CancellationToken cancellationToken)
+    Task<MessageResponse> IWebhooksApi.GetWebhookMessageAsync(string webhookIdRaw, string webhookTokenRaw, string messageIdRaw, string? threadId, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(webhookIdRaw, "webhookId");
@@ -478,7 +478,7 @@ public partial class DiscordClient : IWebhooksApi
         ArgumentNullException.ThrowIfNull(messageIdRaw, "messageId");
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<MessageResponse>(Task.FromCanceled<MessageResponse>(cancellationToken));
+            return Task.FromCanceled<MessageResponse>(cancellationToken);
         }
 
         string uri;
@@ -500,11 +500,11 @@ public partial class DiscordClient : IWebhooksApi
         }
         catch (Exception ex)
         {
-            return new ValueTask<MessageResponse>(Task.FromException<MessageResponse>(ex));
+            return Task.FromException<MessageResponse>(ex);
         }
         return SendAsync(this, uri, cancellationToken);
 
-        static async ValueTask<MessageResponse> SendAsync(
+        static async Task<MessageResponse> SendAsync(
             DiscordClient client, string uri, CancellationToken cancellationToken)
         {
             using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
@@ -514,7 +514,7 @@ public partial class DiscordClient : IWebhooksApi
         }
     }
 
-    ValueTask<MessageResponse> IWebhooksApi.UpdateOriginalWebhookMessageAsync(string webhookIdRaw, string webhookTokenRaw, IncomingWebhookUpdateRequestPartial incomingWebhookUpdateRequestPartial, string? threadId, bool? withComponents, CancellationToken cancellationToken)
+    Task<MessageResponse> IWebhooksApi.UpdateOriginalWebhookMessageAsync(string webhookIdRaw, string webhookTokenRaw, IncomingWebhookUpdateRequestPartial incomingWebhookUpdateRequestPartial, string? threadId, bool? withComponents, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(webhookIdRaw, "webhookId");
@@ -525,7 +525,7 @@ public partial class DiscordClient : IWebhooksApi
         }
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<MessageResponse>(Task.FromCanceled<MessageResponse>(cancellationToken));
+            return Task.FromCanceled<MessageResponse>(cancellationToken);
         }
 
         string uri;
@@ -553,11 +553,11 @@ public partial class DiscordClient : IWebhooksApi
         }
         catch (Exception ex)
         {
-            return new ValueTask<MessageResponse>(Task.FromException<MessageResponse>(ex));
+            return Task.FromException<MessageResponse>(ex);
         }
         return SendAsync(this, uri, incomingWebhookUpdateRequestPartial, cancellationToken);
 
-        static async ValueTask<MessageResponse> SendAsync(
+        static async Task<MessageResponse> SendAsync(
             DiscordClient client, string uri, IncomingWebhookUpdateRequestPartial incomingWebhookUpdateRequestPartial, CancellationToken cancellationToken)
         {
             var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<IncomingWebhookUpdateRequestPartial>();
@@ -570,7 +570,7 @@ public partial class DiscordClient : IWebhooksApi
         }
     }
 
-    ValueTask<ListChannelWebhooks200ResponseInner> IWebhooksApi.UpdateWebhookAsync(string webhookIdRaw, UpdateWebhookRequest updateWebhookRequest, CancellationToken cancellationToken)
+    Task<ListChannelWebhooks200ResponseInner> IWebhooksApi.UpdateWebhookAsync(string webhookIdRaw, UpdateWebhookRequest updateWebhookRequest, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(webhookIdRaw, "webhookId");
@@ -580,7 +580,7 @@ public partial class DiscordClient : IWebhooksApi
         }
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<ListChannelWebhooks200ResponseInner>(Task.FromCanceled<ListChannelWebhooks200ResponseInner>(cancellationToken));
+            return Task.FromCanceled<ListChannelWebhooks200ResponseInner>(cancellationToken);
         }
 
         string uri;
@@ -592,11 +592,11 @@ public partial class DiscordClient : IWebhooksApi
         }
         catch (Exception ex)
         {
-            return new ValueTask<ListChannelWebhooks200ResponseInner>(Task.FromException<ListChannelWebhooks200ResponseInner>(ex));
+            return Task.FromException<ListChannelWebhooks200ResponseInner>(ex);
         }
         return SendAsync(this, uri, updateWebhookRequest, cancellationToken);
 
-        static async ValueTask<ListChannelWebhooks200ResponseInner> SendAsync(
+        static async Task<ListChannelWebhooks200ResponseInner> SendAsync(
             DiscordClient client, string uri, UpdateWebhookRequest updateWebhookRequest, CancellationToken cancellationToken)
         {
             var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<UpdateWebhookRequest>();
@@ -609,7 +609,7 @@ public partial class DiscordClient : IWebhooksApi
         }
     }
 
-    ValueTask<ListChannelWebhooks200ResponseInner> IWebhooksApi.UpdateWebhookByTokenAsync(string webhookIdRaw, string webhookTokenRaw, UpdateWebhookByTokenRequest updateWebhookByTokenRequest, CancellationToken cancellationToken)
+    Task<ListChannelWebhooks200ResponseInner> IWebhooksApi.UpdateWebhookByTokenAsync(string webhookIdRaw, string webhookTokenRaw, UpdateWebhookByTokenRequest updateWebhookByTokenRequest, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(webhookIdRaw, "webhookId");
@@ -620,7 +620,7 @@ public partial class DiscordClient : IWebhooksApi
         }
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<ListChannelWebhooks200ResponseInner>(Task.FromCanceled<ListChannelWebhooks200ResponseInner>(cancellationToken));
+            return Task.FromCanceled<ListChannelWebhooks200ResponseInner>(cancellationToken);
         }
 
         string uri;
@@ -633,11 +633,11 @@ public partial class DiscordClient : IWebhooksApi
         }
         catch (Exception ex)
         {
-            return new ValueTask<ListChannelWebhooks200ResponseInner>(Task.FromException<ListChannelWebhooks200ResponseInner>(ex));
+            return Task.FromException<ListChannelWebhooks200ResponseInner>(ex);
         }
         return SendAsync(this, uri, updateWebhookByTokenRequest, cancellationToken);
 
-        static async ValueTask<ListChannelWebhooks200ResponseInner> SendAsync(
+        static async Task<ListChannelWebhooks200ResponseInner> SendAsync(
             DiscordClient client, string uri, UpdateWebhookByTokenRequest updateWebhookByTokenRequest, CancellationToken cancellationToken)
         {
             var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<UpdateWebhookByTokenRequest>();
@@ -650,7 +650,7 @@ public partial class DiscordClient : IWebhooksApi
         }
     }
 
-    ValueTask<MessageResponse> IWebhooksApi.UpdateWebhookMessageAsync(string webhookIdRaw, string webhookTokenRaw, string messageIdRaw, IncomingWebhookUpdateRequestPartial incomingWebhookUpdateRequestPartial, string? threadId, bool? withComponents, CancellationToken cancellationToken)
+    Task<MessageResponse> IWebhooksApi.UpdateWebhookMessageAsync(string webhookIdRaw, string webhookTokenRaw, string messageIdRaw, IncomingWebhookUpdateRequestPartial incomingWebhookUpdateRequestPartial, string? threadId, bool? withComponents, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(webhookIdRaw, "webhookId");
@@ -662,7 +662,7 @@ public partial class DiscordClient : IWebhooksApi
         }
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<MessageResponse>(Task.FromCanceled<MessageResponse>(cancellationToken));
+            return Task.FromCanceled<MessageResponse>(cancellationToken);
         }
 
         string uri;
@@ -691,11 +691,11 @@ public partial class DiscordClient : IWebhooksApi
         }
         catch (Exception ex)
         {
-            return new ValueTask<MessageResponse>(Task.FromException<MessageResponse>(ex));
+            return Task.FromException<MessageResponse>(ex);
         }
         return SendAsync(this, uri, incomingWebhookUpdateRequestPartial, cancellationToken);
 
-        static async ValueTask<MessageResponse> SendAsync(
+        static async Task<MessageResponse> SendAsync(
             DiscordClient client, string uri, IncomingWebhookUpdateRequestPartial incomingWebhookUpdateRequestPartial, CancellationToken cancellationToken)
         {
             var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<IncomingWebhookUpdateRequestPartial>();

@@ -9,10 +9,10 @@ namespace AndanteTribe.Api.Discord;
 public partial interface IStickerPacksApi
 {
     /// <summary>GET /sticker-packs/{pack_id}</summary>
-    ValueTask<StickerPackResponse> GetStickerPackAsync(string packId, CancellationToken cancellationToken = default);
+    Task<StickerPackResponse> GetStickerPackAsync(string packId, CancellationToken cancellationToken = default);
 
     /// <summary>GET /sticker-packs</summary>
-    ValueTask<StickerPackCollectionResponse> ListStickerPacksAsync(CancellationToken cancellationToken = default);
+    Task<StickerPackCollectionResponse> ListStickerPacksAsync(CancellationToken cancellationToken = default);
 
 }
 
@@ -21,13 +21,13 @@ public partial class DiscordClient : IStickerPacksApi
     /// <summary>Discord StickerPacks operations.</summary>
     public IStickerPacksApi StickerPacksApi => this;
 
-    ValueTask<StickerPackResponse> IStickerPacksApi.GetStickerPackAsync(string packIdRaw, CancellationToken cancellationToken)
+    Task<StickerPackResponse> IStickerPacksApi.GetStickerPackAsync(string packIdRaw, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(packIdRaw, "packId");
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<StickerPackResponse>(Task.FromCanceled<StickerPackResponse>(cancellationToken));
+            return Task.FromCanceled<StickerPackResponse>(cancellationToken);
         }
 
         string uri;
@@ -39,11 +39,11 @@ public partial class DiscordClient : IStickerPacksApi
         }
         catch (Exception ex)
         {
-            return new ValueTask<StickerPackResponse>(Task.FromException<StickerPackResponse>(ex));
+            return Task.FromException<StickerPackResponse>(ex);
         }
         return SendAsync(this, uri, cancellationToken);
 
-        static async ValueTask<StickerPackResponse> SendAsync(
+        static async Task<StickerPackResponse> SendAsync(
             DiscordClient client, string uri, CancellationToken cancellationToken)
         {
             using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
@@ -53,19 +53,19 @@ public partial class DiscordClient : IStickerPacksApi
         }
     }
 
-    ValueTask<StickerPackCollectionResponse> IStickerPacksApi.ListStickerPacksAsync(CancellationToken cancellationToken)
+    Task<StickerPackCollectionResponse> IStickerPacksApi.ListStickerPacksAsync(CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<StickerPackCollectionResponse>(Task.FromCanceled<StickerPackCollectionResponse>(cancellationToken));
+            return Task.FromCanceled<StickerPackCollectionResponse>(cancellationToken);
         }
 
         const string uri = "https://discord.com/api/v10/sticker-packs";
 
         return SendAsync(this, uri, cancellationToken);
 
-        static async ValueTask<StickerPackCollectionResponse> SendAsync(
+        static async Task<StickerPackCollectionResponse> SendAsync(
             DiscordClient client, string uri, CancellationToken cancellationToken)
         {
             using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);

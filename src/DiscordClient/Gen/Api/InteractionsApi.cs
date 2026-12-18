@@ -9,7 +9,7 @@ namespace AndanteTribe.Api.Discord;
 public partial interface IInteractionsApi
 {
     /// <summary>POST /interactions/{interaction_id}/{interaction_token}/callback</summary>
-    ValueTask<InteractionCallbackResponse?> CreateInteractionResponseAsync(string interactionId, string interactionToken, CreateInteractionResponseRequest createInteractionResponseRequest, bool? withResponse = default, CancellationToken cancellationToken = default);
+    Task<InteractionCallbackResponse?> CreateInteractionResponseAsync(string interactionId, string interactionToken, CreateInteractionResponseRequest createInteractionResponseRequest, bool? withResponse = default, CancellationToken cancellationToken = default);
 
 }
 
@@ -18,7 +18,7 @@ public partial class DiscordClient : IInteractionsApi
     /// <summary>Discord Interactions operations.</summary>
     public IInteractionsApi InteractionsApi => this;
 
-    ValueTask<InteractionCallbackResponse?> IInteractionsApi.CreateInteractionResponseAsync(string interactionIdRaw, string interactionTokenRaw, CreateInteractionResponseRequest createInteractionResponseRequest, bool? withResponse, CancellationToken cancellationToken)
+    Task<InteractionCallbackResponse?> IInteractionsApi.CreateInteractionResponseAsync(string interactionIdRaw, string interactionTokenRaw, CreateInteractionResponseRequest createInteractionResponseRequest, bool? withResponse, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(interactionIdRaw, "interactionId");
@@ -29,7 +29,7 @@ public partial class DiscordClient : IInteractionsApi
         }
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<InteractionCallbackResponse?>(Task.FromCanceled<InteractionCallbackResponse?>(cancellationToken));
+            return Task.FromCanceled<InteractionCallbackResponse?>(cancellationToken);
         }
 
         string uri;
@@ -50,11 +50,11 @@ public partial class DiscordClient : IInteractionsApi
         }
         catch (Exception ex)
         {
-            return new ValueTask<InteractionCallbackResponse?>(Task.FromException<InteractionCallbackResponse?>(ex));
+            return Task.FromException<InteractionCallbackResponse?>(ex);
         }
         return SendAsync(this, uri, createInteractionResponseRequest, cancellationToken);
 
-        static async ValueTask<InteractionCallbackResponse?> SendAsync(
+        static async Task<InteractionCallbackResponse?> SendAsync(
             DiscordClient client, string uri, CreateInteractionResponseRequest createInteractionResponseRequest, CancellationToken cancellationToken)
         {
             var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<CreateInteractionResponseRequest>();
