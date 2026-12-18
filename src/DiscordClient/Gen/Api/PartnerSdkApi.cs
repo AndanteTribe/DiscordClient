@@ -9,19 +9,19 @@ namespace AndanteTribe.Api.Discord;
 public partial interface IPartnerSdkApi
 {
     /// <summary>POST /partner-sdk/token/bot</summary>
-    ValueTask<ProvisionalTokenResponse> BotPartnerSdkTokenAsync(BotPartnerSdkTokenRequest botPartnerSdkTokenRequest, CancellationToken cancellationToken = default);
+    Task<ProvisionalTokenResponse> BotPartnerSdkTokenAsync(BotPartnerSdkTokenRequest botPartnerSdkTokenRequest, CancellationToken cancellationToken = default);
 
     /// <summary>POST /partner-sdk/provisional-accounts/unmerge/bot</summary>
-    ValueTask BotPartnerSdkUnmergeProvisionalAccountAsync(BotPartnerSdkUnmergeProvisionalAccountRequest botPartnerSdkUnmergeProvisionalAccountRequest, CancellationToken cancellationToken = default);
+    Task BotPartnerSdkUnmergeProvisionalAccountAsync(BotPartnerSdkUnmergeProvisionalAccountRequest botPartnerSdkUnmergeProvisionalAccountRequest, CancellationToken cancellationToken = default);
 
     /// <summary>POST /partner-sdk/token</summary>
-    ValueTask<ProvisionalTokenResponse> PartnerSdkTokenAsync(PartnerSdkUnmergeProvisionalAccountRequest partnerSdkUnmergeProvisionalAccountRequest, CancellationToken cancellationToken = default);
+    Task<ProvisionalTokenResponse> PartnerSdkTokenAsync(PartnerSdkUnmergeProvisionalAccountRequest partnerSdkUnmergeProvisionalAccountRequest, CancellationToken cancellationToken = default);
 
     /// <summary>POST /partner-sdk/provisional-accounts/unmerge</summary>
-    ValueTask PartnerSdkUnmergeProvisionalAccountAsync(PartnerSdkUnmergeProvisionalAccountRequest partnerSdkUnmergeProvisionalAccountRequest, CancellationToken cancellationToken = default);
+    Task PartnerSdkUnmergeProvisionalAccountAsync(PartnerSdkUnmergeProvisionalAccountRequest partnerSdkUnmergeProvisionalAccountRequest, CancellationToken cancellationToken = default);
 
     /// <summary>PUT /partner-sdk/dms/{user_id_1}/{user_id_2}/messages/{message_id}/moderation-metadata</summary>
-    ValueTask UpdateUserMessageExternalModerationMetadataAsync(string userId1, string userId2, string messageId, Dictionary<string, string> requestBody, CancellationToken cancellationToken = default);
+    Task UpdateUserMessageExternalModerationMetadataAsync(string userId1, string userId2, string messageId, Dictionary<string, string> requestBody, CancellationToken cancellationToken = default);
 
 }
 
@@ -30,7 +30,7 @@ public partial class DiscordClient : IPartnerSdkApi
     /// <summary>Discord PartnerSdk operations.</summary>
     public IPartnerSdkApi PartnerSdkApi => this;
 
-    ValueTask<ProvisionalTokenResponse> IPartnerSdkApi.BotPartnerSdkTokenAsync(BotPartnerSdkTokenRequest botPartnerSdkTokenRequest, CancellationToken cancellationToken)
+    Task<ProvisionalTokenResponse> IPartnerSdkApi.BotPartnerSdkTokenAsync(BotPartnerSdkTokenRequest botPartnerSdkTokenRequest, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         if (!(botPartnerSdkTokenRequest is { }))
@@ -39,14 +39,14 @@ public partial class DiscordClient : IPartnerSdkApi
         }
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<ProvisionalTokenResponse>(Task.FromCanceled<ProvisionalTokenResponse>(cancellationToken));
+            return Task.FromCanceled<ProvisionalTokenResponse>(cancellationToken);
         }
 
         const string uri = "https://discord.com/api/v10/partner-sdk/token/bot";
 
         return SendAsync(this, uri, botPartnerSdkTokenRequest, cancellationToken);
 
-        static async ValueTask<ProvisionalTokenResponse> SendAsync(
+        static async Task<ProvisionalTokenResponse> SendAsync(
             DiscordClient client, string uri, BotPartnerSdkTokenRequest botPartnerSdkTokenRequest, CancellationToken cancellationToken)
         {
             var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<BotPartnerSdkTokenRequest>();
@@ -59,7 +59,7 @@ public partial class DiscordClient : IPartnerSdkApi
         }
     }
 
-    ValueTask IPartnerSdkApi.BotPartnerSdkUnmergeProvisionalAccountAsync(BotPartnerSdkUnmergeProvisionalAccountRequest botPartnerSdkUnmergeProvisionalAccountRequest, CancellationToken cancellationToken)
+    Task IPartnerSdkApi.BotPartnerSdkUnmergeProvisionalAccountAsync(BotPartnerSdkUnmergeProvisionalAccountRequest botPartnerSdkUnmergeProvisionalAccountRequest, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         if (!(botPartnerSdkUnmergeProvisionalAccountRequest is { }))
@@ -68,14 +68,14 @@ public partial class DiscordClient : IPartnerSdkApi
         }
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask(Task.FromCanceled(cancellationToken));
+            return Task.FromCanceled(cancellationToken);
         }
 
         const string uri = "https://discord.com/api/v10/partner-sdk/provisional-accounts/unmerge/bot";
 
         return SendAsync(this, uri, botPartnerSdkUnmergeProvisionalAccountRequest, cancellationToken);
 
-        static async ValueTask SendAsync(
+        static async Task SendAsync(
             DiscordClient client, string uri, BotPartnerSdkUnmergeProvisionalAccountRequest botPartnerSdkUnmergeProvisionalAccountRequest, CancellationToken cancellationToken)
         {
             var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<BotPartnerSdkUnmergeProvisionalAccountRequest>();
@@ -85,7 +85,7 @@ public partial class DiscordClient : IPartnerSdkApi
         }
     }
 
-    ValueTask<ProvisionalTokenResponse> IPartnerSdkApi.PartnerSdkTokenAsync(PartnerSdkUnmergeProvisionalAccountRequest partnerSdkUnmergeProvisionalAccountRequest, CancellationToken cancellationToken)
+    Task<ProvisionalTokenResponse> IPartnerSdkApi.PartnerSdkTokenAsync(PartnerSdkUnmergeProvisionalAccountRequest partnerSdkUnmergeProvisionalAccountRequest, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         if (!(partnerSdkUnmergeProvisionalAccountRequest is { }))
@@ -94,14 +94,14 @@ public partial class DiscordClient : IPartnerSdkApi
         }
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<ProvisionalTokenResponse>(Task.FromCanceled<ProvisionalTokenResponse>(cancellationToken));
+            return Task.FromCanceled<ProvisionalTokenResponse>(cancellationToken);
         }
 
         const string uri = "https://discord.com/api/v10/partner-sdk/token";
 
         return SendAsync(this, uri, partnerSdkUnmergeProvisionalAccountRequest, cancellationToken);
 
-        static async ValueTask<ProvisionalTokenResponse> SendAsync(
+        static async Task<ProvisionalTokenResponse> SendAsync(
             DiscordClient client, string uri, PartnerSdkUnmergeProvisionalAccountRequest partnerSdkUnmergeProvisionalAccountRequest, CancellationToken cancellationToken)
         {
             var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<PartnerSdkUnmergeProvisionalAccountRequest>();
@@ -114,7 +114,7 @@ public partial class DiscordClient : IPartnerSdkApi
         }
     }
 
-    ValueTask IPartnerSdkApi.PartnerSdkUnmergeProvisionalAccountAsync(PartnerSdkUnmergeProvisionalAccountRequest partnerSdkUnmergeProvisionalAccountRequest, CancellationToken cancellationToken)
+    Task IPartnerSdkApi.PartnerSdkUnmergeProvisionalAccountAsync(PartnerSdkUnmergeProvisionalAccountRequest partnerSdkUnmergeProvisionalAccountRequest, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         if (!(partnerSdkUnmergeProvisionalAccountRequest is { }))
@@ -123,14 +123,14 @@ public partial class DiscordClient : IPartnerSdkApi
         }
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask(Task.FromCanceled(cancellationToken));
+            return Task.FromCanceled(cancellationToken);
         }
 
         const string uri = "https://discord.com/api/v10/partner-sdk/provisional-accounts/unmerge";
 
         return SendAsync(this, uri, partnerSdkUnmergeProvisionalAccountRequest, cancellationToken);
 
-        static async ValueTask SendAsync(
+        static async Task SendAsync(
             DiscordClient client, string uri, PartnerSdkUnmergeProvisionalAccountRequest partnerSdkUnmergeProvisionalAccountRequest, CancellationToken cancellationToken)
         {
             var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<PartnerSdkUnmergeProvisionalAccountRequest>();
@@ -140,7 +140,7 @@ public partial class DiscordClient : IPartnerSdkApi
         }
     }
 
-    ValueTask IPartnerSdkApi.UpdateUserMessageExternalModerationMetadataAsync(string userId1Raw, string userId2Raw, string messageIdRaw, Dictionary<string, string> requestBody, CancellationToken cancellationToken)
+    Task IPartnerSdkApi.UpdateUserMessageExternalModerationMetadataAsync(string userId1Raw, string userId2Raw, string messageIdRaw, Dictionary<string, string> requestBody, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(userId1Raw, "userId1");
@@ -152,7 +152,7 @@ public partial class DiscordClient : IPartnerSdkApi
         }
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask(Task.FromCanceled(cancellationToken));
+            return Task.FromCanceled(cancellationToken);
         }
 
         string uri;
@@ -166,11 +166,11 @@ public partial class DiscordClient : IPartnerSdkApi
         }
         catch (Exception ex)
         {
-            return new ValueTask(Task.FromException(ex));
+            return Task.FromException(ex);
         }
         return SendAsync(this, uri, requestBody, cancellationToken);
 
-        static async ValueTask SendAsync(
+        static async Task SendAsync(
             DiscordClient client, string uri, Dictionary<string, string> requestBody, CancellationToken cancellationToken)
         {
             var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<Dictionary<string, string>>();

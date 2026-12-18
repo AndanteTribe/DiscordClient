@@ -9,16 +9,16 @@ namespace AndanteTribe.Api.Discord;
 public partial interface IStageInstancesApi
 {
     /// <summary>POST /stage-instances</summary>
-    ValueTask<StageInstanceResponse> CreateStageInstanceAsync(CreateStageInstanceRequest createStageInstanceRequest, CancellationToken cancellationToken = default);
+    Task<StageInstanceResponse> CreateStageInstanceAsync(CreateStageInstanceRequest createStageInstanceRequest, CancellationToken cancellationToken = default);
 
     /// <summary>DELETE /stage-instances/{channel_id}</summary>
-    ValueTask DeleteStageInstanceAsync(string channelId, CancellationToken cancellationToken = default);
+    Task DeleteStageInstanceAsync(string channelId, CancellationToken cancellationToken = default);
 
     /// <summary>GET /stage-instances/{channel_id}</summary>
-    ValueTask<StageInstanceResponse> GetStageInstanceAsync(string channelId, CancellationToken cancellationToken = default);
+    Task<StageInstanceResponse> GetStageInstanceAsync(string channelId, CancellationToken cancellationToken = default);
 
     /// <summary>PATCH /stage-instances/{channel_id}</summary>
-    ValueTask<StageInstanceResponse> UpdateStageInstanceAsync(string channelId, UpdateStageInstanceRequest updateStageInstanceRequest, CancellationToken cancellationToken = default);
+    Task<StageInstanceResponse> UpdateStageInstanceAsync(string channelId, UpdateStageInstanceRequest updateStageInstanceRequest, CancellationToken cancellationToken = default);
 
 }
 
@@ -27,7 +27,7 @@ public partial class DiscordClient : IStageInstancesApi
     /// <summary>Discord StageInstances operations.</summary>
     public IStageInstancesApi StageInstancesApi => this;
 
-    ValueTask<StageInstanceResponse> IStageInstancesApi.CreateStageInstanceAsync(CreateStageInstanceRequest createStageInstanceRequest, CancellationToken cancellationToken)
+    Task<StageInstanceResponse> IStageInstancesApi.CreateStageInstanceAsync(CreateStageInstanceRequest createStageInstanceRequest, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         if (!(createStageInstanceRequest is { }))
@@ -36,14 +36,14 @@ public partial class DiscordClient : IStageInstancesApi
         }
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<StageInstanceResponse>(Task.FromCanceled<StageInstanceResponse>(cancellationToken));
+            return Task.FromCanceled<StageInstanceResponse>(cancellationToken);
         }
 
         const string uri = "https://discord.com/api/v10/stage-instances";
 
         return SendAsync(this, uri, createStageInstanceRequest, cancellationToken);
 
-        static async ValueTask<StageInstanceResponse> SendAsync(
+        static async Task<StageInstanceResponse> SendAsync(
             DiscordClient client, string uri, CreateStageInstanceRequest createStageInstanceRequest, CancellationToken cancellationToken)
         {
             var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<CreateStageInstanceRequest>();
@@ -56,13 +56,13 @@ public partial class DiscordClient : IStageInstancesApi
         }
     }
 
-    ValueTask IStageInstancesApi.DeleteStageInstanceAsync(string channelIdRaw, CancellationToken cancellationToken)
+    Task IStageInstancesApi.DeleteStageInstanceAsync(string channelIdRaw, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask(Task.FromCanceled(cancellationToken));
+            return Task.FromCanceled(cancellationToken);
         }
 
         string uri;
@@ -74,18 +74,18 @@ public partial class DiscordClient : IStageInstancesApi
         }
         catch (Exception ex)
         {
-            return new ValueTask(Task.FromException(ex));
+            return Task.FromException(ex);
         }
-        return SendCoreAsync(HttpMethod.Delete, uri, content: null, disposeResponse: true, cancellationToken).AsValueTask();
+        return SendCoreAsync(HttpMethod.Delete, uri, content: null, disposeResponse: true, cancellationToken);
     }
 
-    ValueTask<StageInstanceResponse> IStageInstancesApi.GetStageInstanceAsync(string channelIdRaw, CancellationToken cancellationToken)
+    Task<StageInstanceResponse> IStageInstancesApi.GetStageInstanceAsync(string channelIdRaw, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<StageInstanceResponse>(Task.FromCanceled<StageInstanceResponse>(cancellationToken));
+            return Task.FromCanceled<StageInstanceResponse>(cancellationToken);
         }
 
         string uri;
@@ -97,11 +97,11 @@ public partial class DiscordClient : IStageInstancesApi
         }
         catch (Exception ex)
         {
-            return new ValueTask<StageInstanceResponse>(Task.FromException<StageInstanceResponse>(ex));
+            return Task.FromException<StageInstanceResponse>(ex);
         }
         return SendAsync(this, uri, cancellationToken);
 
-        static async ValueTask<StageInstanceResponse> SendAsync(
+        static async Task<StageInstanceResponse> SendAsync(
             DiscordClient client, string uri, CancellationToken cancellationToken)
         {
             using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
@@ -111,7 +111,7 @@ public partial class DiscordClient : IStageInstancesApi
         }
     }
 
-    ValueTask<StageInstanceResponse> IStageInstancesApi.UpdateStageInstanceAsync(string channelIdRaw, UpdateStageInstanceRequest updateStageInstanceRequest, CancellationToken cancellationToken)
+    Task<StageInstanceResponse> IStageInstancesApi.UpdateStageInstanceAsync(string channelIdRaw, UpdateStageInstanceRequest updateStageInstanceRequest, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(channelIdRaw, "channelId");
@@ -121,7 +121,7 @@ public partial class DiscordClient : IStageInstancesApi
         }
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<StageInstanceResponse>(Task.FromCanceled<StageInstanceResponse>(cancellationToken));
+            return Task.FromCanceled<StageInstanceResponse>(cancellationToken);
         }
 
         string uri;
@@ -133,11 +133,11 @@ public partial class DiscordClient : IStageInstancesApi
         }
         catch (Exception ex)
         {
-            return new ValueTask<StageInstanceResponse>(Task.FromException<StageInstanceResponse>(ex));
+            return Task.FromException<StageInstanceResponse>(ex);
         }
         return SendAsync(this, uri, updateStageInstanceRequest, cancellationToken);
 
-        static async ValueTask<StageInstanceResponse> SendAsync(
+        static async Task<StageInstanceResponse> SendAsync(
             DiscordClient client, string uri, UpdateStageInstanceRequest updateStageInstanceRequest, CancellationToken cancellationToken)
         {
             var requestTypeInfo = DiscordClientJsonSerializerContext.Default.Options.GetTypeInfo<UpdateStageInstanceRequest>();

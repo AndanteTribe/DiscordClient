@@ -9,10 +9,10 @@ namespace AndanteTribe.Api.Discord;
 public partial interface ISkusApi
 {
     /// <summary>GET /skus/{sku_id}/subscriptions/{subscription_id}</summary>
-    ValueTask<SubscriptionResponse> GetSkuSubscriptionAsync(string skuId, string subscriptionId, string? userId = default, CancellationToken cancellationToken = default);
+    Task<SubscriptionResponse> GetSkuSubscriptionAsync(string skuId, string subscriptionId, string? userId = default, CancellationToken cancellationToken = default);
 
     /// <summary>GET /skus/{sku_id}/subscriptions</summary>
-    ValueTask<List<SubscriptionResponse>> GetSkuSubscriptionsAsync(string skuId, string? before = default, string? after = default, int? limit = default, string? userId = default, CancellationToken cancellationToken = default);
+    Task<List<SubscriptionResponse>> GetSkuSubscriptionsAsync(string skuId, string? before = default, string? after = default, int? limit = default, string? userId = default, CancellationToken cancellationToken = default);
 
 }
 
@@ -21,14 +21,14 @@ public partial class DiscordClient : ISkusApi
     /// <summary>Discord Skus operations.</summary>
     public ISkusApi SkusApi => this;
 
-    ValueTask<SubscriptionResponse> ISkusApi.GetSkuSubscriptionAsync(string skuIdRaw, string subscriptionIdRaw, string? userId, CancellationToken cancellationToken)
+    Task<SubscriptionResponse> ISkusApi.GetSkuSubscriptionAsync(string skuIdRaw, string subscriptionIdRaw, string? userId, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(skuIdRaw, "skuId");
         ArgumentNullException.ThrowIfNull(subscriptionIdRaw, "subscriptionId");
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<SubscriptionResponse>(Task.FromCanceled<SubscriptionResponse>(cancellationToken));
+            return Task.FromCanceled<SubscriptionResponse>(cancellationToken);
         }
 
         string uri;
@@ -49,11 +49,11 @@ public partial class DiscordClient : ISkusApi
         }
         catch (Exception ex)
         {
-            return new ValueTask<SubscriptionResponse>(Task.FromException<SubscriptionResponse>(ex));
+            return Task.FromException<SubscriptionResponse>(ex);
         }
         return SendAsync(this, uri, cancellationToken);
 
-        static async ValueTask<SubscriptionResponse> SendAsync(
+        static async Task<SubscriptionResponse> SendAsync(
             DiscordClient client, string uri, CancellationToken cancellationToken)
         {
             using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
@@ -63,13 +63,13 @@ public partial class DiscordClient : ISkusApi
         }
     }
 
-    ValueTask<List<SubscriptionResponse>> ISkusApi.GetSkuSubscriptionsAsync(string skuIdRaw, string? before, string? after, int? limit, string? userId, CancellationToken cancellationToken)
+    Task<List<SubscriptionResponse>> ISkusApi.GetSkuSubscriptionsAsync(string skuIdRaw, string? before, string? after, int? limit, string? userId, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(IsDisposed, typeof(DiscordClient));
         ArgumentNullException.ThrowIfNull(skuIdRaw, "skuId");
         if (cancellationToken.IsCancellationRequested)
         {
-            return new ValueTask<List<SubscriptionResponse>>(Task.FromCanceled<List<SubscriptionResponse>>(cancellationToken));
+            return Task.FromCanceled<List<SubscriptionResponse>>(cancellationToken);
         }
 
         string uri;
@@ -110,11 +110,11 @@ public partial class DiscordClient : ISkusApi
         }
         catch (Exception ex)
         {
-            return new ValueTask<List<SubscriptionResponse>>(Task.FromException<List<SubscriptionResponse>>(ex));
+            return Task.FromException<List<SubscriptionResponse>>(ex);
         }
         return SendAsync(this, uri, cancellationToken);
 
-        static async ValueTask<List<SubscriptionResponse>> SendAsync(
+        static async Task<List<SubscriptionResponse>> SendAsync(
             DiscordClient client, string uri, CancellationToken cancellationToken)
         {
             using var response = await client.SendCoreAsync(HttpMethod.Get, uri, cancellationToken).ConfigureAwait(false);
