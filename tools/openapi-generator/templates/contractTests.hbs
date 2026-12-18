@@ -123,12 +123,12 @@ public class DiscordAsyncExceptionContractTests
         using var cancellation = new CancellationTokenSource();
         cancellation.Cancel();
 
-        Task pending = client.ChannelsApi.DeleteMessageAsync("1", "2", cancellation.Token);
+        var pending = client.ChannelsApi.DeleteMessageAsync("1", "2", cancellation.Token);
         Assert.True(pending.IsCanceled);
         var error = await Assert.ThrowsAnyAsync<OperationCanceledException>(async () => await pending);
         Assert.Equal(cancellation.Token, error.CancellationToken);
 
-        Task<MessageResponse> multipart = client.ChannelsApi.CreateMessageAsync("1", [new([42])], new MessageCreateRequest(), cancellation.Token);
+        var multipart = client.ChannelsApi.CreateMessageAsync("1", [new([42])], new MessageCreateRequest(), cancellation.Token);
         Assert.True(multipart.IsCanceled);
         error = await Assert.ThrowsAnyAsync<OperationCanceledException>(async () => await multipart);
         Assert.Equal(cancellation.Token, error.CancellationToken);
