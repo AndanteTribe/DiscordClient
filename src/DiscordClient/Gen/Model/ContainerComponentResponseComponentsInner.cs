@@ -20,4 +20,4 @@ using System.Text.Json.Serialization.Metadata;
 namespace AndanteTribe.Api.Discord.Model;
 
 /// <summary>ContainerComponentResponseComponentsInner</summary>
-public partial union ContainerComponentResponseComponentsInner(ActionRowComponentResponse, FileComponentResponse, MediaGalleryComponentResponse, SectionComponentResponse, SeparatorComponentResponse, TextDisplayComponentResponse);
+public partial union ContainerComponentResponseComponentsInner(ActionRowComponentResponse, CollapsibleComponentResponse, FileComponentResponse, MediaGalleryComponentResponse, SectionComponentResponse, SeparatorComponentResponse, TextDisplayComponentResponse);
