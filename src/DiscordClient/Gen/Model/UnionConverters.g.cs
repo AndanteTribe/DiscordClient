@@ -23,6 +23,7 @@ public partial union ActionRowComponentForMessageRequestComponentsInner
                 2 => new ActionRowComponentForMessageRequestComponentsInner(JsonSerializer.Deserialize<ButtonComponentForMessageRequest>(ref reader, options.GetTypeInfo<ButtonComponentForMessageRequest>())!),
                 8 => new ActionRowComponentForMessageRequestComponentsInner(JsonSerializer.Deserialize<ChannelSelectComponentForMessageRequest>(ref reader, options.GetTypeInfo<ChannelSelectComponentForMessageRequest>())!),
                 7 => new ActionRowComponentForMessageRequestComponentsInner(JsonSerializer.Deserialize<MentionableSelectComponentForMessageRequest>(ref reader, options.GetTypeInfo<MentionableSelectComponentForMessageRequest>())!),
+                25 => new ActionRowComponentForMessageRequestComponentsInner(JsonSerializer.Deserialize<OverflowMenuComponentForMessageRequest>(ref reader, options.GetTypeInfo<OverflowMenuComponentForMessageRequest>())!),
                 6 => new ActionRowComponentForMessageRequestComponentsInner(JsonSerializer.Deserialize<RoleSelectComponentForMessageRequest>(ref reader, options.GetTypeInfo<RoleSelectComponentForMessageRequest>())!),
                 3 => new ActionRowComponentForMessageRequestComponentsInner(JsonSerializer.Deserialize<StringSelectComponentForMessageRequest>(ref reader, options.GetTypeInfo<StringSelectComponentForMessageRequest>())!),
                 5 => new ActionRowComponentForMessageRequestComponentsInner(JsonSerializer.Deserialize<UserSelectComponentForMessageRequest>(ref reader, options.GetTypeInfo<UserSelectComponentForMessageRequest>())!),
@@ -44,6 +45,9 @@ public partial union ActionRowComponentForMessageRequestComponentsInner
                     break;
                 case MentionableSelectComponentForMessageRequest item:
                     JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MentionableSelectComponentForMessageRequest>());
+                    break;
+                case OverflowMenuComponentForMessageRequest item:
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<OverflowMenuComponentForMessageRequest>());
                     break;
                 case RoleSelectComponentForMessageRequest item:
                     JsonSerializer.Serialize(writer, item, options.GetTypeInfo<RoleSelectComponentForMessageRequest>());
@@ -104,6 +108,9 @@ public partial union ActionRowComponentResponseComponentsInner
                     break;
                 case MentionableSelectComponentResponse item:
                     JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MentionableSelectComponentResponse>());
+                    break;
+                case OverflowMenuComponentResponse item:
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<OverflowMenuComponentResponse>());
                     break;
                 case RoleSelectComponentResponse item:
                     JsonSerializer.Serialize(writer, item, options.GetTypeInfo<RoleSelectComponentResponse>());
@@ -585,6 +592,7 @@ public partial union BaseCreateMessageCreateRequestComponentsInner
             return propertyValue switch
             {
                 1 => new BaseCreateMessageCreateRequestComponentsInner(JsonSerializer.Deserialize<ActionRowComponentForMessageRequest>(ref reader, options.GetTypeInfo<ActionRowComponentForMessageRequest>())!),
+                24 => new BaseCreateMessageCreateRequestComponentsInner(JsonSerializer.Deserialize<CollapsibleComponentForMessageRequest>(ref reader, options.GetTypeInfo<CollapsibleComponentForMessageRequest>())!),
                 17 => new BaseCreateMessageCreateRequestComponentsInner(JsonSerializer.Deserialize<ContainerComponentForMessageRequest>(ref reader, options.GetTypeInfo<ContainerComponentForMessageRequest>())!),
                 13 => new BaseCreateMessageCreateRequestComponentsInner(JsonSerializer.Deserialize<FileComponentForMessageRequest>(ref reader, options.GetTypeInfo<FileComponentForMessageRequest>())!),
                 12 => new BaseCreateMessageCreateRequestComponentsInner(JsonSerializer.Deserialize<MediaGalleryComponentForMessageRequest>(ref reader, options.GetTypeInfo<MediaGalleryComponentForMessageRequest>())!),
@@ -603,6 +611,9 @@ public partial union BaseCreateMessageCreateRequestComponentsInner
             {
                 case ActionRowComponentForMessageRequest item:
                     JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ActionRowComponentForMessageRequest>());
+                    break;
+                case CollapsibleComponentForMessageRequest item:
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<CollapsibleComponentForMessageRequest>());
                     break;
                 case ContainerComponentForMessageRequest item:
                     JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ContainerComponentForMessageRequest>());
@@ -666,6 +677,9 @@ public partial union BasicMessageResponseComponentsInner
             {
                 case ActionRowComponentResponse item:
                     JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ActionRowComponentResponse>());
+                    break;
+                case CollapsibleComponentResponse item:
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<CollapsibleComponentResponse>());
                     break;
                 case ContainerComponentResponse item:
                     JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ContainerComponentResponse>());
@@ -785,6 +799,65 @@ public partial union BasicMessageResponseNonce
 }
 
 
+[JsonConverter(typeof(CollapsibleItemRequestComponentsInner.ValueConverter))]
+public partial union CollapsibleItemRequestComponentsInner
+{
+    internal sealed class ValueConverter : JsonConverter<CollapsibleItemRequestComponentsInner>
+    {
+        public override CollapsibleItemRequestComponentsInner Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+        {
+            if (reader.TokenType == JsonTokenType.Null)
+            {
+                throw new JsonException("Expected non-null CollapsibleItemRequestComponentsInner.");
+            }
+            var propertyValue = reader.GetProperty<int>("type"u8, options, nameof(CollapsibleItemRequestComponentsInner));
+            return propertyValue switch
+            {
+                1 => new CollapsibleItemRequestComponentsInner(JsonSerializer.Deserialize<ActionRowComponentForMessageRequest>(ref reader, options.GetTypeInfo<ActionRowComponentForMessageRequest>())!),
+                13 => new CollapsibleItemRequestComponentsInner(JsonSerializer.Deserialize<FileComponentForMessageRequest>(ref reader, options.GetTypeInfo<FileComponentForMessageRequest>())!),
+                12 => new CollapsibleItemRequestComponentsInner(JsonSerializer.Deserialize<MediaGalleryComponentForMessageRequest>(ref reader, options.GetTypeInfo<MediaGalleryComponentForMessageRequest>())!),
+                9 => new CollapsibleItemRequestComponentsInner(JsonSerializer.Deserialize<SectionComponentForMessageRequest>(ref reader, options.GetTypeInfo<SectionComponentForMessageRequest>())!),
+                14 => new CollapsibleItemRequestComponentsInner(JsonSerializer.Deserialize<SeparatorComponentForMessageRequest>(ref reader, options.GetTypeInfo<SeparatorComponentForMessageRequest>())!),
+                10 => new CollapsibleItemRequestComponentsInner(JsonSerializer.Deserialize<TextDisplayComponentForMessageRequest>(ref reader, options.GetTypeInfo<TextDisplayComponentForMessageRequest>())!),
+                _ => throw new JsonException($"Unknown value for CollapsibleItemRequestComponentsInner property 'type': {propertyValue}.")
+            };
+
+
+        }
+
+        public override void Write(Utf8JsonWriter writer, CollapsibleItemRequestComponentsInner value, JsonSerializerOptions options)
+        {
+            switch (value.Value)
+            {
+                case ActionRowComponentForMessageRequest item:
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ActionRowComponentForMessageRequest>());
+                    break;
+                case FileComponentForMessageRequest item:
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<FileComponentForMessageRequest>());
+                    break;
+                case MediaGalleryComponentForMessageRequest item:
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<MediaGalleryComponentForMessageRequest>());
+                    break;
+                case SectionComponentForMessageRequest item:
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<SectionComponentForMessageRequest>());
+                    break;
+                case SeparatorComponentForMessageRequest item:
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<SeparatorComponentForMessageRequest>());
+                    break;
+                case TextDisplayComponentForMessageRequest item:
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<TextDisplayComponentForMessageRequest>());
+                    break;
+                case null:
+                    writer.WriteNullValue();
+                    break;
+                default:
+                    throw new JsonException("Unexpected CollapsibleItemRequestComponentsInner case.");
+            }
+        }
+    }
+}
+
+
 [JsonConverter(typeof(ContainerComponentForMessageRequestComponentsInner.ValueConverter))]
 public partial union ContainerComponentForMessageRequestComponentsInner
 {
@@ -800,6 +873,7 @@ public partial union ContainerComponentForMessageRequestComponentsInner
             return propertyValue switch
             {
                 1 => new ContainerComponentForMessageRequestComponentsInner(JsonSerializer.Deserialize<ActionRowComponentForMessageRequest>(ref reader, options.GetTypeInfo<ActionRowComponentForMessageRequest>())!),
+                24 => new ContainerComponentForMessageRequestComponentsInner(JsonSerializer.Deserialize<CollapsibleComponentForMessageRequest>(ref reader, options.GetTypeInfo<CollapsibleComponentForMessageRequest>())!),
                 13 => new ContainerComponentForMessageRequestComponentsInner(JsonSerializer.Deserialize<FileComponentForMessageRequest>(ref reader, options.GetTypeInfo<FileComponentForMessageRequest>())!),
                 12 => new ContainerComponentForMessageRequestComponentsInner(JsonSerializer.Deserialize<MediaGalleryComponentForMessageRequest>(ref reader, options.GetTypeInfo<MediaGalleryComponentForMessageRequest>())!),
                 9 => new ContainerComponentForMessageRequestComponentsInner(JsonSerializer.Deserialize<SectionComponentForMessageRequest>(ref reader, options.GetTypeInfo<SectionComponentForMessageRequest>())!),
@@ -817,6 +891,9 @@ public partial union ContainerComponentForMessageRequestComponentsInner
             {
                 case ActionRowComponentForMessageRequest item:
                     JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ActionRowComponentForMessageRequest>());
+                    break;
+                case CollapsibleComponentForMessageRequest item:
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<CollapsibleComponentForMessageRequest>());
                     break;
                 case FileComponentForMessageRequest item:
                     JsonSerializer.Serialize(writer, item, options.GetTypeInfo<FileComponentForMessageRequest>());
@@ -876,6 +953,9 @@ public partial union ContainerComponentResponseComponentsInner
             {
                 case ActionRowComponentResponse item:
                     JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ActionRowComponentResponse>());
+                    break;
+                case CollapsibleComponentResponse item:
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<CollapsibleComponentResponse>());
                     break;
                 case FileComponentResponse item:
                     JsonSerializer.Serialize(writer, item, options.GetTypeInfo<FileComponentResponse>());
@@ -1994,6 +2074,7 @@ public partial union LabelComponentForModalRequestComponent
                 8 => new LabelComponentForModalRequestComponent(JsonSerializer.Deserialize<ChannelSelectComponentForModalRequest>(ref reader, options.GetTypeInfo<ChannelSelectComponentForModalRequest>())!),
                 23 => new LabelComponentForModalRequestComponent(JsonSerializer.Deserialize<CheckboxComponentForModalRequest>(ref reader, options.GetTypeInfo<CheckboxComponentForModalRequest>())!),
                 22 => new LabelComponentForModalRequestComponent(JsonSerializer.Deserialize<CheckboxGroupComponentForModalRequest>(ref reader, options.GetTypeInfo<CheckboxGroupComponentForModalRequest>())!),
+                28 => new LabelComponentForModalRequestComponent(JsonSerializer.Deserialize<ColorPickerComponentForModalRequest>(ref reader, options.GetTypeInfo<ColorPickerComponentForModalRequest>())!),
                 19 => new LabelComponentForModalRequestComponent(JsonSerializer.Deserialize<FileUploadComponentForModalRequest>(ref reader, options.GetTypeInfo<FileUploadComponentForModalRequest>())!),
                 7 => new LabelComponentForModalRequestComponent(JsonSerializer.Deserialize<MentionableSelectComponentForModalRequest>(ref reader, options.GetTypeInfo<MentionableSelectComponentForModalRequest>())!),
                 21 => new LabelComponentForModalRequestComponent(JsonSerializer.Deserialize<RadioGroupComponentForModalRequest>(ref reader, options.GetTypeInfo<RadioGroupComponentForModalRequest>())!),
@@ -2019,6 +2100,9 @@ public partial union LabelComponentForModalRequestComponent
                     break;
                 case CheckboxGroupComponentForModalRequest item:
                     JsonSerializer.Serialize(writer, item, options.GetTypeInfo<CheckboxGroupComponentForModalRequest>());
+                    break;
+                case ColorPickerComponentForModalRequest item:
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ColorPickerComponentForModalRequest>());
                     break;
                 case FileUploadComponentForModalRequest item:
                     JsonSerializer.Serialize(writer, item, options.GetTypeInfo<FileUploadComponentForModalRequest>());
@@ -2487,6 +2571,7 @@ public partial union SectionComponentForMessageRequestAccessory
             return propertyValue switch
             {
                 2 => new SectionComponentForMessageRequestAccessory(JsonSerializer.Deserialize<ButtonComponentForMessageRequest>(ref reader, options.GetTypeInfo<ButtonComponentForMessageRequest>())!),
+                25 => new SectionComponentForMessageRequestAccessory(JsonSerializer.Deserialize<OverflowMenuComponentForMessageRequest>(ref reader, options.GetTypeInfo<OverflowMenuComponentForMessageRequest>())!),
                 11 => new SectionComponentForMessageRequestAccessory(JsonSerializer.Deserialize<ThumbnailComponentForMessageRequest>(ref reader, options.GetTypeInfo<ThumbnailComponentForMessageRequest>())!),
                 _ => throw new JsonException($"Unknown value for SectionComponentForMessageRequestAccessory property 'type': {propertyValue}.")
             };
@@ -2500,6 +2585,9 @@ public partial union SectionComponentForMessageRequestAccessory
             {
                 case ButtonComponentForMessageRequest item:
                     JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ButtonComponentForMessageRequest>());
+                    break;
+                case OverflowMenuComponentForMessageRequest item:
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<OverflowMenuComponentForMessageRequest>());
                     break;
                 case ThumbnailComponentForMessageRequest item:
                     JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ThumbnailComponentForMessageRequest>());
@@ -2543,6 +2631,9 @@ public partial union SectionComponentResponseAccessory
             {
                 case ButtonComponentResponse item:
                     JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ButtonComponentResponse>());
+                    break;
+                case OverflowMenuComponentResponse item:
+                    JsonSerializer.Serialize(writer, item, options.GetTypeInfo<OverflowMenuComponentResponse>());
                     break;
                 case ThumbnailComponentResponse item:
                     JsonSerializer.Serialize(writer, item, options.GetTypeInfo<ThumbnailComponentResponse>());

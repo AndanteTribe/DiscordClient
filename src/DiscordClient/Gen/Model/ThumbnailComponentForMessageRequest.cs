@@ -62,4 +62,12 @@ public partial record ThumbnailComponentForMessageRequest
     [JsonPropertyName("spoiler")]
     public Optional<bool?> Spoiler { get; init; } = default!;
 
+    /// <summary>
+    /// Size
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OptionalJsonConverter<ThumbnailComponentSizes?>))]
+    [JsonPropertyName("size")]
+    public Optional<ThumbnailComponentSizes?> Size { get; init; } = default!;
+
 }

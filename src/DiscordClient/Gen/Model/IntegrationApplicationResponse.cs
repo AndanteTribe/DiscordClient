@@ -88,6 +88,13 @@ public partial record IntegrationApplicationResponse
     public string? PrimarySkuId { get; init; } = default!;
 
     /// <summary>
+    /// ConjureProjectId
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("conjure_project_id")]
+    public string? ConjureProjectId { get; init; } = default!;
+
+    /// <summary>
     /// Bot
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]

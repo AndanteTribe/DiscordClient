@@ -20,4 +20,4 @@ using System.Text.Json.Serialization.Metadata;
 namespace AndanteTribe.Api.Discord.Model;
 
 /// <summary>SectionComponentForMessageRequestAccessory</summary>
-public partial union SectionComponentForMessageRequestAccessory(ButtonComponentForMessageRequest, ThumbnailComponentForMessageRequest);
+public partial union SectionComponentForMessageRequestAccessory(ButtonComponentForMessageRequest, OverflowMenuComponentForMessageRequest, ThumbnailComponentForMessageRequest);

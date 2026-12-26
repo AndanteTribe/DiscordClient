@@ -20,4 +20,4 @@ using System.Text.Json.Serialization.Metadata;
 namespace AndanteTribe.Api.Discord.Model;
 
 /// <summary>ActionRowComponentResponseComponentsInner</summary>
-public partial union ActionRowComponentResponseComponentsInner(ButtonComponentResponse, ChannelSelectComponentResponse, MentionableSelectComponentResponse, RoleSelectComponentResponse, StringSelectComponentResponse, TextInputComponentResponse, UserSelectComponentResponse);
+public partial union ActionRowComponentResponseComponentsInner(ButtonComponentResponse, ChannelSelectComponentResponse, MentionableSelectComponentResponse, OverflowMenuComponentResponse, RoleSelectComponentResponse, StringSelectComponentResponse, TextInputComponentResponse, UserSelectComponentResponse);

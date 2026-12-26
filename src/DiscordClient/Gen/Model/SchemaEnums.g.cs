@@ -1358,6 +1358,17 @@ namespace AndanteTribe.Api.Discord.Model
         Friend = 2,
     }
 
+    /// <summary>MenuActionItemStyleTypes</summary>
+    public enum MenuActionItemStyleTypes
+    {
+        /// <summary>DEFAULT</summary>
+        Default = 1,
+        /// <summary>DANGER</summary>
+        Danger = 2,
+        /// <summary>LINK</summary>
+        Link = 3,
+    }
+
     /// <summary>MessageComponentSeparatorSpacingSize</summary>
     public enum MessageComponentSeparatorSpacingSize
     {
@@ -1410,6 +1421,14 @@ namespace AndanteTribe.Api.Discord.Model
         CheckboxGroup = 22,
         /// <summary>CHECKBOX</summary>
         Checkbox = 23,
+        /// <summary>COLLAPSIBLE</summary>
+        Collapsible = 24,
+        /// <summary>OVERFLOW_MENU</summary>
+        OverflowMenu = 25,
+        /// <summary>MENU_ACTION_ITEM</summary>
+        MenuActionItem = 26,
+        /// <summary>COLOR_PICKER</summary>
+        ColorPicker = 28,
     }
 
     /// <summary>MessageReferenceType</summary>
@@ -2021,6 +2040,21 @@ namespace AndanteTribe.Api.Discord.Model
         /// <summary>ARCHIVE_TIME</summary>
         [JsonStringEnumMemberName("archive_time")]
         ArchiveTime,
+    }
+
+    /// <summary>ThumbnailComponentSizes</summary>
+    public enum ThumbnailComponentSizes
+    {
+        /// <summary>LARGE_RESPONSIVE</summary>
+        LargeResponsive = 0,
+        /// <summary>LARGE</summary>
+        Large = 1,
+        /// <summary>MEDIUM_RESPONSIVE</summary>
+        MediumResponsive = 2,
+        /// <summary>MEDIUM</summary>
+        Medium = 3,
+        /// <summary>SMALL</summary>
+        Small = 4,
     }
 
     /// <summary>UserNotificationSettings</summary>
